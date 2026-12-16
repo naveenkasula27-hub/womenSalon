@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vayra Women's Salon &amp; Spa — Banjara Hills, Hyderabad</title>
+<meta name="description" content="Vayra Women's Salon &amp; Spa — hair, skin, makeup, bridal and nail care in Banjara Hills, Hyderabad. Book your appointment online or on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" fetchpriority="high"
+      href="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70"
+      imagesrcset="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=70 800w,
+                   https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70 1200w,
+                   https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=70 1600w"
+      imagesizes="100vw">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="navHeader">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+        <path d="M13 26c0-6 3-9 7-9s7 3 7 9" stroke="#7a2340" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="13" r="3.2" fill="#7a2340"/>
+      </svg>
+      <span class="brand-text">Vayra<small>Women's Salon &amp; Spa</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#bridal">Bridal</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a href="#booking" class="nav-cta">Book Appointment</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-overlay"></div>
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70"
+       srcset="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=70 800w,
+               https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70 1200w,
+               https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=70 1600w"
+       sizes="100vw"
+       fetchpriority="high"
+       alt="Vayra salon interior with styling chairs">
+  <div class="hero-content">
+    <span class="eyebrow">Banjara Hills · Hyderabad</span>
+    <h1>Look your best,<br><em>every single day.</em></h1>
+    <p class="tagline">Hair · Skin · Makeup · Bridal · Nails — all under one roof, by stylists who listen first.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn btn-primary">Book Appointment</a>
+      <a href="https://wa.me/919876543210?text=Hi%20Vayra%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT STRIP ============ -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-photo reveal">
+      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=70" alt="Stylist working on a client's hair at Vayra salon" loading="lazy">
+    </div>
+    <div class="about-body reveal">
+      <span class="kicker">Why women choose Vayra</span>
+      <h2 class="section-title">A salon built around you, not a menu card.</h2>
+      <p>Every visit starts with a five-minute consultation — your hair history, your skin, the occasion — before a single product touches you. Our stylists retrain in-house every quarter, so techniques never go stale.</p>
+      <div class="usp-row">
+        <div class="usp"><span class="icon">🌸</span><b>Female staff only</b><span>Comfortable, private rooms</span></div>
+        <div class="usp"><span class="icon">🧴</span><b>Professional-grade products</b><span>Salon-only color &amp; care lines, never diluted</span></div>
+        <div class="usp"><span class="icon">📅</span><b>Easy rescheduling</b><span>WhatsApp confirmation, always</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="services">
+  <div class="container">
+    <span class="kicker center">Our Services</span>
+    <h2 class="section-title center">Everything, for every look</h2>
+    <p class="section-sub center">Tap a category to see what's inside. Exact pricing is confirmed during booking since it can vary by stylist and hair length.</p>
+
+    <div class="tabs" id="serviceTabs"></div>
+    <div class="service-grid" id="serviceGrid"></div>
+
+    <div class="services-cta">
+      <a href="#booking" class="btn btn-primary">Book This Service</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRIDAL ============ -->
+<section id="bridal" class="bridal">
+  <div class="container">
+    <span class="kicker center light">Bridal &amp; Occasion</span>
+    <h2 class="section-title center light">Your big day, rehearsed first.</h2>
+    <p class="section-sub center light">Every bridal package starts with a complimentary trial, so there are zero surprises on the day.</p>
+
+    <div class="bridal-grid" id="bridalGrid"></div>
+
+    <div class="bridal-cta">
+      <a href="https://wa.me/919876543210?text=Hi%20Vayra%2C%20I%27m%20interested%20in%20a%20bridal%20trial." target="_blank" rel="noopener" class="btn btn-gold">Book a Free Bridal Trial</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="gallery">
+  <div class="container">
+    <span class="kicker center">Gallery</span>
+    <h2 class="section-title center">A peek inside Vayra</h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews" class="reviews">
+  <div class="container">
+    <span class="kicker center">Reviews</span>
+    <h2 class="section-title center">What our clients say</h2>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section id="booking" class="booking">
+  <div class="container">
+    <span class="kicker center light">Book an Appointment</span>
+    <h2 class="section-title center light">Two ways to book — whichever is faster for you</h2>
+
+    <div class="booking-toggle" id="bookingToggle">
+      <button class="toggle-btn active" data-mode="quick">Quick Request</button>
+      <button class="toggle-btn" data-mode="full">Full Appointment Booking</button>
+    </div>
+
+    <!-- QUICK / NORMAL BOOKING FORM -->
+    <div class="booking-panel" id="quickPanel">
+      <p class="panel-note">Fastest option. Send your details and our desk will call or WhatsApp you back within 1 hour during salon timings (10 AM – 8 PM) to confirm your exact slot.</p>
+      <form id="quickForm" class="quick-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="qName">Your Name*</label>
+            <input type="text" id="qName" placeholder="e.g. Priya Reddy" required>
+          </div>
+          <div class="field">
+            <label for="qPhone">Phone / WhatsApp Number*</label>
+            <input type="tel" id="qPhone" placeholder="e.g. 98765 43210" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="qService">Preferred Service</label>
+            <select id="qService">
+              <option value="">Select a service</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qDate">Preferred Date</label>
+            <input type="date" id="qDate">
+          </div>
+        </div>
+        <div class="field">
+          <label for="qMessage">Anything we should know? (optional)</label>
+          <textarea id="qMessage" rows="3" placeholder="e.g. First time at the salon, prefer a female stylist, etc."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Request on WhatsApp</button>
+        <div class="form-success" id="quickSuccess">✅ Thanks! We're opening WhatsApp with your request filled in — just hit send.</div>
+      </form>
+    </div>
+
+    <!-- FULL STEP-BY-STEP APPOINTMENT BOOKING -->
+    <div class="booking-panel" id="fullPanel" hidden>
+      <div class="steps-indicator" id="stepsIndicator">
+        <span class="step-dot active" data-step="1">1<em>Service</em></span>
+        <span class="step-dot" data-step="2">2<em>Date &amp; Time</em></span>
+        <span class="step-dot" data-step="3">3<em>Your Details</em></span>
+        <span class="step-dot" data-step="4">4<em>Confirm</em></span>
+      </div>
+
+      <!-- Step 1: category then service -->
+      <div class="step-pane active" data-pane="1">
+        <h3>Choose a category</h3>
+        <div class="tabs" id="bookCategoryTabs"></div>
+        <h3 class="mt">Choose your exact service</h3>
+        <div class="booking-service-list" id="bookServiceList"></div>
+      </div>
+
+      <!-- Step 2: date & time -->
+      <div class="step-pane" data-pane="2">
+        <h3>Pick a date</h3>
+        <input type="date" id="bookDate" class="date-input">
+        <h3 class="mt">Pick a preferred time</h3>
+        <div class="time-grid" id="bookTimeGrid"></div>
+      </div>
+
+      <!-- Step 3: details -->
+      <div class="step-pane" data-pane="3">
+        <h3>Your details</h3>
+        <div class="form-row">
+          <div class="field">
+            <label for="bName">Your Name*</label>
+            <input type="text" id="bName" placeholder="e.g. Priya Reddy" required>
+          </div>
+          <div class="field">
+            <label for="bPhone">Phone / WhatsApp Number*</label>
+            <input type="tel" id="bPhone" placeholder="e.g. 98765 43210" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bStylist">Preferred stylist (optional)</label>
+          <select id="bStylist">
+            <option value="Any available stylist">Any available stylist</option>
+            <option value="Ananya">Ananya — Senior Hair Stylist</option>
+            <option value="Divya">Divya — Makeup &amp; Bridal Artist</option>
+            <option value="Sneha">Sneha — Skin &amp; Spa Specialist</option>
+            <option value="Meher">Meher — Nail Artist</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bNotes">Notes (optional)</label>
+          <textarea id="bNotes" rows="2" placeholder="Allergies, hair length, reference photo mentioned on call, etc."></textarea>
+        </div>
+      </div>
+
+      <!-- Step 4: confirm -->
+      <div class="step-pane" data-pane="4">
+        <h3>Review your appointment</h3>
+        <div class="summary-card" id="summaryCard"></div>
+        <p class="panel-note">Tapping confirm sends this exact summary to our front desk on WhatsApp. We'll reply to lock in your slot — nothing is charged online.</p>
+      </div>
+
+      <div class="step-actions">
+        <button class="btn btn-ghost" id="backBtn" hidden>Back</button>
+        <button class="btn btn-primary" id="nextBtn">Continue</button>
+        <button class="btn btn-gold" id="confirmBtn" hidden>Confirm &amp; Send via WhatsApp</button>
+      </div>
+      <div class="form-success" id="fullSuccess">✅ Request sent! Reference <b id="refCode"></b> — save this for when you call the desk.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT / CONTACT ============ -->
+<section id="visit" class="visit">
+  <div class="container visit-grid">
+    <div>
+      <span class="kicker">Visit Us</span>
+      <h2 class="section-title">Find Vayra</h2>
+      <ul class="visit-list">
+        <li>📍 <span>Road No. 12, Banjara Hills, Hyderabad, Telangana 500034</span></li>
+        <li>🕙 <span>Open daily, 10:00 AM – 8:00 PM (last appointment 7:00 PM)</span></li>
+        <li>📞 <span><a href="tel:+919876543210">+91 98765 43210</a></span></li>
+        <li>💬 <span><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp us directly</a></span></li>
+      </ul>
+      <div class="visit-socials">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="Google Maps">Google Maps</a>
+      </div>
+    </div>
+    <div class="map-embed">
+      <iframe title="Vayra location map" src="https://maps.google.com/maps?q=Banjara%20Hills%2C%20Hyderabad&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="19" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+          <path d="M13 26c0-6 3-9 7-9s7 3 7 9" stroke="#f3e3e8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <circle cx="20" cy="13" r="3.2" fill="#f3e3e8"/>
+        </svg>
+        <span class="brand-text">Vayra<small>Women's Salon &amp; Spa · Banjara Hills</small></span>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#bridal">Bridal</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#booking">Book Appointment</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vayra Women's Salon &amp; Spa, Banjara Hills — demo site, all details placeholder</span>
+      <span>Website by <a href="#">UnityWebWorks</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="whatsapp-float" href="https://wa.me/919876543210?text=Hi%20Vayra%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M16 2C8.3 2 2 8.3 2 16c0 2.6.7 5 2 7.1L2 30l7.1-1.9C11.2 29.3 13.5 30 16 30c7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.2 0-4.3-.6-6.1-1.7l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1.2-1.9-1.9-4-1.9-6.3 0-6.4 5.2-11.6 11.6-11.6S27.6 9.6 27.6 16 22.4 27.5 16 27.5zm6.4-8.7c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.4-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.3 3.4 1.4 3.6c.2.2 2.6 4 6.3 5.5.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>

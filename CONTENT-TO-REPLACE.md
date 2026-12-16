@@ -1,0 +1,37 @@
+# Replace before sending to a real salon owner
+
+This is a **demo pitch site** for a fictional salon ("Vayra Women's Salon & Spa", Banjara Hills, Hyderabad).
+Everything below is placeholder and must be swapped for the real salon's details before this is presented as "their" site.
+
+## Identity
+- [x] Salon name set to **Vayra** (Women's Salon & Spa) — checked, as of this name no clash with a real salon was found. Confirm your final pick before launch and update everywhere if it changes.
+- [ ] Area/city "Banjara Hills, Hyderabad" → real location
+- [ ] Logo mark (currently a simple SVG) → real logo if they have one
+- [ ] Address in Visit section (`Road No. 12, Banjara Hills...`) → real address
+- [ ] Phone/WhatsApp number `+91 98765 43210` (appears in index.html hero, bridal CTA, floating button, visit section, and `WHATSAPP_NUMBER` in script.js) → real salon number
+- [ ] Map embed (currently a generic "Banjara Hills" search) → real pinned location
+
+## Stats bar — removed
+The hero's "9+ yrs / 12,000+ happy clients / 14 expert stylists / 4.8★ Google rating" row was fabricated and has been **removed entirely** rather than kept as placeholder. Add it back only with real numbers, once you have them.
+
+## Images
+All photos are stock images from Unsplash (hotlinked), used only to show how the layout looks with real photography. Replace every image with the salon's own:
+- Hero background, About photo
+- Bridal gallery (4 looks)
+- Gallery grid (8 photos)
+Ideally: real interior shots, real stylist/work photos, and (with client consent) real before/after or bridal shots.
+
+## Services & pricing (script.js → SERVICE_CATEGORIES)
+All service names, durations and "starting at ₹" prices are realistic placeholders based on market research, not this salon's actual price list. Confirm real services and prices with the owner before publishing.
+
+## Stylist names (index.html, "Preferred stylist" dropdown in full booking)
+Ananya, Divya, Sneha, Meher are placeholder names. Replace with real staff names, or remove the dropdown if the salon doesn't want clients picking a stylist online.
+
+## Reviews — emptied
+The `REVIEWS` array in `script.js` is now **empty on purpose** (no fabricated 5-star reviews or ratings). The Reviews section shows an honest "none added yet" placeholder instead. Add real reviews (with permission, e.g. copied from Google/Instagram) as `{ initials, location, text }` entries — never invent fake ones for a real business.
+
+## Booking behavior (by design, no backend)
+Both booking flows (Quick Request and Full Appointment Booking) end by opening a pre-filled WhatsApp message to the salon's number — there is no live calendar, no real slot-blocking, and no database. This matches how most Indian salon chains actually operate: a lead form plus a human callback/WhatsApp confirmation, not live booking. If the client later wants true real-time slot booking with staff calendars, that is a separate, bigger build (e.g. integrating a booking engine or building one with n8n + a calendar).
+
+## Originality note
+All service names/prices, bridal look names, stylist names and reviews on this site are original — written for this demo, not copied from any real salon's site, menu or review. Prices are realistic-but-invented, deliberately spread from very low (₹25 threading) to high-end (₹4,999 HD makeup / ₹4,499 keratin) so the price list looks like a real salon's, not a flat placeholder list.
