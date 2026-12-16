@@ -1,5 +1,16 @@
 // ============ DATA (placeholder — replace with real salon data) ============
 const WHATSAPP_NUMBER = "919876543210"; // placeholder number
+const BOOKING_WEBHOOK_URL = "https://n8n.srv2114397.hstgr.cloud/webhook/womenSalon-booking";
+
+// Fire-and-forget: saves the booking to MongoDB via n8n (which also sends the
+// WhatsApp confirmation). Failure here never blocks the WhatsApp deep link below.
+function sendBookingToServer(data) {
+  fetch(BOOKING_WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  }).catch(() => {});
+}
 
 const SERVICE_CATEGORIES = [
   { id: "hair", label: "Hair Styling", items: [
@@ -186,6 +197,11 @@ quickForm.addEventListener("submit", (e) => {
 
   if (!name || !phone) return;
 
+  sendBookingToServer({
+    name, phone, service, category: "Quick Request", date,
+    time: "", stylist: "", notes: message, reference: "",
+  });
+
   const text =
     `Hi Vayra! I'd like to request an appointment.%0A%0A` +
     `*Name:* ${encodeURIComponent(name)}%0A` +
@@ -305,7 +321,13 @@ backBtn.addEventListener("click", () => goToStep(Math.max(currentStep - 1, 1)));
 
 confirmBtn.addEventListener("click", () => {
   const s = bookingState;
-  const ref = "BV-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+  const ref = "VY-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+
+  sendBookingToServer({
+    name: s.name, phone: s.phone, service: s.service.name, category: s.service.category,
+    date: s.date, time: s.time, stylist: s.stylist, notes: s.notes, reference: ref,
+  });
+
   const text =
     `Hi Vayra! I'd like to confirm an appointment.%0A%0A` +
     `*Reference:* ${ref}%0A` +
