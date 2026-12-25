@@ -1,10 +1,10 @@
 # Replace before sending to a real salon owner
 
-This is a **demo pitch site** for a fictional salon ("Vayra Women's Salon & Spa", Banjara Hills, Hyderabad).
+This is a **demo pitch site** for a fictional salon ("Yourz Women's Salon & Spa", Banjara Hills, Hyderabad).
 Everything below is placeholder and must be swapped for the real salon's details before this is presented as "their" site.
 
 ## Identity
-- [x] Salon name set to **Vayra** (Women's Salon & Spa) — checked, as of this name no clash with a real salon was found. Confirm your final pick before launch and update everywhere if it changes.
+- [x] Salon name set to **Yourz** (Women's Salon & Spa) — checked, as of this name no clash with a real salon was found. Confirm your final pick before launch and update everywhere if it changes.
 - [ ] Area/city "Banjara Hills, Hyderabad" → real location
 - [ ] Logo mark (currently a simple SVG) → real logo if they have one
 - [ ] Address in Visit section (`Road No. 12, Banjara Hills...`) → real address
@@ -34,4 +34,6 @@ The `REVIEWS` array in `script.js` is now **empty on purpose** (no fabricated 5-
 Both booking flows (Quick Request and Full Appointment Booking) end by opening a pre-filled WhatsApp message to the salon's number — there is no live calendar, no real slot-blocking, and no database. This matches how most Indian salon chains actually operate: a lead form plus a human callback/WhatsApp confirmation, not live booking. If the client later wants true real-time slot booking with staff calendars, that is a separate, bigger build (e.g. integrating a booking engine or building one with n8n + a calendar).
 
 ## Originality note
-All service names/prices, bridal look names, stylist names and reviews on this site are original — written for this demo, not copied from any real salon's site, menu or review. Prices are realistic-but-invented, deliberately spread from very low (₹25 threading) to high-end (₹4,999 HD makeup / ₹4,499 keratin) so the price list looks like a real salon's, not a flat placeholder list.
+All service names/prices, bridal look names, stylist names and reviews on this site are original — written for this demo, not copied from any real salon's site, menu or review. Prices are realistic-but-invented, deliberately spread from very low (₹25 threading) to high-end (₹19,999 bridal package) so the price list looks like a real salon's, not a flat placeholder list.
+
+The menu covers 10 categories / 56 services. Category coverage was decided by looking at what competing Hyderabad salons actually offer (so nothing obvious is missing), but every service name, duration, price and line of description here was written from scratch — no competitor's wording, descriptions, images, package names or price points were copied.

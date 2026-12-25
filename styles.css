@@ -203,4 +203,10 @@ footer{background:#241018;color:#e9d6dc;padding:40px 0 24px;}
   .nav-toggle{display:block;}
   .form-row{grid-template-columns:1fr;}
   .step-actions .btn{min-width:100%;}
+  /* 10 categories would stack into 5 rows of pills on a phone — scroll them
+     sideways instead so the first service card stays above the fold. */
+  .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;
+        scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{flex:0 0 auto;}
 }

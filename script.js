@@ -1,54 +1,121 @@
 // ============ DATA (placeholder — replace with real salon data) ============
 const WHATSAPP_NUMBER = "919876543210"; // placeholder number
-const BOOKING_WEBHOOK_URL = "https://n8n.srv2114397.hstgr.cloud/webhook/womenSalon-booking";
 
-// Fire-and-forget: saves the booking to MongoDB via n8n (which also sends the
-// WhatsApp confirmation). Failure here never blocks the WhatsApp deep link below.
-function sendBookingToServer(data) {
-  fetch(BOOKING_WEBHOOK_URL, {
+// UnityWebWorks' general-booking engine (booking.unitywebworks.com) — this
+// salon is registered there under the slug "yourz". It owns the real booking
+// record, the owner dashboard, and all WhatsApp/email automation.
+const BOOKING_API_URL = "https://booking.unitywebworks.com/api/yourz/bookings";
+
+// "11:30 AM" -> "11:30" (24h), the format the booking engine expects.
+function to24Hour(time12) {
+  const m = time12.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!m) return time12;
+  let hour = parseInt(m[1], 10);
+  const isPM = m[3].toUpperCase() === "PM";
+  if (isPM && hour !== 12) hour += 12;
+  if (!isPM && hour === 12) hour = 0;
+  return String(hour).padStart(2, "0") + ":" + m[2];
+}
+
+// Fire-and-forget: saves the booking into the salon's general-booking record,
+// which triggers its own WhatsApp/email confirmation automatically.
+// Failure here never blocks the WhatsApp deep link below — that stays the
+// visible fallback either way.
+function sendBookingToServer({ name, phone, email, service, date, time, stylist }) {
+  fetch(BOOKING_API_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body: JSON.stringify({
+      customer_name: name,
+      customer_phone: phone,
+      customer_email: email || "",
+      service_name: service,
+      staff_name: stylist && stylist !== "Any available stylist" ? stylist : "",
+      appointment_date: date,
+      appointment_slot: to24Hour(time),
+    }),
   }).catch(() => {});
 }
 
+// Every price here is a placeholder written for this demo — see CONTENT-TO-REPLACE.md.
+// Durations are set to how long the service realistically takes on a salon floor,
+// so the menu still reads as credible to an owner before they swap in real numbers.
 const SERVICE_CATEGORIES = [
   { id: "hair", label: "Hair Styling", items: [
     { name: "Fringe / Bangs Trim", duration: "15 min", price: 99 },
     { name: "Dry Haircut & Finish", duration: "30 min", price: 299 },
-    { name: "Haircut & Blow-Dry Style", duration: "50 min", price: 599 },
-    { name: "Root Touch-Up", duration: "60 min", price: 1099 },
-    { name: "Global Hair Colour", duration: "90 min", price: 1799 },
-  ]},
-  { id: "makeup", label: "Makeup", items: [
-    { name: "Day Makeup (Base + Eyes)", duration: "40 min", price: 799 },
-    { name: "Party Makeup", duration: "60 min", price: 1599 },
-    { name: "Engagement Makeup", duration: "90 min", price: 3499 },
-    { name: "HD Airbrush Makeup", duration: "75 min", price: 4999 },
-  ]},
-  { id: "skin", label: "Skin & Facial", items: [
-    { name: "Express Clean-Up", duration: "25 min", price: 449 },
-    { name: "Classic Facial", duration: "45 min", price: 899 },
-    { name: "De-Tan Treatment", duration: "30 min", price: 649 },
-    { name: "Brightening Facial", duration: "60 min", price: 1699 },
+    { name: "Haircut & Blow-Dry Style", duration: "60 min", price: 599 },
+    { name: "Blow-Dry & Styling", duration: "45 min", price: 499 },
+    { name: "Traditional / Party Hairstyle", duration: "60 min", price: 999 },
+    { name: "Braided Updo", duration: "45 min", price: 799 },
+    { name: "Root Touch-Up", duration: "75 min", price: 1099 },
+    { name: "Global Hair Colour", duration: "150 min", price: 1799 },
+    { name: "Balayage & Highlights", duration: "210 min", price: 4499 },
   ]},
   { id: "treatments", label: "Hair Treatments", items: [
     { name: "Hair Spa", duration: "45 min", price: 949 },
-    { name: "Scalp Detox Treatment", duration: "40 min", price: 1099 },
-    { name: "Hair Botox Treatment", duration: "120 min", price: 3799 },
-    { name: "Keratin Smoothening", duration: "150 min", price: 4499 },
+    { name: "Scalp Detox Treatment", duration: "45 min", price: 1099 },
+    { name: "Hair Oil Head Massage", duration: "30 min", price: 499 },
+    { name: "Hair Smoothening", duration: "180 min", price: 3999 },
+    { name: "Hair Botox Treatment", duration: "90 min", price: 3799 },
+    { name: "Keratin Treatment", duration: "180 min", price: 4499 },
+  ]},
+  { id: "skin", label: "Skin & Facial", items: [
+    { name: "Express Clean-Up", duration: "30 min", price: 449 },
+    { name: "Classic Facial", duration: "60 min", price: 899 },
+    { name: "De-Tan Treatment", duration: "45 min", price: 649 },
+    { name: "Brightening Facial", duration: "60 min", price: 1699 },
+    { name: "Hydra Facial", duration: "75 min", price: 2999 },
+    { name: "Instant Glow Mask", duration: "20 min", price: 399 },
+  ]},
+  { id: "makeup", label: "Makeup", items: [
+    { name: "Day Makeup (Base + Eyes)", duration: "45 min", price: 799 },
+    { name: "Party Makeup", duration: "60 min", price: 1599 },
+    { name: "Engagement Makeup", duration: "90 min", price: 3499 },
+    { name: "HD Airbrush Makeup", duration: "90 min", price: 4999 },
+    { name: "Makeup Trial", duration: "90 min", price: 1999 },
+    { name: "One-to-One Makeup Lesson", duration: "90 min", price: 2499 },
+  ]},
+  { id: "drape", label: "Saree & Draping", items: [
+    { name: "Saree Draping", duration: "30 min", price: 499 },
+    { name: "Saree Pre-Pleating", duration: "30 min", price: 399 },
+    { name: "Draping + Hairstyle", duration: "60 min", price: 1199 },
+    { name: "Lehenga & Dupatta Setting", duration: "30 min", price: 599 },
+  ]},
+  { id: "bridal", label: "Bridal", items: [
+    { name: "Bridal Trial", duration: "120 min", price: 2999 },
+    { name: "Bridal Makeup & Hair", duration: "240 min", price: 14999 },
+    { name: "Bridal Beauty Package", duration: "300 min", price: 19999 },
+    { name: "Pre-Bridal Programme", duration: "Multi-session", price: 11999 },
   ]},
   { id: "nails", label: "Nails", items: [
     { name: "Nail Art (per nail)", duration: "10 min", price: 79 },
-    { name: "Classic Manicure", duration: "30 min", price: 349 },
-    { name: "Classic Pedicure", duration: "45 min", price: 449 },
+    { name: "Classic Manicure", duration: "45 min", price: 349 },
+    { name: "Classic Pedicure", duration: "60 min", price: 449 },
+    { name: "Spa Manicure & Pedicure", duration: "90 min", price: 1299 },
     { name: "Gel Polish Upgrade", duration: "45 min", price: 799 },
+    { name: "Nail Extensions", duration: "90 min", price: 1999 },
   ]},
   { id: "waxing", label: "Waxing & Threading", items: [
     { name: "Upper Lip Threading", duration: "5 min", price: 25 },
     { name: "Eyebrow Threading", duration: "10 min", price: 39 },
-    { name: "Full Arms Waxing", duration: "20 min", price: 299 },
-    { name: "Full Legs Waxing", duration: "30 min", price: 449 },
+    { name: "Full Arms Waxing", duration: "30 min", price: 299 },
+    { name: "Full Legs Waxing", duration: "45 min", price: 449 },
+    { name: "Full Body Waxing", duration: "90 min", price: 1999 },
+  ]},
+  { id: "brows", label: "Brows, Lashes & Piercing", items: [
+    { name: "Ear Piercing (pair)", duration: "15 min", price: 299 },
+    { name: "Brow Shaping & Tint", duration: "30 min", price: 499 },
+    { name: "Lash Lift & Tint", duration: "60 min", price: 1799 },
+    { name: "Eyelash Extensions", duration: "120 min", price: 2999 },
+    { name: "Semi-Permanent Brows", duration: "150 min", price: 8999 },
+  ]},
+  { id: "wellness", label: "Wellness", items: [
+    { name: "Head, Neck & Shoulder Massage", duration: "30 min", price: 599 },
+    { name: "Foot Reflexology", duration: "45 min", price: 899 },
+    { name: "Back Clean-Up", duration: "45 min", price: 999 },
+    { name: "Full Body Polish", duration: "60 min", price: 2499 },
+    { name: "Pre-Bridal Body Ritual", duration: "120 min", price: 4999 },
   ]},
 ];
 
@@ -140,7 +207,7 @@ document.getElementById("bridalGrid").innerHTML = BRIDAL_LOOKS.map(look => `
 
 // ============ GALLERY ============
 document.getElementById("galleryGrid").innerHTML = GALLERY_IMAGES.map((src, i) => `
-  <img src="${src}" alt="Vayra salon work sample ${i + 1}" loading="lazy">
+  <img src="${src}" alt="Yourz salon work sample ${i + 1}" loading="lazy">
 `).join("");
 
 // ============ REVIEWS ============
@@ -197,13 +264,11 @@ quickForm.addEventListener("submit", (e) => {
 
   if (!name || !phone) return;
 
-  sendBookingToServer({
-    name, phone, service, category: "Quick Request", date,
-    time: "", stylist: "", notes: message, reference: "",
-  });
-
+  // No real time slot here by design (Quick Request is a loose "call us back"
+  // ask, not a scheduled appointment) — the booking engine needs both date and
+  // time, so this stays WhatsApp-only rather than saving a fake slot.
   const text =
-    `Hi Vayra! I'd like to request an appointment.%0A%0A` +
+    `Hi Yourz! I'd like to request an appointment.%0A%0A` +
     `*Name:* ${encodeURIComponent(name)}%0A` +
     `*Phone:* ${encodeURIComponent(phone)}%0A` +
     `*Preferred Service:* ${encodeURIComponent(service)}%0A` +
@@ -298,6 +363,7 @@ function renderSummary() {
     <div><span>Stylist</span><span>${escapeHtml(s.stylist)}</span></div>
     <div><span>Name</span><span>${escapeHtml(s.name) || "—"}</span></div>
     <div><span>Phone</span><span>${escapeHtml(s.phone) || "—"}</span></div>
+    ${s.email ? `<div><span>Email</span><span>${escapeHtml(s.email)}</span></div>` : ""}
     ${s.notes ? `<div><span>Notes</span><span>${escapeHtml(s.notes)}</span></div>` : ""}
   `;
 }
@@ -311,6 +377,7 @@ nextBtn.addEventListener("click", () => {
     if (!name || !phone) { alert("Please enter your name and phone number."); return; }
     bookingState.name = name;
     bookingState.phone = phone;
+    bookingState.email = document.getElementById("bEmail").value.trim();
     bookingState.stylist = document.getElementById("bStylist").value;
     bookingState.notes = document.getElementById("bNotes").value.trim();
   }
@@ -321,15 +388,16 @@ backBtn.addEventListener("click", () => goToStep(Math.max(currentStep - 1, 1)));
 
 confirmBtn.addEventListener("click", () => {
   const s = bookingState;
-  const ref = "VY-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+  const ref = "YZ-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 
   sendBookingToServer({
-    name: s.name, phone: s.phone, service: s.service.name, category: s.service.category,
-    date: s.date, time: s.time, stylist: s.stylist, notes: s.notes, reference: ref,
+    name: s.name, phone: s.phone, email: s.email,
+    service: `${s.service.name} (${s.service.category})`,
+    date: s.date, time: s.time, stylist: s.stylist,
   });
 
   const text =
-    `Hi Vayra! I'd like to confirm an appointment.%0A%0A` +
+    `Hi Yourz! I'd like to confirm an appointment.%0A%0A` +
     `*Reference:* ${ref}%0A` +
     `*Service:* ${encodeURIComponent(s.service.name)} (${encodeURIComponent(s.service.category)})%0A` +
     `*Date:* ${encodeURIComponent(s.date)}%0A` +
