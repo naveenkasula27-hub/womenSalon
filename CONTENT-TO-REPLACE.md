@@ -1,6 +1,6 @@
 # Replace before sending to a real salon owner
 
-This is a **demo pitch site** for a fictional salon ("Yourz Women's Salon & Spa", Banjara Hills, Hyderabad).
+This is a **demo pitch site** for a fictional salon ("Yourz Women's Salon & Spa", Tarnaka, Hyderabad).
 Everything below is placeholder and must be swapped for the real salon's details before this is presented as "their" site.
 
 ## Identity
@@ -52,10 +52,18 @@ Both booking flows (Quick Request and Full Appointment Booking) end by opening a
 engine expects. **Two test bookings (27 Dec, 11:30 am, named "TEST BOOKING - ignore")
 are sitting in the dashboard and should be deleted.**
 
-### Hours — site side now set, dashboard still to do
-The site now advertises **10:00 AM - 10:00 PM** and offers **2-hour slots at 10, 12, 2, 4,
-6 and 8** (last slot finishes by closing). For the engine to agree, set this in the owner
-dashboard (Settings tab) for the `yourz` business:
+### Hours — the dashboard is now the single source of truth
+The booking step asks the engine for the real slots of the chosen date
+(`GET /api/yourz/available-slots?date=…`) and renders what comes back, greying out anything
+already `full`. **So hours, slot length and capacity are now set in the dashboard only** —
+there is nothing to mirror in script.js. The `TIME_SLOTS` list that remains in script.js is
+a fallback, shown only when the engine can't be reached (offline, 5xx, blocked), together
+with a line telling the visitor the exact slot will be confirmed by message. Keep it roughly
+in step with the dashboard so that fallback isn't misleading.
+
+The site advertises **10:00 AM - 10:00 PM** in its Visit section, which is still plain text.
+For the engine to match it, set this in the owner dashboard (Settings tab) for the `yourz`
+business:
 
 | Setting | Set to |
 | --- | --- |
@@ -64,11 +72,11 @@ dashboard (Settings tab) for the `yourz` business:
 | Slot duration | `120` minutes |
 | Slot capacity | `4` (= how many clients can be in chairs at once) |
 
-Until those are saved, the engine still generates its own 09:00-17:45 slots and will accept
-an 8:00 PM booking as a time it thinks the salon is shut. The site's `TIME_SLOTS` list in
-script.js is hardcoded — it does not read `/available-slots` yet, so **if the hours change in
-the dashboard they must be changed in script.js too.** Wiring the site to the live slots
-endpoint would remove that whole class of mismatch.
+Until those are saved the engine still generates 09:00-17:45 in 15-minute steps — and
+because the site now shows the engine's real slots, **that is what a visitor sees**: 36
+quarter-hour slots ending at 5:45 PM, not the six 2-hour slots the Visit section promises.
+Confirmed live on 2026-12-26. Saving those four settings fixes the site and the engine in
+one go.
 
 Also still empty for this tenant: **services and staff**, so the dashboard has no catalogue
 to filter bookings by.

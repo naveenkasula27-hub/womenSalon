@@ -5,6 +5,7 @@ const WHATSAPP_NUMBER = "917729069137"; // UnityWebWorks business WhatsApp — d
 // salon is registered there under the slug "yourz". It owns the real booking
 // record, the owner dashboard, and all WhatsApp/email automation.
 const BOOKING_API_URL = "https://booking.unitywebworks.com/api/yourz/bookings";
+const SLOTS_API_URL = "https://booking.unitywebworks.com/api/yourz/available-slots";
 
 // "11:30 AM" -> "11:30" (24h), the format the booking engine expects.
 function to24Hour(time12) {
@@ -20,9 +21,9 @@ function to24Hour(time12) {
 // Saves the booking into the salon's general-booking record, which triggers its
 // own WhatsApp/email confirmation automatically.
 //
-// This site shows a fixed slot list rather than reading the engine's live
-// /available-slots, so two people can pick the same slot. The engine re-checks
-// capacity and answers 409 when a slot has just gone — returning the status
+// The booking step reads /available-slots and greys out full slots, but that is
+// a snapshot: a slot can fill between the grid being drawn and Confirm being
+// pressed. The engine re-checks capacity and answers 409 then — returning the status
 // lets the caller say so instead of showing a confirmation for a booking that
 // was never saved. Any other failure (network, 5xx) is non-blocking: the
 // WhatsApp deep link stays the visible fallback.
@@ -156,11 +157,34 @@ const GALLERY_IMAGES = [
 // client reviews to show (e.g. copied from Google/Instagram with their permission).
 const REVIEWS = [];
 
-// Must match the booking engine's settings for this salon: open 10:00, close 22:00,
-// 2-hour slots. Last slot is 8:00 PM so the appointment still finishes by closing.
-// If the hours change in the dashboard, change them here too — this list is
-// hardcoded, it does not read /available-slots yet.
+// Fallback only. The booking step asks the engine for the real slots of the
+// chosen date (hours, slot length and capacity all come from the owner's
+// dashboard). This list is what shows if the engine can't be reached, so keep it
+// in step with the dashboard: open 10:00, close 22:00, 2-hour slots, last start
+// 8:00 PM so the appointment still finishes by closing.
 const TIME_SLOTS = ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM", "8:00 PM"];
+
+// Asks the engine which slots exist on this date and which are already full.
+// Returns null on any failure so the caller can fall back to TIME_SLOTS rather
+// than show an empty grid.
+async function fetchAvailableSlots(date) {
+  try {
+    const res = await fetch(`${SLOTS_API_URL}?date=${encodeURIComponent(date)}`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data) || data.length === 0) return null;
+    return data
+      .filter(s => !s.isPast)
+      .map(s => ({
+        // "10:00 am" -> "10:00 AM", the format to24Hour() and the WhatsApp
+        // message already use everywhere else on this page.
+        label: String(s.time12 || s.time).toUpperCase(),
+        full: Boolean(s.full),
+      }));
+  } catch {
+    return null;
+  }
+}
 
 // Escapes user-typed text before it is inserted via innerHTML, so a name/phone/notes
 // field containing HTML (e.g. "<img onerror=...>") renders as plain text, not markup.
@@ -343,11 +367,33 @@ function renderBookServiceList() {
   });
 }
 
+// The slots currently on screen: either what the engine returned for the chosen
+// date, or the TIME_SLOTS fallback (nothing marked full, since without the
+// engine we can't know).
+let slotList = TIME_SLOTS.map(t => ({ label: t, full: false }));
+let slotsAreLive = false;
+// Guards against a slow answer for an earlier date overwriting a later one.
+let slotRequestId = 0;
+
 function renderTimeGrid() {
-  bookTimeGrid.innerHTML = TIME_SLOTS.map(t =>
-    `<div class="time-slot ${bookingState.time === t ? "selected" : ""}" data-time="${t}">${t}</div>`
-  ).join("");
+  const note = document.getElementById("slotSourceNote");
+  if (note) {
+    // Only worth saying once a date is picked and the engine didn't answer —
+    // before that, the grid is just our usual times by design.
+    note.textContent = (bookingState.date && !slotsAreLive)
+      ? "Showing our usual times — we'll confirm the exact slot when we message you back."
+      : "";
+  }
+
+  bookTimeGrid.innerHTML = slotList.map(s => {
+    const classes = ["time-slot"];
+    if (s.full) classes.push("full");
+    if (bookingState.time === s.label) classes.push("selected");
+    return `<div class="${classes.join(" ")}" data-time="${s.label}"${s.full ? ' title="Fully booked"' : ""}>${s.label}${s.full ? "<span class=\"slot-tag\">Full</span>" : ""}</div>`;
+  }).join("");
+
   bookTimeGrid.querySelectorAll(".time-slot").forEach(el => {
+    if (el.classList.contains("full")) return; // not selectable
     el.addEventListener("click", () => {
       bookingState.time = el.dataset.time;
       renderTimeGrid();
@@ -355,7 +401,29 @@ function renderTimeGrid() {
   });
 }
 
-bookDateInput.addEventListener("change", () => { bookingState.date = bookDateInput.value; });
+// Loads the engine's slots for the chosen date and redraws the grid. Any
+// previously picked time that is no longer offered (or has filled up since) is
+// cleared, so the summary can't show a slot the engine would reject.
+async function loadSlotsForDate(date) {
+  const myRequest = ++slotRequestId;
+  bookTimeGrid.innerHTML = '<div class="slot-loading">Checking what\'s free…</div>';
+
+  const live = date ? await fetchAvailableSlots(date) : null;
+  if (myRequest !== slotRequestId) return; // a newer date was picked meanwhile
+
+  slotsAreLive = live !== null;
+  slotList = live || TIME_SLOTS.map(t => ({ label: t, full: false }));
+
+  if (bookingState.time && !slotList.some(s => s.label === bookingState.time && !s.full)) {
+    bookingState.time = null;
+  }
+  renderTimeGrid();
+}
+
+bookDateInput.addEventListener("change", () => {
+  bookingState.date = bookDateInput.value;
+  loadSlotsForDate(bookingState.date);
+});
 
 function goToStep(step) {
   currentStep = step;
@@ -368,6 +436,9 @@ function goToStep(step) {
   backBtn.hidden = step === 1;
   nextBtn.hidden = step === 4;
   confirmBtn.hidden = step !== 4;
+  // Re-check on every arrival at the date/time step: a slot can fill up while
+  // someone is still deciding, and the grid should not go stale behind them.
+  if (step === 2 && bookingState.date) loadSlotsForDate(bookingState.date);
   if (step === 4) renderSummary();
 }
 

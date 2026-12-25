@@ -158,6 +158,13 @@ section{padding:72px 0;}
 .time-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-top:12px;}
 .time-slot{padding:12px 8px;border-radius:10px;border:1.5px solid #e4d2d6;text-align:center;font-size:.85rem;font-weight:600;cursor:pointer;background:#fdfbfa;min-height:44px;}
 .time-slot.selected{background:var(--plum);color:#fff;border-color:var(--plum);}
+/* Fully booked slots stay visible — seeing that 4 PM is gone is useful — but
+   are clearly not clickable. */
+.time-slot.full{background:#f2eeee;color:#a89ea0;border-color:#ece3e4;cursor:not-allowed;text-decoration:line-through;}
+.time-slot .slot-tag{display:block;font-size:.65rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;margin-top:2px;}
+.slot-loading{padding:12px 8px;font-size:.85rem;color:#8a7c7e;grid-column:1/-1;}
+.slot-source-note{margin:8px 0 0;font-size:.78rem;color:#8a7c7e;}
+.slot-source-note:empty{display:none;}
 .summary-card{background:var(--blush-deep);border-radius:14px;padding:20px;margin-bottom:16px;font-size:.92rem;}
 .summary-card div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(122,35,64,.15);}
 .summary-card div:last-child{border-bottom:none;}
