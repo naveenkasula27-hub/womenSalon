@@ -17,24 +17,34 @@ function to24Hour(time12) {
   return String(hour).padStart(2, "0") + ":" + m[2];
 }
 
-// Fire-and-forget: saves the booking into the salon's general-booking record,
-// which triggers its own WhatsApp/email confirmation automatically.
-// Failure here never blocks the WhatsApp deep link below — that stays the
-// visible fallback either way.
-function sendBookingToServer({ name, phone, email, service, date, time, stylist }) {
-  fetch(BOOKING_API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      customer_name: name,
-      customer_phone: phone,
-      customer_email: email || "",
-      service_name: service,
-      staff_name: stylist && stylist !== "Any available stylist" ? stylist : "",
-      appointment_date: date,
-      appointment_slot: to24Hour(time),
-    }),
-  }).catch(() => {});
+// Saves the booking into the salon's general-booking record, which triggers its
+// own WhatsApp/email confirmation automatically.
+//
+// This site shows a fixed slot list rather than reading the engine's live
+// /available-slots, so two people can pick the same slot. The engine re-checks
+// capacity and answers 409 when a slot has just gone — returning the status
+// lets the caller say so instead of showing a confirmation for a booking that
+// was never saved. Any other failure (network, 5xx) is non-blocking: the
+// WhatsApp deep link stays the visible fallback.
+async function sendBookingToServer({ name, phone, email, service, date, time, stylist }) {
+  try {
+    const res = await fetch(BOOKING_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customer_name: name,
+        customer_phone: phone,
+        customer_email: email || "",
+        service_name: service,
+        staff_name: stylist && stylist !== "Any available stylist" ? stylist : "",
+        appointment_date: date,
+        appointment_slot: to24Hour(time),
+      }),
+    });
+    return { ok: res.ok, status: res.status };
+  } catch {
+    return { ok: false, status: 0 }; // offline / blocked — fall through to WhatsApp
+  }
 }
 
 // Every price here is a placeholder written for this demo — see CONTENT-TO-REPLACE.md.
@@ -390,7 +400,10 @@ confirmBtn.addEventListener("click", () => {
   const s = bookingState;
   const ref = "YZ-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 
-  sendBookingToServer({
+  // Started here, read after the WhatsApp window has opened: window.open has to
+  // stay inside the click's own task or the browser treats it as a pop-up and
+  // blocks it, so the save is not awaited before that line.
+  const saved = sendBookingToServer({
     name: s.name, phone: s.phone, email: s.email,
     service: `${s.service.name} (${s.service.category})`,
     date: s.date, time: s.time, stylist: s.stylist,
@@ -410,6 +423,15 @@ confirmBtn.addEventListener("click", () => {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
   document.getElementById("refCode").textContent = ref;
   fullSuccess.classList.add("show");
+
+  // 409 = someone took this slot between the page loading and Confirm. The
+  // WhatsApp message has already gone, so the salon can still sort it out —
+  // but don't let the screen imply the slot is held when it isn't.
+  saved.then(({ status }) => {
+    const warn = document.getElementById("slotWarning");
+    if (!warn) return;
+    warn.hidden = status !== 409;
+  });
 });
 
 renderBookCategoryTabs();

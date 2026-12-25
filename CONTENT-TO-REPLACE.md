@@ -45,6 +45,21 @@ The `REVIEWS` array in `script.js` is now **empty on purpose** (no fabricated 5-
 ## Booking behavior (by design, no backend)
 Both booking flows (Quick Request and Full Appointment Booking) end by opening a pre-filled WhatsApp message to the salon's number — there is no live calendar, no real slot-blocking, and no database. This matches how most Indian salon chains actually operate: a lead form plus a human callback/WhatsApp confirmation, not live booking. If the client later wants true real-time slot booking with staff calendars, that is a separate, bigger build (e.g. integrating a booking engine or building one with n8n + a calendar).
 
+## Booking endpoint — tested live 2026-12-25
+`POST booking.unitywebworks.com/api/yourz/bookings` works: the `yourz` tenant exists
+("Yourz Salon"), a real booking came back **HTTP 201** and was readable again through
+`/bookings/by-phone/`. Field names and the 12h -> 24h time conversion all match what the
+engine expects. **Two test bookings (27 Dec, 11:30 am, named "TEST BOOKING - ignore")
+are sitting in the dashboard and should be deleted.**
+
+Two mismatches found, neither fixed yet:
+- **Opening hours disagree.** The engine generates 15-minute slots from **09:00 to 17:45**
+  for this tenant; the site advertises 10:00 AM - 8:00 PM and offers slots up to 7:00 PM.
+  The API does not reject a slot outside its own hours, so a 7:00 PM booking is saved as a
+  real appointment at a time the engine thinks the salon is shut. Fix one side or the other.
+- **Services and staff are empty** in the engine for this tenant, so bookings arrive with
+  free-text service names and the dashboard has no catalogue to filter by.
+
 ## Originality note
 All service names/prices, bridal look names, stylist names and reviews on this site are original — written for this demo, not copied from any real salon's site, menu or review. Prices are realistic-but-invented, deliberately spread from very low (₹25 threading) to high-end (₹19,999 bridal package) so the price list looks like a real salon's, not a flat placeholder list.
 

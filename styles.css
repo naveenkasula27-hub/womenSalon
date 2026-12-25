@@ -136,6 +136,8 @@ section{padding:72px 0;}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--plum);}
 .form-success{display:none;margin-top:16px;background:#e9f6ec;color:#1f6b3a;padding:14px 16px;border-radius:10px;font-size:.88rem;}
 .form-success.show{display:block;}
+.slot-warning{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(31,107,58,.2);color:#8a5a00;}
+.slot-warning[hidden]{display:none;}
 
 .steps-indicator{display:flex;justify-content:space-between;margin-bottom:28px;gap:8px;}
 .step-dot{flex:1;text-align:center;font-weight:700;font-size:.9rem;color:#c9b7bc;position:relative;padding-bottom:8px;border-bottom:3px solid #eee0e3;}
