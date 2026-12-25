@@ -61,22 +61,23 @@ a fallback, shown only when the engine can't be reached (offline, 5xx, blocked),
 with a line telling the visitor the exact slot will be confirmed by message. Keep it roughly
 in step with the dashboard so that fallback isn't misleading.
 
-The site advertises **10:00 AM - 10:00 PM** in its Visit section, which is still plain text.
-For the engine to match it, set this in the owner dashboard (Settings tab) for the `yourz`
-business:
+The site advertises **10:00 AM - 10:00 PM** in its Visit section. The engine now agrees —
+these were written to the `yourz` business record on 2026-12-26:
 
-| Setting | Set to |
+| Setting | Value |
 | --- | --- |
 | Open | `10:00` |
 | Close | `22:00` |
 | Slot duration | `120` minutes |
-| Slot capacity | `4` (= how many clients can be in chairs at once) |
+| Slot capacity | `5` (left as it was = chairs working at once) |
 
-Until those are saved the engine still generates 09:00-17:45 in 15-minute steps — and
-because the site now shows the engine's real slots, **that is what a visitor sees**: 36
-quarter-hour slots ending at 5:45 PM, not the six 2-hour slots the Visit section promises.
-Confirmed live on 2026-12-26. Saving those four settings fixes the site and the engine in
-one go.
+Verified live the same day: `/api/yourz/available-slots` returns exactly six slots, 10:00 am
+through 8:00 pm. Site and engine match.
+
+Owner login for this tenant is **hello@unitywebworks.com** at
+`booking.unitywebworks.com/dashboard`. There is no password-reset route in the engine and
+passwords are bcrypt-hashed, so a forgotten one has to be replaced in the database, not
+recovered.
 
 Also still empty for this tenant: **services and staff**, so the dashboard has no catalogue
 to filter bookings by.
