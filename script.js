@@ -1,5 +1,5 @@
 // ============ DATA (placeholder — replace with real salon data) ============
-const WHATSAPP_NUMBER = "919876543210"; // placeholder number
+const WHATSAPP_NUMBER = "917729069137"; // UnityWebWorks business WhatsApp — demo enquiries reach us, not a salon
 
 // UnityWebWorks' general-booking engine (booking.unitywebworks.com) — this
 // salon is registered there under the slug "yourz". It owns the real booking

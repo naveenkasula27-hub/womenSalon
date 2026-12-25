@@ -5,11 +5,23 @@ Everything below is placeholder and must be swapped for the real salon's details
 
 ## Identity
 - [x] Salon name set to **Yourz** (Women's Salon & Spa) — checked, as of this name no clash with a real salon was found. Confirm your final pick before launch and update everywhere if it changes.
-- [ ] Area/city "Banjara Hills, Hyderabad" → real location
 - [ ] Logo mark (currently a simple SVG) → real logo if they have one
-- [ ] Address in Visit section (`Road No. 12, Banjara Hills...`) → real address
-- [ ] Phone/WhatsApp number `+91 98765 43210` (appears in index.html hero, bridal CTA, floating button, visit section, and `WHATSAPP_NUMBER` in script.js) → real salon number
-- [ ] Map embed (currently a generic "Banjara Hills" search) → real pinned location
+
+### Contact details now point to UnityWebWorks (deliberate, while this is a pitch demo)
+The invented salon contact details are gone. Every way of getting in touch now reaches
+UnityWebWorks, so anyone who finds this demo and enquires reaches us, not a dead number:
+
+- Area/city: **Tarnaka, Hyderabad** (title, meta description, hero eyebrow, footer)
+- Address: Street No. 5, Manikeshnagar Colony, Tarnaka, Hyderabad, Telangana 500017
+- Phone / WhatsApp: **+91 77290 69137** (hero, bridal CTA, floating button, visit section,
+  and `WHATSAPP_NUMBER` in script.js)
+- Email: hello@unitywebworks.com
+- Instagram: instagram.com/unitywebworks · Map embed and Maps link: the Tarnaka address
+
+**When this is sold to a real salon, all of the above must be swapped for theirs** — these are
+UWW's own details, not the salon's, and leaving them on a client's live site would send that
+salon's customers to us. The footer says plainly that it is a demo and that enquiries reach
+UnityWebWorks; update that line too at handover.
 
 ## Stats bar — removed
 The hero's "9+ yrs / 12,000+ happy clients / 14 expert stylists / 4.8★ Google rating" row was fabricated and has been **removed entirely** rather than kept as placeholder. Add it back only with real numbers, once you have them.
