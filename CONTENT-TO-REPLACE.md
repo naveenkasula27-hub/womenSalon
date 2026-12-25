@@ -52,15 +52,34 @@ Both booking flows (Quick Request and Full Appointment Booking) end by opening a
 engine expects. **Two test bookings (27 Dec, 11:30 am, named "TEST BOOKING - ignore")
 are sitting in the dashboard and should be deleted.**
 
-Two mismatches found, neither fixed yet:
-- **Opening hours disagree.** The engine generates 15-minute slots from **09:00 to 17:45**
-  for this tenant; the site advertises 10:00 AM - 8:00 PM and offers slots up to 7:00 PM.
-  The API does not reject a slot outside its own hours, so a 7:00 PM booking is saved as a
-  real appointment at a time the engine thinks the salon is shut. Fix one side or the other.
-- **Services and staff are empty** in the engine for this tenant, so bookings arrive with
-  free-text service names and the dashboard has no catalogue to filter by.
+### Hours — site side now set, dashboard still to do
+The site now advertises **10:00 AM - 10:00 PM** and offers **2-hour slots at 10, 12, 2, 4,
+6 and 8** (last slot finishes by closing). For the engine to agree, set this in the owner
+dashboard (Settings tab) for the `yourz` business:
+
+| Setting | Set to |
+| --- | --- |
+| Open | `10:00` |
+| Close | `22:00` |
+| Slot duration | `120` minutes |
+| Slot capacity | `4` (= how many clients can be in chairs at once) |
+
+Until those are saved, the engine still generates its own 09:00-17:45 slots and will accept
+an 8:00 PM booking as a time it thinks the salon is shut. The site's `TIME_SLOTS` list in
+script.js is hardcoded — it does not read `/available-slots` yet, so **if the hours change in
+the dashboard they must be changed in script.js too.** Wiring the site to the live slots
+endpoint would remove that whole class of mismatch.
+
+Also still empty for this tenant: **services and staff**, so the dashboard has no catalogue
+to filter bookings by.
+
+Note: four services run longer than one 2-hour slot (balayage 3.5h, smoothening and keratin
+3h, bridal 4-5h). The engine books them into a single slot, so the chair is really occupied
+past the next slot's start. With capacity 4 that is absorbed in practice, but a salon running
+several long services at once would need per-service durations, which the engine does not
+have yet.
 
 ## Originality note
-All service names/prices, bridal look names, stylist names and reviews on this site are original — written for this demo, not copied from any real salon's site, menu or review. Prices are realistic-but-invented, deliberately spread from very low (₹25 threading) to high-end (₹19,999 bridal package) so the price list looks like a real salon's, not a flat placeholder list.
+All service names/prices, bridal look names, stylist names and reviews on this site are original — written for this demo, not copied from any real salon's site, menu or review. Prices were re-set on 2026-12-25 against a printed 2026 price list from a Hyderabad women's salon, so the menu sits at real local market rates (₹30 upper-lip threading up to ₹9,999 bridal package) rather than invented numbers. **Calibrated, not copied:** the reference was used to judge what each kind of service costs in this market. No competitor's service names, menu wording, descriptions, images, package contents or business details were reproduced, and the reference salon is not named anywhere on the site.
 
-The menu covers 10 categories / 56 services. Category coverage was decided by looking at what competing Hyderabad salons actually offer (so nothing obvious is missing), but every service name, duration, price and line of description here was written from scratch — no competitor's wording, descriptions, images, package names or price points were copied.
+The menu covers 10 categories / 58 services. Category coverage was decided by looking at what competing Hyderabad salons actually offer (so nothing obvious is missing), but every service name, duration and line of description here was written from scratch, and prices were set to market level rather than lifted line by line — no competitor's wording, descriptions, images or package contents were copied.

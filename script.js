@@ -47,71 +47,75 @@ async function sendBookingToServer({ name, phone, email, service, date, time, st
   }
 }
 
-// Every price here is a placeholder written for this demo — see CONTENT-TO-REPLACE.md.
-// Durations are set to how long the service realistically takes on a salon floor,
-// so the menu still reads as credible to an owner before they swap in real numbers.
+// Prices are placeholders for this demo — see CONTENT-TO-REPLACE.md — but they are
+// calibrated against a printed 2026 price list from a Hyderabad women's salon, so the
+// menu sits at real local market rates instead of invented ones. Calibrated, not
+// copied: no other salon's service names, wording or price list is reproduced here.
+// Durations are how long each service realistically takes on a salon floor.
 const SERVICE_CATEGORIES = [
   { id: "hair", label: "Hair Styling", items: [
-    { name: "Fringe / Bangs Trim", duration: "15 min", price: 99 },
+    { name: "Fringe / Bangs Trim", duration: "15 min", price: 199 },
     { name: "Dry Haircut & Finish", duration: "30 min", price: 299 },
-    { name: "Haircut & Blow-Dry Style", duration: "60 min", price: 599 },
-    { name: "Blow-Dry & Styling", duration: "45 min", price: 499 },
+    { name: "Haircut & Blow-Dry Style", duration: "60 min", price: 699 },
+    { name: "Blow-Dry & Styling", duration: "45 min", price: 399 },
     { name: "Traditional / Party Hairstyle", duration: "60 min", price: 999 },
     { name: "Braided Updo", duration: "45 min", price: 799 },
-    { name: "Root Touch-Up", duration: "75 min", price: 1099 },
-    { name: "Global Hair Colour", duration: "150 min", price: 1799 },
-    { name: "Balayage & Highlights", duration: "210 min", price: 4499 },
+    { name: "Root Touch-Up", duration: "75 min", price: 699 },
+    { name: "Global Hair Colour", duration: "150 min", price: 1599 },
+    { name: "Balayage & Highlights", duration: "210 min", price: 3499 },
   ]},
   { id: "treatments", label: "Hair Treatments", items: [
-    { name: "Hair Spa", duration: "45 min", price: 949 },
-    { name: "Scalp Detox Treatment", duration: "45 min", price: 1099 },
+    { name: "Hair Spa", duration: "45 min", price: 899 },
+    { name: "Anti-Dandruff Treatment", duration: "45 min", price: 1199 },
+    { name: "Anti Hair-Fall Treatment", duration: "60 min", price: 1499 },
     { name: "Hair Oil Head Massage", duration: "30 min", price: 499 },
-    { name: "Hair Smoothening", duration: "180 min", price: 3999 },
-    { name: "Hair Botox Treatment", duration: "90 min", price: 3799 },
-    { name: "Keratin Treatment", duration: "180 min", price: 4499 },
+    { name: "Hair Smoothening", duration: "180 min", price: 5999 },
+    { name: "Hair Botox Treatment", duration: "90 min", price: 4999 },
+    { name: "Keratin Treatment", duration: "180 min", price: 4999 },
   ]},
   { id: "skin", label: "Skin & Facial", items: [
     { name: "Express Clean-Up", duration: "30 min", price: 449 },
     { name: "Classic Facial", duration: "60 min", price: 899 },
-    { name: "De-Tan Treatment", duration: "45 min", price: 649 },
-    { name: "Brightening Facial", duration: "60 min", price: 1699 },
+    { name: "De-Tan Treatment", duration: "45 min", price: 349 },
+    { name: "Brightening Facial", duration: "60 min", price: 1499 },
     { name: "Hydra Facial", duration: "75 min", price: 2999 },
     { name: "Instant Glow Mask", duration: "20 min", price: 399 },
   ]},
   { id: "makeup", label: "Makeup", items: [
-    { name: "Day Makeup (Base + Eyes)", duration: "45 min", price: 799 },
-    { name: "Party Makeup", duration: "60 min", price: 1599 },
-    { name: "Engagement Makeup", duration: "90 min", price: 3499 },
-    { name: "HD Airbrush Makeup", duration: "90 min", price: 4999 },
+    { name: "Day Makeup (Base + Eyes)", duration: "45 min", price: 1499 },
+    { name: "Party Makeup", duration: "60 min", price: 2499 },
+    { name: "Engagement Makeup", duration: "90 min", price: 4999 },
+    { name: "HD Airbrush Makeup", duration: "90 min", price: 6499 },
     { name: "Makeup Trial", duration: "90 min", price: 1999 },
     { name: "One-to-One Makeup Lesson", duration: "90 min", price: 2499 },
   ]},
   { id: "drape", label: "Saree & Draping", items: [
-    { name: "Saree Draping", duration: "30 min", price: 499 },
-    { name: "Saree Pre-Pleating", duration: "30 min", price: 399 },
-    { name: "Draping + Hairstyle", duration: "60 min", price: 1199 },
-    { name: "Lehenga & Dupatta Setting", duration: "30 min", price: 599 },
+    { name: "Saree Draping", duration: "30 min", price: 749 },
+    { name: "Saree Pre-Pleating", duration: "30 min", price: 749 },
+    { name: "Draping + Hairstyle", duration: "60 min", price: 1599 },
+    { name: "Lehenga & Dupatta Setting", duration: "30 min", price: 799 },
   ]},
   { id: "bridal", label: "Bridal", items: [
-    { name: "Bridal Trial", duration: "120 min", price: 2999 },
-    { name: "Bridal Makeup & Hair", duration: "240 min", price: 14999 },
-    { name: "Bridal Beauty Package", duration: "300 min", price: 19999 },
-    { name: "Pre-Bridal Programme", duration: "Multi-session", price: 11999 },
+    { name: "Bridal Trial", duration: "120 min", price: 2499 },
+    { name: "Bridal Makeup & Hair", duration: "240 min", price: 7999 },
+    { name: "Reception Makeup & Hair", duration: "180 min", price: 6499 },
+    { name: "Bridal Beauty Package", duration: "300 min", price: 9999 },
   ]},
   { id: "nails", label: "Nails", items: [
-    { name: "Nail Art (per nail)", duration: "10 min", price: 79 },
-    { name: "Classic Manicure", duration: "45 min", price: 349 },
-    { name: "Classic Pedicure", duration: "60 min", price: 449 },
-    { name: "Spa Manicure & Pedicure", duration: "90 min", price: 1299 },
-    { name: "Gel Polish Upgrade", duration: "45 min", price: 799 },
-    { name: "Nail Extensions", duration: "90 min", price: 1999 },
+    { name: "Nail Art (per nail)", duration: "10 min", price: 99 },
+    { name: "Classic Manicure", duration: "45 min", price: 499 },
+    { name: "Classic Pedicure", duration: "60 min", price: 599 },
+    { name: "Spa Manicure & Pedicure", duration: "90 min", price: 1399 },
+    { name: "Gel Polish Upgrade", duration: "45 min", price: 749 },
+    { name: "Nail Extensions", duration: "90 min", price: 2799 },
   ]},
   { id: "waxing", label: "Waxing & Threading", items: [
-    { name: "Upper Lip Threading", duration: "5 min", price: 25 },
-    { name: "Eyebrow Threading", duration: "10 min", price: 39 },
-    { name: "Full Arms Waxing", duration: "30 min", price: 299 },
-    { name: "Full Legs Waxing", duration: "45 min", price: 449 },
-    { name: "Full Body Waxing", duration: "90 min", price: 1999 },
+    { name: "Upper Lip Threading", duration: "5 min", price: 30 },
+    { name: "Eyebrow Threading", duration: "10 min", price: 50 },
+    { name: "Full Face Threading", duration: "25 min", price: 249 },
+    { name: "Full Arms Waxing", duration: "30 min", price: 449 },
+    { name: "Full Legs Waxing", duration: "45 min", price: 599 },
+    { name: "Full Body Waxing", duration: "90 min", price: 2499 },
   ]},
   { id: "brows", label: "Brows, Lashes & Piercing", items: [
     { name: "Ear Piercing (pair)", duration: "15 min", price: 299 },
@@ -121,9 +125,9 @@ const SERVICE_CATEGORIES = [
     { name: "Semi-Permanent Brows", duration: "150 min", price: 8999 },
   ]},
   { id: "wellness", label: "Wellness", items: [
-    { name: "Head, Neck & Shoulder Massage", duration: "30 min", price: 599 },
-    { name: "Foot Reflexology", duration: "45 min", price: 899 },
-    { name: "Back Clean-Up", duration: "45 min", price: 999 },
+    { name: "Head, Neck & Shoulder Massage", duration: "30 min", price: 549 },
+    { name: "Foot Reflexology", duration: "45 min", price: 699 },
+    { name: "Back Clean-Up", duration: "45 min", price: 799 },
     { name: "Full Body Polish", duration: "60 min", price: 2499 },
     { name: "Pre-Bridal Body Ritual", duration: "120 min", price: 4999 },
   ]},
@@ -152,7 +156,11 @@ const GALLERY_IMAGES = [
 // client reviews to show (e.g. copied from Google/Instagram with their permission).
 const REVIEWS = [];
 
-const TIME_SLOTS = ["10:00 AM", "11:30 AM", "1:00 PM", "2:30 PM", "4:00 PM", "5:30 PM", "7:00 PM"];
+// Must match the booking engine's settings for this salon: open 10:00, close 22:00,
+// 2-hour slots. Last slot is 8:00 PM so the appointment still finishes by closing.
+// If the hours change in the dashboard, change them here too — this list is
+// hardcoded, it does not read /available-slots yet.
+const TIME_SLOTS = ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM", "8:00 PM"];
 
 // Escapes user-typed text before it is inserted via innerHTML, so a name/phone/notes
 // field containing HTML (e.g. "<img onerror=...>") renders as plain text, not markup.
