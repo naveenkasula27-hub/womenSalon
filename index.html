@@ -32,6 +32,7 @@
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#services">Services</a>
+      <a href="#how-it-works">How It Works</a>
       <a href="#bridal">Bridal</a>
       <a href="#gallery">Gallery</a>
       <a href="#reviews">Reviews</a>
@@ -45,6 +46,7 @@
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <div class="hero-overlay"></div>
+  <div class="hero-pattern" aria-hidden="true"></div>
   <img class="hero-bg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70"
        srcset="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=70 800w,
                https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70 1200w,
@@ -52,6 +54,15 @@
        sizes="100vw"
        fetchpriority="high"
        alt="Yourz salon interior with styling chairs">
+
+  <!-- Floating decorative chips — purely visual, hidden on small screens and under reduced motion -->
+  <div class="floating-chips" aria-hidden="true">
+    <span class="chip chip-1">💇‍♀️ Haircut</span>
+    <span class="chip chip-2">💄 Makeup</span>
+    <span class="chip chip-3">👰 Bridal</span>
+    <span class="chip chip-4">💅 Nails</span>
+  </div>
+
   <div class="hero-content">
     <span class="eyebrow">Tarnaka · Hyderabad</span>
     <h1>Look your best,<br><em>every single day.</em></h1>
@@ -60,23 +71,108 @@
       <a href="#booking" class="btn btn-primary">Book Appointment</a>
       <a href="https://wa.me/917729069137?text=Hi%20Yourz%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp Us</a>
     </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat"><b id="statCategories">10</b><span>Service Categories</span></div>
+      <div class="stat"><b id="statServices">58</b><span>Services on the Menu</span></div>
+      <div class="stat"><b>10–10</b><span>Open Daily (AM–PM)</span></div>
+      <div class="stat"><b>2 hr</b><span>Appointment Slots</span></div>
+    </div>
   </div>
 </section>
 
 <!-- ============ ABOUT STRIP ============ -->
 <section class="about" id="about">
+  <div class="bg-pattern bg-pattern-light" aria-hidden="true"></div>
   <div class="container about-grid">
     <div class="about-photo reveal">
       <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=70" alt="Stylist working on a client's hair at Yourz salon" loading="lazy">
+      <div class="about-photo-badge">
+        <b>100%</b><span>Female Staff</span>
+      </div>
     </div>
     <div class="about-body reveal">
       <span class="kicker">Why women choose Yourz</span>
       <h2 class="section-title">A salon built around you, not a menu card.</h2>
       <p>Every visit starts with a five-minute consultation — your hair history, your skin, the occasion — before a single product touches you. Our stylists retrain in-house every quarter, so techniques never go stale.</p>
       <div class="usp-row">
-        <div class="usp"><span class="icon">🌸</span><b>Female staff only</b><span>Comfortable, private rooms</span></div>
-        <div class="usp"><span class="icon">🧴</span><b>Professional-grade products</b><span>Salon-only color &amp; care lines, never diluted</span></div>
-        <div class="usp"><span class="icon">📅</span><b>Easy rescheduling</b><span>WhatsApp confirmation, always</span></div>
+        <div class="usp"><span class="icon-tile">🌸</span><div><b>Female staff only</b><span>Comfortable, private rooms</span></div></div>
+        <div class="usp"><span class="icon-tile">🧴</span><div><b>Professional-grade products</b><span>Salon-only color &amp; care lines, never diluted</span></div></div>
+        <div class="usp"><span class="icon-tile">📅</span><div><b>Easy rescheduling</b><span>WhatsApp confirmation, always</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how-it-works" class="how-it-works">
+  <div class="bg-pattern bg-pattern-dark" aria-hidden="true"></div>
+  <div class="bg-blob bg-blob-1" aria-hidden="true"></div>
+  <div class="bg-blob bg-blob-2" aria-hidden="true"></div>
+  <div class="container">
+    <span class="kicker center light">How Booking Works</span>
+    <h2 class="section-title center light">From browsing to booked, in three steps</h2>
+    <p class="section-sub center light">The booking tool below is live — this is what happens after you pick a service. <em>Screens and chat shown here use sample data.</em></p>
+
+    <div class="flow-grid">
+      <!-- Step 1 -->
+      <div class="flow-step reveal">
+        <div class="flow-step-number">1</div>
+        <div class="mockup mockup-slots" role="img" aria-label="Example time slot picker showing six two-hour slots, one selected and one marked full">
+          <div class="mockup-header"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span></div>
+          <div class="mockup-slot-grid">
+            <span class="mockup-slot">10:00 AM</span>
+            <span class="mockup-slot mockup-slot-selected">12:00 PM</span>
+            <span class="mockup-slot">2:00 PM</span>
+            <span class="mockup-slot mockup-slot-full">4:00 PM</span>
+            <span class="mockup-slot">6:00 PM</span>
+            <span class="mockup-slot">8:00 PM</span>
+          </div>
+        </div>
+        <h3>Pick your slot</h3>
+        <p>Real availability for the date you choose — full slots are greyed out automatically, so you never pick a time that's already taken.</p>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <svg viewBox="0 0 60 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 12h50M42 4l10 8-10 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/></svg>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="flow-step reveal">
+        <div class="flow-step-number">2</div>
+        <div class="mockup mockup-chat" role="img" aria-label="Example WhatsApp conversation confirming an appointment">
+          <div class="mockup-chat-header">
+            <span class="mockup-chat-avatar">💇‍♀️</span>
+            <span>Yourz Salon</span>
+          </div>
+          <div class="mockup-chat-body">
+            <div class="chat-bubble chat-bubble-out">Hi! I'd like to confirm my appointment for Sat, 2:00 PM.</div>
+            <div class="chat-typing"><span></span><span></span><span></span></div>
+            <div class="chat-bubble chat-bubble-in">✅ Confirmed for Sat, 2:00 PM — see you then!</div>
+          </div>
+        </div>
+        <h3>Instant confirmation</h3>
+        <p>The moment you confirm, your details reach our desk on WhatsApp and you get a reference number — nothing is charged online.</p>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <svg viewBox="0 0 60 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 12h50M42 4l10 8-10 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/></svg>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="flow-step reveal">
+        <div class="flow-step-number">3</div>
+        <div class="mockup mockup-notif" role="img" aria-label="Example phone reminder notification for the next day's appointment">
+          <div class="mockup-phone-notch"></div>
+          <div class="notif-banner">
+            <span class="notif-icon">🔔</span>
+            <div>
+              <b>Yourz Salon</b>
+              <span>Reminder: your appointment is tomorrow at 2:00 PM 💇‍♀️</span>
+            </div>
+          </div>
+        </div>
+        <h3>A reminder before you visit</h3>
+        <p>We message you again a day ahead, so a packed week never means a missed appointment.</p>
       </div>
     </div>
   </div>
@@ -100,6 +196,7 @@
 
 <!-- ============ BRIDAL ============ -->
 <section id="bridal" class="bridal">
+  <div class="bg-pattern bg-pattern-gold" aria-hidden="true"></div>
   <div class="container">
     <span class="kicker center light">Bridal &amp; Occasion</span>
     <h2 class="section-title center light">Your big day, rehearsed first.</h2>
@@ -133,6 +230,7 @@
 
 <!-- ============ BOOKING ============ -->
 <section id="booking" class="booking">
+  <div class="bg-pattern bg-pattern-dark" aria-hidden="true"></div>
   <div class="container">
     <span class="kicker center light">Book an Appointment</span>
     <h2 class="section-title center light">Two ways to book — whichever is faster for you</h2>

@@ -141,16 +141,25 @@ const BRIDAL_LOOKS = [
   { name: "Evening Reception Bride", desc: "Deeper tones built to hold up in photographs", img: "https://images.unsplash.com/photo-1601121141461-9d6e9d7fcb63?auto=format&fit=crop&w=600&q=70" },
 ];
 
+// Captions match the 8 gallery subjects in IMAGES-NEEDED.md, so when the real
+// photos come in they drop into the same slots with the same labels.
 const GALLERY_IMAGES = [
-  "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1470259078422-826894b933aa?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=70",
+  { src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=70", caption: "Finished Haircut" },
+  { src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=500&q=70", caption: "Colour & Balayage" },
+  { src: "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=500&q=70", caption: "Bridal Makeup" },
+  { src: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&q=70", caption: "Our Stylists at Work" },
+  { src: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=500&q=70", caption: "Salon Interior" },
+  { src: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=500&q=70", caption: "Nail Art" },
+  { src: "https://images.unsplash.com/photo-1470259078422-826894b933aa?auto=format&fit=crop&w=500&q=70", caption: "Styling in Progress" },
+  { src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=70", caption: "Happy Client" },
 ];
+
+// One emoji per SERVICE_CATEGORIES id, used on the service tabs/cards. Purely
+// decorative, so a missing id just shows nothing rather than breaking.
+const CATEGORY_ICONS = {
+  hair: "💇‍♀️", treatments: "🧖‍♀️", skin: "🧴", makeup: "💄", drape: "🥻",
+  bridal: "👰", nails: "💅", waxing: "🪡", brows: "👁️", wellness: "🌿",
+};
 
 // Left empty on purpose: no invented reviews or star ratings. Add real ones here
 // as { initials: "A.B.", location: "...", text: "..." } once the salon has actual
@@ -214,7 +223,7 @@ let activeCategory = SERVICE_CATEGORIES[0].id;
 
 function renderServiceTabs() {
   serviceTabsEl.innerHTML = SERVICE_CATEGORIES.map(cat =>
-    `<button class="tab-btn ${cat.id === activeCategory ? "active" : ""}" data-cat="${cat.id}">${cat.label}</button>`
+    `<button class="tab-btn ${cat.id === activeCategory ? "active" : ""}" data-cat="${cat.id}"><span class="tab-icon" aria-hidden="true">${CATEGORY_ICONS[cat.id] || ""}</span>${cat.label}</button>`
   ).join("");
   serviceTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -227,30 +236,47 @@ function renderServiceTabs() {
 
 function renderServiceGrid() {
   const cat = SERVICE_CATEGORIES.find(c => c.id === activeCategory);
-  serviceGridEl.innerHTML = cat.items.map(item => `
-    <div class="service-card">
+  serviceGridEl.innerHTML = cat.items.map((item, i) => `
+    <div class="service-card reveal" style="transition-delay:${Math.min(i, 6) * 40}ms">
+      <div class="service-icon" aria-hidden="true">${CATEGORY_ICONS[cat.id] || "✨"}</div>
       <h4>${item.name}</h4>
       <p>${cat.label}</p>
       <div class="service-meta"><span>${item.duration}</span><span>₹${item.price}+</span></div>
     </div>
   `).join("");
+  // Cards are injected after the page's own IntersectionObserver has already
+  // run its one-time querySelectorAll, so they need to be handed to it here —
+  // otherwise every tab switch after the first would skip the reveal animation.
+  serviceGridEl.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
 
 renderServiceTabs();
 renderServiceGrid();
 
+// Honest numbers only: counted from SERVICE_CATEGORIES itself, so this can
+// never drift from the menu as it's a demo and may be edited.
+const statCategoriesEl = document.getElementById("statCategories");
+const statServicesEl = document.getElementById("statServices");
+if (statCategoriesEl) statCategoriesEl.textContent = String(SERVICE_CATEGORIES.length);
+if (statServicesEl) statServicesEl.textContent = String(SERVICE_CATEGORIES.reduce((sum, c) => sum + c.items.length, 0));
+
 // ============ BRIDAL SECTION ============
-document.getElementById("bridalGrid").innerHTML = BRIDAL_LOOKS.map(look => `
-  <div class="bridal-card">
+document.getElementById("bridalGrid").innerHTML = BRIDAL_LOOKS.map((look, i) => `
+  <div class="bridal-card reveal" style="transition-delay:${i * 60}ms">
     <img src="${look.img}" alt="${look.name} bridal makeup look" loading="lazy">
     <div class="label"><b>${look.name}</b><span>${look.desc}</span></div>
   </div>
 `).join("");
+document.querySelectorAll("#bridalGrid .reveal").forEach(el => io.observe(el));
 
 // ============ GALLERY ============
-document.getElementById("galleryGrid").innerHTML = GALLERY_IMAGES.map((src, i) => `
-  <img src="${src}" alt="Yourz salon work sample ${i + 1}" loading="lazy">
+document.getElementById("galleryGrid").innerHTML = GALLERY_IMAGES.map(({ src, caption }) => `
+  <div class="gallery-item reveal">
+    <img src="${src}" alt="${caption} — Yourz salon work sample" loading="lazy">
+    <span class="gallery-caption">${caption}</span>
+  </div>
 `).join("");
+document.querySelectorAll("#galleryGrid .reveal").forEach(el => io.observe(el));
 
 // ============ REVIEWS ============
 document.getElementById("reviewsGrid").innerHTML = REVIEWS.length
