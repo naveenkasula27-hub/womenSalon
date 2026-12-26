@@ -135,23 +135,27 @@ const SERVICE_CATEGORIES = [
 ];
 
 const BRIDAL_LOOKS = [
-  { name: "Golden Hour Bride", desc: "Warm bronze tones, soft curled finish", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=70" },
-  { name: "Kanjeevaram Classic Bride", desc: "Rich traditional colour, gajra-ready hairstyling", img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=70" },
-  { name: "Minimal Glow Bride", desc: "Barely-there base, natural dewy finish", img: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=600&q=70" },
-  { name: "Evening Reception Bride", desc: "Deeper tones built to hold up in photographs", img: "https://images.unsplash.com/photo-1601121141461-9d6e9d7fcb63?auto=format&fit=crop&w=600&q=70" },
+  { name: "Golden Hour Bride", desc: "Warm bronze tones, soft curled finish", img: "images/bridal-golden-hour" },
+  { name: "Kanjeevaram Classic Bride", desc: "Rich traditional colour, gajra-ready hairstyling", img: "images/bridal-kanjeevaram" },
+  { name: "Minimal Glow Bride", desc: "Barely-there base, natural dewy finish", img: "images/bridal-minimal-glow" },
+  { name: "Evening Reception Bride", desc: "Deeper tones built to hold up in photographs", img: "images/bridal-reception" },
 ];
 
-// Captions match the 8 gallery subjects in IMAGES-NEEDED.md, so when the real
-// photos come in they drop into the same slots with the same labels.
+// AI-generated demo photos (see IMAGES-NEEDED.md and images/README.md) — not
+// photographs of Yourz's actual premises, staff or clients. `src` is given
+// without an extension; the render below adds .webp/.jpg for each.
+// gallery-9 is a bonus shot (an updo in progress) added after the original
+// 8-slot spec because it shows styling work none of the others cover.
 const GALLERY_IMAGES = [
-  { src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=70", caption: "Finished Haircut" },
-  { src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=500&q=70", caption: "Colour & Balayage" },
-  { src: "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=500&q=70", caption: "Bridal Makeup" },
-  { src: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&q=70", caption: "Our Stylists at Work" },
-  { src: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=500&q=70", caption: "Salon Interior" },
-  { src: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=500&q=70", caption: "Nail Art" },
-  { src: "https://images.unsplash.com/photo-1470259078422-826894b933aa?auto=format&fit=crop&w=500&q=70", caption: "Styling in Progress" },
-  { src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=70", caption: "Happy Client" },
+  { src: "images/gallery-1", caption: "Finished Haircut" },
+  { src: "images/gallery-2", caption: "Colour & Balayage" },
+  { src: "images/gallery-3", caption: "Bridal Makeup" },
+  { src: "images/gallery-4", caption: "Our Stylists at Work" },
+  { src: "images/gallery-5", caption: "Salon Interior" },
+  { src: "images/gallery-6", caption: "Nail Art" },
+  { src: "images/gallery-7", caption: "Styling in Progress" },
+  { src: "images/gallery-8", caption: "Happy Client" },
+  { src: "images/gallery-9-updo", caption: "Updo & Styling" },
 ];
 
 // One emoji per SERVICE_CATEGORIES id, used on the service tabs/cards. Purely
@@ -263,7 +267,10 @@ if (statServicesEl) statServicesEl.textContent = String(SERVICE_CATEGORIES.reduc
 // ============ BRIDAL SECTION ============
 document.getElementById("bridalGrid").innerHTML = BRIDAL_LOOKS.map((look, i) => `
   <div class="bridal-card reveal" style="transition-delay:${i * 60}ms">
-    <img src="${look.img}" alt="${look.name} bridal makeup look" loading="lazy">
+    <picture>
+      <source srcset="${look.img}.webp" type="image/webp">
+      <img src="${look.img}.jpg" alt="${look.name} bridal makeup look" loading="lazy">
+    </picture>
     <div class="label"><b>${look.name}</b><span>${look.desc}</span></div>
   </div>
 `).join("");
@@ -272,7 +279,10 @@ document.querySelectorAll("#bridalGrid .reveal").forEach(el => io.observe(el));
 // ============ GALLERY ============
 document.getElementById("galleryGrid").innerHTML = GALLERY_IMAGES.map(({ src, caption }) => `
   <div class="gallery-item reveal">
-    <img src="${src}" alt="${caption} — Yourz salon work sample" loading="lazy">
+    <picture>
+      <source srcset="${src}.webp" type="image/webp">
+      <img src="${src}.jpg" alt="${caption} — Yourz salon work sample" loading="lazy">
+    </picture>
     <span class="gallery-caption">${caption}</span>
   </div>
 `).join("");

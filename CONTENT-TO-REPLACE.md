@@ -23,15 +23,19 @@ UWW's own details, not the salon's, and leaving them on a client's live site wou
 salon's customers to us. The footer says plainly that it is a demo and that enquiries reach
 UnityWebWorks; update that line too at handover.
 
-## Stats bar — removed
-The hero's "9+ yrs / 12,000+ happy clients / 14 expert stylists / 4.8★ Google rating" row was fabricated and has been **removed entirely** rather than kept as placeholder. Add it back only with real numbers, once you have them.
+## Stats bar — fabricated numbers removed, honest ones added back
+The hero's original "9+ yrs / 12,000+ happy clients / 14 expert stylists / 4.8★ Google rating" row was fabricated and was removed entirely. A new stats row now sits in the hero, but every number in it is computed from the site's own menu at load time (`SERVICE_CATEGORIES.length`, total service count) or is a fact about the booking rules already in `script.js` (open hours, slot length) — nothing invented, nothing about the business itself (client counts, years open, ratings). Still replace "10–10" / "2 hr" if the dashboard's hours or slot length change; the category/service counts update themselves.
 
-## Images
-All photos are stock images from Unsplash (hotlinked), used only to show how the layout looks with real photography. Replace every image with the salon's own:
-- Hero background, About photo
-- Bridal gallery (4 looks)
-- Gallery grid (8 photos)
-Ideally: real interior shots, real stylist/work photos, and (with client consent) real before/after or bridal shots.
+## Images — AI-generated demo photos (as of 2026-12-26), not yet the real salon
+Every photo was originally a hotlinked Unsplash stock photo. These have been replaced with 15 **AI-generated** images (`images/`, JPEG + WebP), made to the exact briefs in `IMAGES-NEEDED.md`:
+- `hero.jpg` / `about.jpg` — salon interior, a stylist at work
+- `bridal-golden-hour` / `bridal-kanjeevaram` / `bridal-minimal-glow` / `bridal-reception` — the 4 bridal looks
+- `gallery-1` through `gallery-8` — the 8 original gallery subjects
+- `gallery-9-updo` — a bonus 9th gallery photo (an updo in progress), added because none of the original 8 showed that kind of work
+
+**These are illustrative, not real** — not photographs of an actual salon, its staff, or its clients. They are a large step up from generic stock (the style, lighting and subjects were brief-written for this exact site) but they are still not the real Yourz. Before a real client goes live, replace `images/` with genuine photography of their premises, staff and work — ideally with client consent for any before/after or bridal shots.
+
+**Three bonus photos were generated but deliberately not used**: `male-stylist-blowdry`, `male-stylist-haircut`, `male-stylist-haircolor` (also in the delivered set, under `salon-working-photos/` if you kept that folder). The About section and USP row both claim **"Female staff only"** — using male-stylist photos would contradict the page's own words. If the real salon has male stylists, drop that claim first, then those photos become usable.
 
 ## Services & pricing (script.js → SERVICE_CATEGORIES)
 All service names, durations and "starting at ₹" prices are realistic placeholders based on market research, not this salon's actual price list. Confirm real services and prices with the owner before publishing.

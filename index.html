@@ -7,14 +7,12 @@
 <meta name="description" content="Yourz Women's Salon &amp; Spa — hair, skin, makeup, bridal and nail care in Tarnaka, Hyderabad. Book your appointment online or on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" fetchpriority="high"
-      href="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70"
-      imagesrcset="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=70 800w,
-                   https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70 1200w,
-                   https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=70 1600w"
-      imagesizes="100vw">
+<!-- Hero photo is local now (images/hero.jpg) — see IMAGES-NEEDED.md. Preloading
+     the JPEG covers every browser; one supporting WebP fetches images/hero.webp
+     from the <picture> below instead and this preload goes unused, which costs
+     nothing but a little bandwidth on first load. -->
+<link rel="preload" as="image" fetchpriority="high" href="images/hero.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -47,13 +45,10 @@
 <section class="hero" id="top">
   <div class="hero-overlay"></div>
   <div class="hero-pattern" aria-hidden="true"></div>
-  <img class="hero-bg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70"
-       srcset="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=70 800w,
-               https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=70 1200w,
-               https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=70 1600w"
-       sizes="100vw"
-       fetchpriority="high"
-       alt="Yourz salon interior with styling chairs">
+  <picture>
+    <source srcset="images/hero.webp" type="image/webp">
+    <img class="hero-bg" src="images/hero.jpg" fetchpriority="high" alt="Yourz salon interior with styling chairs">
+  </picture>
 
   <!-- Floating decorative chips — purely visual, hidden on small screens and under reduced motion -->
   <div class="floating-chips" aria-hidden="true">
@@ -85,7 +80,10 @@
   <div class="bg-pattern bg-pattern-light" aria-hidden="true"></div>
   <div class="container about-grid">
     <div class="about-photo reveal">
-      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=70" alt="Stylist working on a client's hair at Yourz salon" loading="lazy">
+      <picture>
+        <source srcset="images/about.webp" type="image/webp">
+        <img src="images/about.jpg" alt="Stylist working on a client's hair at Yourz salon" loading="lazy">
+      </picture>
       <div class="about-photo-badge">
         <b>100%</b><span>Female Staff</span>
       </div>

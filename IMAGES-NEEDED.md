@@ -1,8 +1,13 @@
 # Images needed for this site
 
-Every photo on the site today is a **hotlinked Unsplash URL**. `images/` is empty. Hotlinks
-are fine for a pitch demo but not for a live client site: they can change or disappear, they
-slow the page, and they tie the client's site to a third party's uptime.
+**Status (2026-12-26): filled.** Every slot below now has an AI-generated demo photo in
+`images/`, made to this exact brief — see `images/README.md` for the file list and what's
+still missing. This spec stays as a reference: it's what any future image swap (the real
+salon's own photography) should still match in size, shape and subject.
+
+Every photo on the site originally was a **hotlinked Unsplash URL**. Hotlinks are fine for a
+pitch demo but not for a live client site: they can change or disappear, they slow the page,
+and they tie the client's site to a third party's uptime.
 
 **14 image slots, 12 distinct photos** (two are reused across sections).
 
