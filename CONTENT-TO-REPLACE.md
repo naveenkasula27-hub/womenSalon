@@ -165,3 +165,21 @@ The menu covers 10 categories / 58 services. Category coverage was decided by lo
   dark strip, duplicated once in the markup for a seamless loop (the second copy is
   `aria-hidden`). It's decorative motion, not new information, and like the rest of the
   site's animation it goes still under `prefers-reduced-motion` rather than disappearing.
+
+## Fourth follow-up: ticker gap, a wide-screen image crop, services redesign
+- **Fixed the ticker's empty gap** on wide screens: it was only duplicated once, so on a
+  screen wider than ~1750px the two copies ran out before the strip looped, leaving a
+  blank space. `layoutTicker()` in script.js now measures the real row width at runtime and
+  duplicates it exactly as many times as needed to fill any screen width, keeping scroll
+  speed constant (re-run on resize and once fonts finish loading).
+- **Fixed a real crop bug** in "Your first five minutes are a chat": its photo had a flat
+  `min-height:440px`, so on a wide monitor the image box became very wide and short,
+  cropping away most of the photo's top and bottom. It's now `min-height:clamp(320px,40vw,620px)`,
+  which scales with the column instead of staying fixed — looks the same as before at normal
+  desktop widths, much less cropped above ~1600px.
+- **Redesigned the services section**: the category list and the service list now sit in
+  proper card panels (rounded corners, border, background), and the active category gets a
+  highlighted background with a left accent bar instead of a plain underline.
+- **Service rows no longer "push" in**: switching category used to fade *and* slide rows up
+  (translateY). They now just fade in place, so a category switch reads as a plain content
+  swap rather than new rows pushing up from below.

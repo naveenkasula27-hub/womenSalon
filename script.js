@@ -125,7 +125,19 @@ function work(){$('workChips').innerHTML=[['all','All'],['cuts','Cuts and colour
  $('workGrid').innerHTML=WORK.filter(w=>st.work==='all'||w[1]===st.work).map(([f,,c,s,a],i)=>`<figure ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i||st.work!=='all'?'(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><figcaption>${c}${s?`<br><button class="link" data-one="${esc(s)}">Book this, from ${inr(S(s).p)}<span class="vh"> ${esc(s)}</span></button>`:''}</figcaption></figure>`).join('');reveal($('workGrid'))}
 $('statGrid').innerHTML=STATS.map(([n,l],i)=>`<div class="stat reveal" ${revealDelay(i)}><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
 const tickRow=hide=>`<div class="tickRow"${hide?' aria-hidden="true"':''}>${TICKER.map(t=>`<span>${esc(t)}</span>`).join('<span class="dot" aria-hidden="true">•</span>')}</div>`;
-$('tickerTrack').innerHTML=tickRow(false)+tickRow(true);
+function layoutTicker(){
+ const track=$('tickerTrack'),wrap=track?.closest('.ticker');
+ if(!track||!wrap)return;
+ track.style.animation='none';track.innerHTML=tickRow(false);
+ const rowW=track.firstElementChild.getBoundingClientRect().width;
+ if(!rowW)return;
+ const copies=Math.max(2,Math.ceil(wrap.getBoundingClientRect().width/rowW)+2);
+ track.innerHTML=Array.from({length:copies},(_,i)=>tickRow(i>0)).join('');
+ track.style.setProperty('--tickerW',rowW+'px');
+ track.style.animation='';track.style.animationDuration=(rowW/70)+'s'} // ~70px/s, constant speed
+layoutTicker();
+addEventListener('resize',()=>{clearTimeout(window._tr);window._tr=setTimeout(layoutTicker,200)});
+document.fonts?.ready?.then(layoutTicker);
 $('feat').innerHTML=FEAT.map(([n,f,a,d],i)=>`<article ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i?'(max-width:560px) 100vw,(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><h3>${esc(n)}</h3><p class="muted">${d}</p><p><strong>from ${inr(S(n).p)}</strong> for ${dur(S(n).m)}</p><button class="btn line slim" style="justify-self:start" data-one="${esc(n)}">Book this<span class="vh"> ${esc(n)}</span></button></article>`).join('');
 $('looks').innerHTML=LOOKS.map(([f,n,d,a],i)=>`<figure ${revealAttr(i)}><div class="im">${pic(f,a,800,1000,'(max-width:820px) 72vw,25vw')}</div><figcaption><b>${n}</b><span class="muted">${d}</span></figcaption></figure>`).join('');
 $('packs').innerHTML=PACK.map(n=>`<li><strong>${esc(n)}</strong><span class="muted">${dur(S(n).m)}</span><span>from ${inr(S(n).p)}</span><button class="btn line slim" data-one="${esc(n)}">Book<span class="vh"> ${esc(n)}</span></button></li>`).join('')+`<li><strong>Bridal Trial</strong><span class="muted">${dur(120)}</span><span>free with a package</span><button class="btn line slim" data-one="Bridal Trial">Book<span class="vh"> bridal trial</span></button></li>`;
