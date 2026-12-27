@@ -5,6 +5,7 @@ const WA='917729069137', MAXMIN=480; // longest single booking, in minutes
 const CATS=[
 ['hair','Hair styling',[['Fringe / Bangs Trim',15,199,'Tidies a fringe between full cuts.'],['Dry Haircut & Finish',30,299,'A quick shape-up with no wash.'],['Haircut & Blow-Dry Style',60,699,'Consultation, cut and blow-dry.'],['Blow-Dry & Styling',45,399,'Smooth, curled or with volume.'],['Traditional / Party Hairstyle',60,999,'Buns, braids and half-up styles for functions.'],['Braided Updo',45,799,'Braids pinned up and off the neck.'],['Root Touch-Up',75,699,'Covers regrowth to match your colour.'],['Global Hair Colour',150,1599,'One shade from root to tip.'],['Balayage & Highlights',210,3499,'Hand-painted lighter pieces through dark hair.']]],
 ['treatments','Hair treatments',[['Hair Spa',45,899,'Cream massage and steam for dry hair.'],['Anti-Dandruff Treatment',45,1199,'A scalp treatment for flakes.'],['Anti Hair-Fall Treatment',60,1499,'A scalp treatment with massage.'],['Hair Oil Head Massage',30,499,'Warm oil, head and neck.'],['Hair Smoothening',180,5999,'Makes wavy hair straighter and easier to manage.'],['Hair Botox Treatment',90,4999,'A deep conditioning treatment for frizz.'],['Keratin Treatment',180,4999,'Smooths frizz and adds shine.']]],
+['grooming','Men\'s grooming',[['Beard Trim & Shape',20,149,'Lined up and tidied with a trimmer.'],['Classic Shave',25,129,'Hot towel and a clean razor shave.']]],
 ['skin','Skin and facial',[['Express Clean-Up',30,449,'Cleanse, scrub and mask.'],['Classic Facial',60,899,'Cleanse, massage and mask.'],['De-Tan Treatment',45,349,'For skin that has caught the sun.'],['Brightening Facial',60,1499,'A facial for dull skin.'],['Hydra Facial',75,2999,'Deep cleanse and hydration by machine.'],['Instant Glow Mask',20,399,'One mask, good before an evening out.']]],
 ['makeup','Makeup',[['Day Makeup (Base + Eyes)',45,1499,'Light base with simple eyes.'],['Party Makeup',60,2499,'Full face for evening functions.'],['Engagement Makeup',90,4999,'Full face, made to photograph well.'],['HD Airbrush Makeup',90,6499,'A fine sprayed base for long events.'],['Makeup Trial',90,1999,'Test a look before your event.'],['One-to-One Makeup Lesson',90,2499,'Learn your own everyday face.']]],
 ['drape','Saree and draping',[['Saree Draping',30,749,'Bring your saree, blouse and petticoat.'],['Saree Pre-Pleating',30,749,'Pleats set and pinned ahead of the day.'],['Draping + Hairstyle',60,1599,'Saree and hair in one sitting.'],['Lehenga & Dupatta Setting',30,799,'Dupatta placed and pinned to stay.']]],
@@ -15,7 +16,7 @@ const CATS=[
 ['wellness','Wellness',[['Head, Neck & Shoulder Massage',30,549,'Good after a desk day.'],['Foot Reflexology',45,699,'Pressure-point foot massage.'],['Back Clean-Up',45,799,'Cleanse, scrub and mask for the back.'],['Full Body Polish',60,2499,'Full-body scrub.'],['Pre-Bridal Body Ritual',120,4999,'Body care in the days before the wedding.']]]];
 // Example figures for this demo only — swap in the salon's real Google/Justdial numbers.
 const STATS=[['4.8','Google rating'],['1,000+','Happy clients'],['4.7','Justdial rating'],['3,500+','Bookings completed']];
-const TICKER=['Open 10 AM – 10 PM','All-women team','Free bridal trial','Walk-ins welcome','Tarnaka, Hyderabad'];
+const TICKER=['Open 10 AM – 10 PM','For men and women','Free bridal trial','Walk-ins welcome','Tarnaka, Hyderabad'];
 // does = categories; also = single services from another category
 // img: optional filename base in images/ (e.g. 'team-ananya' -> images/team-ananya.webp, 800x1000
 // portrait). Leave null/omitted and the lettered mirror placeholder shows instead.
@@ -23,7 +24,8 @@ const TEAM=[
 {id:'ananya',n:'Ananya',r:'Senior Hair Stylist',good:'Cuts, colour and hair treatments',does:['hair','treatments'],also:['Draping + Hairstyle'],img:'team-ananya'},
 {id:'divya',n:'Divya',r:'Makeup & Bridal Artist',good:'Bridal, party makeup and saree draping',does:['makeup','drape','bridal'],also:['Traditional / Party Hairstyle','Braided Updo'],img:'team-divya'},
 {id:'sneha',n:'Sneha',r:'Skin & Spa Specialist',good:'Facials, waxing and massage',does:['skin','waxing','wellness','brows'],also:['Hair Spa','Hair Oil Head Massage'],img:'team-sneha'},
-{id:'meher',n:'Meher',r:'Nail Artist',good:'Manicures, gel and nail extensions',does:['nails'],also:['Eyebrow Threading','Upper Lip Threading','Full Face Threading'],img:'team-meher'}];
+{id:'meher',n:'Meher',r:'Nail Artist',good:'Manicures, gel and nail extensions',does:['nails'],also:['Eyebrow Threading','Upper Lip Threading','Full Face Threading'],img:'team-meher'},
+{id:'vikram',n:'Vikram',r:'Barber & Grooming Specialist',good:'Haircuts, beard trim and shave',does:['hair','grooming'],also:['Hair Oil Head Massage'],img:null}];
 const REVIEWS=[]; // {text:'',name:'',service:'',rating:5,img:null}  add real ones, with permission
 // Example reviews for this demo only — dashed border, never styled as "real". Drop this
 // array once REVIEWS has the salon's own (see images/README.md for the same rule on photos).

@@ -183,3 +183,19 @@ The menu covers 10 categories / 58 services. Category coverage was decided by lo
 - **Service rows no longer "push" in**: switching category used to fade *and* slide rows up
   (translateY). They now just fade in place, so a category switch reads as a plain content
   swap rather than new rows pushing up from below.
+
+## Fifth follow-up: rebranded unisex for a different prospect
+- Rebuilt for a **unisex family salon** pitch, not the all-women salon this started as.
+  Changed everywhere: `<title>`, meta description, header tagline, hero line, footer, and
+  the "A stylist or barber either way" line in "Your first five minutes" (was "Women on
+  every chair" / "All our staff are women"). The ticker's "All-women team" became "For men
+  and women".
+- Added a **Men's grooming** category in `CATS` (script.js): Beard Trim & Shape, Classic
+  Shave. Service count on the hero went 58 → 60 — recount and update that string if more
+  services are added later.
+- Added a 5th `TEAM` member, **Vikram** (Barber & Grooming Specialist, `does:['hair','grooming']`),
+  with no photo (`img:null`, same lettered-mirror fallback the other four used before their
+  portraits existed). Replace with a real name/photo once the real salon is known.
+- Everything else (the other 4 stylists, bridal/saree/makeup content, reviews, gallery
+  photos) is unchanged and was not re-checked for unisex fit — it was already gender-neutral
+  except where noted above.
