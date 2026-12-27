@@ -199,3 +199,32 @@ The menu covers 10 categories / 58 services. Category coverage was decided by lo
 - Everything else (the other 4 stylists, bridal/saree/makeup content, reviews, gallery
   photos) is unchanged and was not re-checked for unisex fit — it was already gender-neutral
   except where noted above.
+
+## Sixth follow-up: competitor-research pass (Spin Salon, The Blow Studio, Vurve Salon)
+
+Added several sections/features copied in spirit from three competitor sites, all with placeholder
+data only (no real images added — those are coming from the client separately):
+
+- **Reviews** (`EXAMPLE_REVIEWS` in script.js) now show a relative time ("3 weeks ago") like a real
+  review platform. A 4th example review (men's grooming) was added. Still dashed-border/"example".
+- **Stats** (`STATS`) now pair each rating with an example review count ("Google rating · 128
+  reviews") — replace both with the salon's real numbers.
+- **A second ticker row** (`PRODUCTS` in script.js, `#brandTrack` in index.html) scrolls generic
+  product-category labels ("Professional hair colour", "Organic skin treatments" etc.) — these are
+  NOT real brand names, just placeholders. Swap for the salon's actual product brands once confirmed,
+  or remove the row if they don't want to advertise suppliers.
+- **Highlight ticker icons**: `TICKER` items are now `[iconKey, text]` pairs rendered with small
+  inline SVGs (`TICK_ICONS`/`tickIcon()`), not just text.
+- **"Why clients keep coming back"** section (`#whyH`/`.whyGrid`): a 3-up promise triptych (Looks
+  right / Feels right / Priced right). Pure copy, no new content needed.
+- **Gift card section** (`#gift`): a CSS-only gift card visual plus a WhatsApp CTA ("Ask about a
+  gift card"). No real purchase flow — explicitly marked as a sample feature.
+- **Blog teaser** (`#blog`): three example post titles with non-functional "Read more — blog coming
+  soon" links. Replace with real posts once there's a live blog.
+- **Two new named services**: "Nanoplastia Smoothening" (treatments) and "Gold Radiance Facial"
+  (skin), matching the tiered/branded-treatment naming style competitors use.
+- **Pre-Groom Package** added to `grooming` (haircut + beard + clean-up + mani-pedi bundle), to
+  mirror the existing bridal packages now that the site is unisex.
+- Total service count is now 63 (was 60) — hero copy updated.
+- A few headings got an italicized accent word (`<em class="accent">`), a cheap typographic flourish
+  borrowed from Vurve Salon's style, no extra image/motion needed.

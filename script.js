@@ -4,9 +4,9 @@ const WA='917729069137', MAXMIN=480; // longest single booking, in minutes
 // [id, label, [ [name, minutes, starting price, plain description] ]]
 const CATS=[
 ['hair','Hair styling',[['Fringe / Bangs Trim',15,199,'Tidies a fringe between full cuts.'],['Dry Haircut & Finish',30,299,'A quick shape-up with no wash.'],['Haircut & Blow-Dry Style',60,699,'Consultation, cut and blow-dry.'],['Blow-Dry & Styling',45,399,'Smooth, curled or with volume.'],['Traditional / Party Hairstyle',60,999,'Buns, braids and half-up styles for functions.'],['Braided Updo',45,799,'Braids pinned up and off the neck.'],['Root Touch-Up',75,699,'Covers regrowth to match your colour.'],['Global Hair Colour',150,1599,'One shade from root to tip.'],['Balayage & Highlights',210,3499,'Hand-painted lighter pieces through dark hair.']]],
-['treatments','Hair treatments',[['Hair Spa',45,899,'Cream massage and steam for dry hair.'],['Anti-Dandruff Treatment',45,1199,'A scalp treatment for flakes.'],['Anti Hair-Fall Treatment',60,1499,'A scalp treatment with massage.'],['Hair Oil Head Massage',30,499,'Warm oil, head and neck.'],['Hair Smoothening',180,5999,'Makes wavy hair straighter and easier to manage.'],['Hair Botox Treatment',90,4999,'A deep conditioning treatment for frizz.'],['Keratin Treatment',180,4999,'Smooths frizz and adds shine.']]],
-['grooming','Men\'s grooming',[['Beard Trim & Shape',20,149,'Lined up and tidied with a trimmer.'],['Classic Shave',25,129,'Hot towel and a clean razor shave.']]],
-['skin','Skin and facial',[['Express Clean-Up',30,449,'Cleanse, scrub and mask.'],['Classic Facial',60,899,'Cleanse, massage and mask.'],['De-Tan Treatment',45,349,'For skin that has caught the sun.'],['Brightening Facial',60,1499,'A facial for dull skin.'],['Hydra Facial',75,2999,'Deep cleanse and hydration by machine.'],['Instant Glow Mask',20,399,'One mask, good before an evening out.']]],
+['treatments','Hair treatments',[['Hair Spa',45,899,'Cream massage and steam for dry hair.'],['Anti-Dandruff Treatment',45,1199,'A scalp treatment for flakes.'],['Anti Hair-Fall Treatment',60,1499,'A scalp treatment with massage.'],['Hair Oil Head Massage',30,499,'Warm oil, head and neck.'],['Hair Smoothening',180,5999,'Makes wavy hair straighter and easier to manage.'],['Hair Botox Treatment',90,4999,'A deep conditioning treatment for frizz.'],['Keratin Treatment',180,4999,'Smooths frizz and adds shine.'],['Nanoplastia Smoothening',210,7499,'A gentler, chemical-free smoothening for fine or coloured hair.']]],
+['grooming','Men\'s grooming',[['Beard Trim & Shape',20,149,'Lined up and tidied with a trimmer.'],['Classic Shave',25,129,'Hot towel and a clean razor shave.'],['Pre-Groom Package',180,3999,'Haircut, beard styling, clean-up and mani-pedi, together.']]],
+['skin','Skin and facial',[['Express Clean-Up',30,449,'Cleanse, scrub and mask.'],['Classic Facial',60,899,'Cleanse, massage and mask.'],['De-Tan Treatment',45,349,'For skin that has caught the sun.'],['Brightening Facial',60,1499,'A facial for dull skin.'],['Hydra Facial',75,2999,'Deep cleanse and hydration by machine.'],['Gold Radiance Facial',90,3499,'A 24-karat gold-leaf facial for an event-ready glow.'],['Instant Glow Mask',20,399,'One mask, good before an evening out.']]],
 ['makeup','Makeup',[['Day Makeup (Base + Eyes)',45,1499,'Light base with simple eyes.'],['Party Makeup',60,2499,'Full face for evening functions.'],['Engagement Makeup',90,4999,'Full face, made to photograph well.'],['HD Airbrush Makeup',90,6499,'A fine sprayed base for long events.'],['Makeup Trial',90,1999,'Test a look before your event.'],['One-to-One Makeup Lesson',90,2499,'Learn your own everyday face.']]],
 ['drape','Saree and draping',[['Saree Draping',30,749,'Bring your saree, blouse and petticoat.'],['Saree Pre-Pleating',30,749,'Pleats set and pinned ahead of the day.'],['Draping + Hairstyle',60,1599,'Saree and hair in one sitting.'],['Lehenga & Dupatta Setting',30,799,'Dupatta placed and pinned to stay.']]],
 ['bridal','Bridal',[['Bridal Trial',120,2499,'Free when you book it with a bridal package.'],['Bridal Makeup & Hair',240,7999,'Full makeup and hair for the wedding.'],['Reception Makeup & Hair',180,6499,'An evening look with styled hair.'],['Bridal Beauty Package',300,9999,'Our longest bridal booking. Trial included.']]],
@@ -15,8 +15,19 @@ const CATS=[
 ['brows','Brows, lashes, piercing',[['Ear Piercing (pair)',15,299,'Both lobes.'],['Brow Shaping & Tint',30,499,'Shape plus colour.'],['Lash Lift & Tint',60,1799,'Curls your own lashes.'],['Eyelash Extensions',120,2999,'Added length and fullness.'],['Semi-Permanent Brows',150,8999,'Consultation first, then the brows.']]],
 ['wellness','Wellness',[['Head, Neck & Shoulder Massage',30,549,'Good after a desk day.'],['Foot Reflexology',45,699,'Pressure-point foot massage.'],['Back Clean-Up',45,799,'Cleanse, scrub and mask for the back.'],['Full Body Polish',60,2499,'Full-body scrub.'],['Pre-Bridal Body Ritual',120,4999,'Body care in the days before the wedding.']]]];
 // Example figures for this demo only — swap in the salon's real Google/Justdial numbers.
-const STATS=[['4.8','Google rating'],['1,000+','Happy clients'],['4.7','Justdial rating'],['3,500+','Bookings completed']];
-const TICKER=['Open 10 AM – 10 PM','For men and women','Free bridal trial','Walk-ins welcome','Tarnaka, Hyderabad'];
+const STATS=[['4.8','Google rating · 128 reviews'],['1,000+','Happy clients'],['4.7','Justdial rating · 96 reviews'],['3,500+','Bookings completed']];
+// [icon key, label]. Icon keys must match TICK_ICONS below.
+const TICKER=[['clock','Open 10 AM – 10 PM'],['people','For men and women'],['gift','Free bridal trial'],['door','Walk-ins welcome'],['pin','Tarnaka, Hyderabad']];
+// Example-only, generic categories — swap in the salon's real product brands once confirmed.
+const PRODUCTS=[['leaf','Professional hair colour'],['leaf','Keratin & smoothening care'],['leaf','Organic skin treatments'],['leaf','Vegan nail polish'],['leaf','Premium grooming products']];
+const TICK_ICONS={
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ people:'<circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M2.5 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M14.5 14c2.6.3 4.5 2.2 4.5 5"/>',
+ gift:'<rect x="3" y="10" width="18" height="10" rx="1"/><path d="M3 10h18M12 10v10M12 10c-1.8 0-5-1-5-3.2S9 4 12 7c0-3 3.2-3.4 5-1.6S13.8 10 12 10Z"/>',
+ door:'<rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="14.5" cy="12" r="1"/>',
+ pin:'<path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ leaf:'<path d="M20 4c0 9-6 15-15 15C5 10 11 4 20 4Z"/><path d="M5 19c3-3 7-7 11-11"/>'};
+const tickIcon=k=>`<svg class="tickIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${TICK_ICONS[k]}</svg>`;
 // does = categories; also = single services from another category
 // img: optional filename base in images/ (e.g. 'team-ananya' -> images/team-ananya.webp, 800x1000
 // portrait). Leave null/omitted and the lettered mirror placeholder shows instead.
@@ -31,9 +42,10 @@ const REVIEWS=[]; // {text:'',name:'',service:'',rating:5,img:null}  add real on
 // array once REVIEWS has the salon's own (see images/README.md for the same rule on photos).
 // img: optional filename base in images/ (square, ~160x160). Omit for the lettered avatar.
 const EXAMPLE_REVIEWS=[
- {text:'My colour grew out so much softer than I expected. No harsh line a month later.',name:'Example review',service:'Balayage & Highlights',rating:5,img:null},
- {text:"Booked two services and it worked out the time for me automatically. Didn't have to call to check.",name:'Example review',service:'Haircut + Manicure',rating:5,img:null},
- {text:'Did my bridal trial two weeks out, asked for softer eyes on the day itself and they remembered.',name:'Example review',service:'Bridal Makeup & Hair',rating:5,img:null}];
+ {text:'My colour grew out so much softer than I expected. No harsh line a month later.',name:'Example review',service:'Balayage & Highlights',rating:5,img:null,time:'3 weeks ago'},
+ {text:"Booked two services and it worked out the time for me automatically. Didn't have to call to check.",name:'Example review',service:'Haircut + Manicure',rating:5,img:null,time:'1 month ago'},
+ {text:'Did my bridal trial two weeks out, asked for softer eyes on the day itself and they remembered.',name:'Example review',service:'Bridal Makeup & Hair',rating:5,img:null,time:'2 months ago'},
+ {text:"Took my son in for a beard trim and shave together. Both done well, no waiting around.",name:'Example review',service:'Beard Trim & Shave',rating:5,img:null,time:'5 weeks ago'}];
 const FEAT=[['Balayage & Highlights','gallery-2','Long dark hair with warm hand-painted balayage','Lighter pieces painted by hand, so the grow-out stays soft.'],['Keratin Treatment','gallery-8','Smiling client with smooth shoulder-length hair in a rose dress','For hair that frizzes by noon.'],['Spa Manicure & Pedicure','gallery-6','Hands with glossy nude almond nails resting on a towel','Hands and feet in one sitting.']];
 const LOOKS=[['bridal-kanjeevaram','Kanjeevaram Classic','Rich colour, hair ready for gajra','Bride in a red and gold silk saree with jasmine in her hair'],['bridal-golden-hour','Golden Hour','Warm bronze tones, soft curls','Bride with bronze makeup and long curls'],['bridal-minimal-glow','Minimal Glow','Barely-there base, dewy finish','Bride in white with light, dewy makeup'],['bridal-reception','Evening Reception','Deeper tones that hold up in photos','Bride in deep plum with side-swept curls']];
 const WORK=[['gallery-1','cuts','Layered cut','Haircut & Blow-Dry Style','Side view of a client with a shoulder-length layered cut'],['gallery-3','bridal','Soft updo and makeup','Party Makeup','Close view of a client with rose eye makeup and an updo'],['gallery-6','nails','Nude almond nails','Gel Polish Upgrade','Nude almond nails with a fine gold line'],['gallery-2','cuts','Warm balayage','Balayage & Highlights','Long wavy hair with caramel balayage'],['gallery-9-updo','bridal','Low bun in progress','Traditional / Party Hairstyle','A stylist pinning a low bun'],['gallery-8','cuts','Bouncy blow-dry','Blow-Dry & Styling','Smiling client with a bouncy blow-dry'],['gallery-5','salon','A styling station',null,'Styling station with a brass mirror, plant and tan leather chair'],['gallery-4','salon','Sectioning before a cut',null,'A stylist sectioning a client\'s hair with a comb']];
@@ -126,26 +138,27 @@ function work(){$('workChips').innerHTML=[['all','All'],['cuts','Cuts and colour
  $('workGrid').dataset.all=st.work==='all'?1:0;
  $('workGrid').innerHTML=WORK.filter(w=>st.work==='all'||w[1]===st.work).map(([f,,c,s,a],i)=>`<figure ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i||st.work!=='all'?'(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><figcaption>${c}${s?`<br><button class="link" data-one="${esc(s)}">Book this, from ${inr(S(s).p)}<span class="vh"> ${esc(s)}</span></button>`:''}</figcaption></figure>`).join('');reveal($('workGrid'))}
 $('statGrid').innerHTML=STATS.map(([n,l],i)=>`<div class="stat reveal" ${revealDelay(i)}><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
-const tickRow=hide=>`<div class="tickRow"${hide?' aria-hidden="true"':''}>${TICKER.map(t=>`<span>${esc(t)}</span>`).join('<span class="dot" aria-hidden="true">•</span>')}</div>`;
-function layoutTicker(){
- const track=$('tickerTrack'),wrap=track?.closest('.ticker');
+const tickRow=(items,hide)=>`<div class="tickRow"${hide?' aria-hidden="true"':''}>${items.map(([k,t])=>`<span>${tickIcon(k)}${esc(t)}</span>`).join('<span class="dot" aria-hidden="true">•</span>')}</div>`;
+function layoutTicker(trackId,items,speed=70){
+ const track=$(trackId),wrap=track?.closest('.ticker');
  if(!track||!wrap)return;
- track.style.animation='none';track.innerHTML=tickRow(false);
+ track.style.animation='none';track.innerHTML=tickRow(items,false);
  const rowW=track.firstElementChild.getBoundingClientRect().width;
  if(!rowW)return;
  const copies=Math.max(2,Math.ceil(wrap.getBoundingClientRect().width/rowW)+2);
- track.innerHTML=Array.from({length:copies},(_,i)=>tickRow(i>0)).join('');
+ track.innerHTML=Array.from({length:copies},(_,i)=>tickRow(items,i>0)).join('');
  track.style.setProperty('--tickerW',rowW+'px');
- track.style.animation='';track.style.animationDuration=(rowW/70)+'s'} // ~70px/s, constant speed
-layoutTicker();
-addEventListener('resize',()=>{clearTimeout(window._tr);window._tr=setTimeout(layoutTicker,200)});
-document.fonts?.ready?.then(layoutTicker);
+ track.style.animation='';track.style.animationDuration=(rowW/speed)+'s'} // constant speed
+function layoutTickers(){layoutTicker('tickerTrack',TICKER);layoutTicker('brandTrack',PRODUCTS,55)}
+layoutTickers();
+addEventListener('resize',()=>{clearTimeout(window._tr);window._tr=setTimeout(layoutTickers,200)});
+document.fonts?.ready?.then(layoutTickers);
 $('feat').innerHTML=FEAT.map(([n,f,a,d],i)=>`<article ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i?'(max-width:560px) 100vw,(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><h3>${esc(n)}</h3><p class="muted">${d}</p><p><strong>from ${inr(S(n).p)}</strong> for ${dur(S(n).m)}</p><button class="btn line slim" style="justify-self:start" data-one="${esc(n)}">Book this<span class="vh"> ${esc(n)}</span></button></article>`).join('');
 $('looks').innerHTML=LOOKS.map(([f,n,d,a],i)=>`<figure ${revealAttr(i)}><div class="im">${pic(f,a,800,1000,'(max-width:820px) 72vw,25vw')}</div><figcaption><b>${n}</b><span class="muted">${d}</span></figcaption></figure>`).join('');
 $('packs').innerHTML=PACK.map(n=>`<li><strong>${esc(n)}</strong><span class="muted">${dur(S(n).m)}</span><span>from ${inr(S(n).p)}</span><button class="btn line slim" data-one="${esc(n)}">Book<span class="vh"> ${esc(n)}</span></button></li>`).join('')+`<li><strong>Bridal Trial</strong><span class="muted">${dur(120)}</span><span>free with a package</span><button class="btn line slim" data-one="Bridal Trial">Book<span class="vh"> bridal trial</span></button></li>`;
 $('teamGrid').innerHTML=TEAM.map((w,i)=>`<article ${revealAttr(i)}><div class="mirror">${w.img?pic(w.img,w.n+' portrait',800,1000,'(max-width:900px) 50vw,25vw'):`<b aria-hidden="true">${w.n[0]}</b>`}</div><h3>${w.n}</h3><p>${esc(w.r)}</p><p class="muted">${w.good}</p><button class="link" data-with="${w.id}">Book with ${w.n}</button></article>`).join('');
 $('revNote').hidden=!!REVIEWS.length;
-const revCard=(r,i,real)=>`<blockquote class="${real?'real ':''}reveal" ${revealDelay(i)}><div class="revHead"><div class="revAvatar">${avatar(r.img,r.name)}</div><div><div class="revStars">${stars(r.rating||5)}</div><footer>${esc(r.name)}, ${esc(r.service)}</footer></div></div><p>${esc(r.text)}</p></blockquote>`;
+const revCard=(r,i,real)=>`<blockquote class="${real?'real ':''}reveal" ${revealDelay(i)}><div class="revHead"><div class="revAvatar">${avatar(r.img,r.name)}</div><div><div class="revStars">${stars(r.rating||5)}${r.time?`<span class="revTime">${esc(r.time)}</span>`:''}</div><footer>${esc(r.name)}, ${esc(r.service)}</footer></div></div><p>${esc(r.text)}</p></blockquote>`;
 $('revs').innerHTML=REVIEWS.map((r,i)=>revCard(r,i,true)).join('')
  +EXAMPLE_REVIEWS.map((r,i)=>revCard(r,i+REVIEWS.length,false)).join('');
 
