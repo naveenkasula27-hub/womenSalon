@@ -17,10 +17,10 @@ const CATS=[
 // img: optional filename base in images/ (e.g. 'team-ananya' -> images/team-ananya.webp, 800x1000
 // portrait). Leave null/omitted and the lettered mirror placeholder shows instead.
 const TEAM=[
-{id:'ananya',n:'Ananya',r:'Senior Hair Stylist',good:'Cuts, colour and hair treatments',does:['hair','treatments'],also:['Draping + Hairstyle'],img:null},
-{id:'divya',n:'Divya',r:'Makeup & Bridal Artist',good:'Bridal, party makeup and saree draping',does:['makeup','drape','bridal'],also:['Traditional / Party Hairstyle','Braided Updo'],img:null},
-{id:'sneha',n:'Sneha',r:'Skin & Spa Specialist',good:'Facials, waxing and massage',does:['skin','waxing','wellness','brows'],also:['Hair Spa','Hair Oil Head Massage'],img:null},
-{id:'meher',n:'Meher',r:'Nail Artist',good:'Manicures, gel and nail extensions',does:['nails'],also:['Eyebrow Threading','Upper Lip Threading','Full Face Threading'],img:null}];
+{id:'ananya',n:'Ananya',r:'Senior Hair Stylist',good:'Cuts, colour and hair treatments',does:['hair','treatments'],also:['Draping + Hairstyle'],img:'team-ananya'},
+{id:'divya',n:'Divya',r:'Makeup & Bridal Artist',good:'Bridal, party makeup and saree draping',does:['makeup','drape','bridal'],also:['Traditional / Party Hairstyle','Braided Updo'],img:'team-divya'},
+{id:'sneha',n:'Sneha',r:'Skin & Spa Specialist',good:'Facials, waxing and massage',does:['skin','waxing','wellness','brows'],also:['Hair Spa','Hair Oil Head Massage'],img:'team-sneha'},
+{id:'meher',n:'Meher',r:'Nail Artist',good:'Manicures, gel and nail extensions',does:['nails'],also:['Eyebrow Threading','Upper Lip Threading','Full Face Threading'],img:'team-meher'}];
 const REVIEWS=[]; // {text:'',name:'',service:'',rating:5,img:null}  add real ones, with permission
 // Example reviews for this demo only — dashed border, never styled as "real". Drop this
 // array once REVIEWS has the salon's own (see images/README.md for the same rule on photos).

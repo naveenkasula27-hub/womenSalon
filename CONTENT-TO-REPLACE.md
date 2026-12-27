@@ -38,11 +38,13 @@ self-hosted in `fonts/`). Where older notes below disagree with this section, th
   end state, matching how the rest of the site already handles that.
 
 ## Second follow-up: stylist photos and a redesigned testimonial card
-- **Stylist cards (`TEAM` in script.js) now accept a photo.** Each entry has an `img` field, currently
-  `null` (shows the lettered mirror placeholder, as before). Set it to a filename base — e.g.
-  `img:'team-ananya'` — and `images/team-ananya.webp` / `.jpg` + the `-s.webp` phone copy will show
-  inside the arched mirror shape instead. **Photo spec: portrait, 800×1000, shoulders-up, face
-  roughly centred.**
+- **Stylist cards (`TEAM` in script.js) now accept a photo.** Each entry has an `img` field. All four
+  are now filled in (`team-ananya`, `team-divya`, `team-sneha`, `team-meher` — AI-generated
+  illustrative portraits, fictional people, plain black T-shirts, 800×1000) and show inside the
+  arched mirror shape. Set an entry's `img` back to `null` to fall back to the lettered placeholder.
+- **The home hero photo was swapped** for a wider AI-generated shot (`images/hero-working`, 1920×1080,
+  a stylist blow-drying a seated client's hair) — also fictional, made alongside the stylist portraits.
+  The previous hero photo (`gallery-7`) is still in `images/` if you want it back.
 - **Testimonial cards were redesigned**: each now has a circular avatar (photo or a lettered
   placeholder), a 5-star row, and the quote under a decorative quotation mark, instead of plain text.
   `REVIEWS` and `EXAMPLE_REVIEWS` entries take the same optional `img` field (currently `null` on all
