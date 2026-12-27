@@ -18,15 +18,12 @@ const CATS=[
 const STATS=[['4.8','Google rating · 128 reviews'],['1,000+','Happy clients'],['4.7','Justdial rating · 96 reviews'],['3,500+','Bookings completed']];
 // [icon key, label]. Icon keys must match TICK_ICONS below.
 const TICKER=[['clock','Open 10 AM – 10 PM'],['people','For men and women'],['gift','Free bridal trial'],['door','Walk-ins welcome'],['pin','Tarnaka, Hyderabad']];
-// Example-only, generic categories — swap in the salon's real product brands once confirmed.
-const PRODUCTS=[['leaf','Professional hair colour'],['leaf','Keratin & smoothening care'],['leaf','Organic skin treatments'],['leaf','Vegan nail polish'],['leaf','Premium grooming products']];
 const TICK_ICONS={
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
  people:'<circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M2.5 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M14.5 14c2.6.3 4.5 2.2 4.5 5"/>',
  gift:'<rect x="3" y="10" width="18" height="10" rx="1"/><path d="M3 10h18M12 10v10M12 10c-1.8 0-5-1-5-3.2S9 4 12 7c0-3 3.2-3.4 5-1.6S13.8 10 12 10Z"/>',
  door:'<rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="14.5" cy="12" r="1"/>',
- pin:'<path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
- leaf:'<path d="M20 4c0 9-6 15-15 15C5 10 11 4 20 4Z"/><path d="M5 19c3-3 7-7 11-11"/>'};
+ pin:'<path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'};
 const tickIcon=k=>`<svg class="tickIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${TICK_ICONS[k]}</svg>`;
 // does = categories; also = single services from another category
 // img: optional filename base in images/ (e.g. 'team-ananya' -> images/team-ananya.webp, 800x1000
@@ -42,7 +39,7 @@ const REVIEWS=[]; // {text:'',name:'',service:'',rating:5,img:null}  add real on
 // img: optional filename base in images/ (square, ~160x160). Omit for the lettered avatar.
 const EXAMPLE_REVIEWS=[
  {text:'My colour grew out so much softer than I expected. No harsh line a month later.',name:'Example review',service:'Balayage & Highlights',rating:5,img:null,time:'3 weeks ago'},
- {text:"Booked two services and it worked out the time for me automatically. Didn't have to call to check.",name:'Example review',service:'Haircut + Manicure',rating:5,img:null,time:'1 month ago'},
+ {text:'Tried the Gold Radiance Facial before a family function — my skin looked genuinely brighter in photos, not just under salon lighting.',name:'Example review',service:'Gold Radiance Facial',rating:5,img:null,time:'1 month ago'},
  {text:'Did my bridal trial two weeks out, asked for softer eyes on the day itself and they remembered.',name:'Example review',service:'Bridal Makeup & Hair',rating:5,img:null,time:'2 months ago'},
  {text:"Took my son in for a beard trim and shave together. Both done well, no waiting around.",name:'Example review',service:'Beard Trim & Shave',rating:5,img:null,time:'5 weeks ago'}];
 const FEAT=[['Balayage & Highlights','gallery-2','Long dark hair with warm hand-painted balayage','Lighter pieces painted by hand, so the grow-out stays soft.'],['Keratin Treatment','gallery-8','Smiling client with smooth shoulder-length hair in a rose dress','For hair that frizzes by noon.'],['Spa Manicure & Pedicure','gallery-6','Hands with glossy nude almond nails resting on a towel','Hands and feet in one sitting.']];
@@ -156,7 +153,7 @@ function layoutTicker(trackId,items,speed=70){
  track.innerHTML=Array.from({length:copies},(_,i)=>tickRow(items,i>0)).join('');
  track.style.setProperty('--tickerW',rowW+'px');
  track.style.animation='';track.style.animationDuration=(rowW/speed)+'s'} // constant speed
-function layoutTickers(){layoutTicker('tickerTrack',TICKER);layoutTicker('brandTrack',PRODUCTS,55)}
+function layoutTickers(){layoutTicker('tickerTrack',TICKER)}
 layoutTickers();
 addEventListener('resize',()=>{clearTimeout(window._tr);window._tr=setTimeout(layoutTickers,200)});
 document.fonts?.ready?.then(layoutTickers);
@@ -168,6 +165,9 @@ $('revNote').hidden=!!REVIEWS.length;
 const revCard=(r,i,real)=>`<blockquote class="${real?'real ':''}reveal" ${revealDelay(i)}><div class="revHead"><div class="revAvatar">${avatar(r.img,r.name)}</div><div><div class="revStars">${stars(r.rating||5)}${r.time?`<span class="revTime">${esc(r.time)}</span>`:''}</div><footer>${esc(r.name)}, ${esc(r.service)}</footer></div></div><p>${esc(r.text)}</p></blockquote>`;
 $('revs').innerHTML=REVIEWS.map((r,i)=>revCard(r,i,true)).join('')
  +EXAMPLE_REVIEWS.map((r,i)=>revCard(r,i+REVIEWS.length,false)).join('');
+const revScrollBy=d=>{const el=$('revs'),card=el.querySelector('blockquote');if(!card)return;const step=card.getBoundingClientRect().width+20;el.scrollBy({left:d*step,behavior:'smooth'})};
+$('revPrev').onclick=()=>revScrollBy(-1);
+$('revNext').onclick=()=>revScrollBy(1);
 
 /* ---------- booking ---------- */
 const STEPS=['Service','Stylist','Date and time','Your details','Review'];
