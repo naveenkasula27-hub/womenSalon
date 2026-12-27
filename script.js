@@ -1,560 +1,191 @@
-// ============ DATA (placeholder — replace with real salon data) ============
-const WHATSAPP_NUMBER = "917729069137"; // UnityWebWorks business WhatsApp — demo enquiries reach us, not a salon
+{
+/* ---------- EDITABLE CONTENT ---------- */
+const WA='917729069137', MAXMIN=480; // longest single booking, in minutes
+// [id, label, [ [name, minutes, starting price, plain description] ]]
+const CATS=[
+['hair','Hair styling',[['Fringe / Bangs Trim',15,199,'Tidies a fringe between full cuts.'],['Dry Haircut & Finish',30,299,'A quick shape-up with no wash.'],['Haircut & Blow-Dry Style',60,699,'Consultation, cut and blow-dry.'],['Blow-Dry & Styling',45,399,'Smooth, curled or with volume.'],['Traditional / Party Hairstyle',60,999,'Buns, braids and half-up styles for functions.'],['Braided Updo',45,799,'Braids pinned up and off the neck.'],['Root Touch-Up',75,699,'Covers regrowth to match your colour.'],['Global Hair Colour',150,1599,'One shade from root to tip.'],['Balayage & Highlights',210,3499,'Hand-painted lighter pieces through dark hair.']]],
+['treatments','Hair treatments',[['Hair Spa',45,899,'Cream massage and steam for dry hair.'],['Anti-Dandruff Treatment',45,1199,'A scalp treatment for flakes.'],['Anti Hair-Fall Treatment',60,1499,'A scalp treatment with massage.'],['Hair Oil Head Massage',30,499,'Warm oil, head and neck.'],['Hair Smoothening',180,5999,'Makes wavy hair straighter and easier to manage.'],['Hair Botox Treatment',90,4999,'A deep conditioning treatment for frizz.'],['Keratin Treatment',180,4999,'Smooths frizz and adds shine.']]],
+['skin','Skin and facial',[['Express Clean-Up',30,449,'Cleanse, scrub and mask.'],['Classic Facial',60,899,'Cleanse, massage and mask.'],['De-Tan Treatment',45,349,'For skin that has caught the sun.'],['Brightening Facial',60,1499,'A facial for dull skin.'],['Hydra Facial',75,2999,'Deep cleanse and hydration by machine.'],['Instant Glow Mask',20,399,'One mask, good before an evening out.']]],
+['makeup','Makeup',[['Day Makeup (Base + Eyes)',45,1499,'Light base with simple eyes.'],['Party Makeup',60,2499,'Full face for evening functions.'],['Engagement Makeup',90,4999,'Full face, made to photograph well.'],['HD Airbrush Makeup',90,6499,'A fine sprayed base for long events.'],['Makeup Trial',90,1999,'Test a look before your event.'],['One-to-One Makeup Lesson',90,2499,'Learn your own everyday face.']]],
+['drape','Saree and draping',[['Saree Draping',30,749,'Bring your saree, blouse and petticoat.'],['Saree Pre-Pleating',30,749,'Pleats set and pinned ahead of the day.'],['Draping + Hairstyle',60,1599,'Saree and hair in one sitting.'],['Lehenga & Dupatta Setting',30,799,'Dupatta placed and pinned to stay.']]],
+['bridal','Bridal',[['Bridal Trial',120,2499,'Free when you book it with a bridal package.'],['Bridal Makeup & Hair',240,7999,'Full makeup and hair for the wedding.'],['Reception Makeup & Hair',180,6499,'An evening look with styled hair.'],['Bridal Beauty Package',300,9999,'Our longest bridal booking. Trial included.']]],
+['nails','Nails',[['Nail Art (per nail)',10,99,'Priced for each nail.'],['Classic Manicure',45,499,'Shape, cuticles and polish.'],['Classic Pedicure',60,599,'Soak, scrub, shape and polish.'],['Spa Manicure & Pedicure',90,1399,'Hands and feet with massage.'],['Gel Polish Upgrade',45,749,'Longer-lasting polish.'],['Nail Extensions',90,2799,'Added length, shaped to suit you.']]],
+['waxing','Waxing and threading',[['Upper Lip Threading',5,30,'In and out.'],['Eyebrow Threading',10,50,'Clean shape, no tint.'],['Full Face Threading',25,249,'Brows, lip, chin and sides.'],['Full Arms Waxing',30,449,'Wrist to shoulder.'],['Full Legs Waxing',45,599,'Ankle to thigh.'],['Full Body Waxing',90,2499,'Done in a private room.']]],
+['brows','Brows, lashes, piercing',[['Ear Piercing (pair)',15,299,'Both lobes.'],['Brow Shaping & Tint',30,499,'Shape plus colour.'],['Lash Lift & Tint',60,1799,'Curls your own lashes.'],['Eyelash Extensions',120,2999,'Added length and fullness.'],['Semi-Permanent Brows',150,8999,'Consultation first, then the brows.']]],
+['wellness','Wellness',[['Head, Neck & Shoulder Massage',30,549,'Good after a desk day.'],['Foot Reflexology',45,699,'Pressure-point foot massage.'],['Back Clean-Up',45,799,'Cleanse, scrub and mask for the back.'],['Full Body Polish',60,2499,'Full-body scrub.'],['Pre-Bridal Body Ritual',120,4999,'Body care in the days before the wedding.']]]];
+// does = categories; also = single services from another category
+const TEAM=[
+{id:'ananya',n:'Ananya',r:'Senior Hair Stylist',good:'Cuts, colour and hair treatments',does:['hair','treatments'],also:['Draping + Hairstyle']},
+{id:'divya',n:'Divya',r:'Makeup & Bridal Artist',good:'Bridal, party makeup and saree draping',does:['makeup','drape','bridal'],also:['Traditional / Party Hairstyle','Braided Updo']},
+{id:'sneha',n:'Sneha',r:'Skin & Spa Specialist',good:'Facials, waxing and massage',does:['skin','waxing','wellness','brows'],also:['Hair Spa','Hair Oil Head Massage']},
+{id:'meher',n:'Meher',r:'Nail Artist',good:'Manicures, gel and nail extensions',does:['nails'],also:['Eyebrow Threading','Upper Lip Threading','Full Face Threading']}];
+const REVIEWS=[]; // {text:'',name:'',service:''}  add real ones, with permission
+const FEAT=[['Balayage & Highlights','gallery-2','Long dark hair with warm hand-painted balayage','Lighter pieces painted by hand, so the grow-out stays soft.'],['Keratin Treatment','gallery-8','Smiling client with smooth shoulder-length hair in a rose dress','For hair that frizzes by noon.'],['Spa Manicure & Pedicure','gallery-6','Hands with glossy nude almond nails resting on a towel','Hands and feet in one sitting.']];
+const LOOKS=[['bridal-kanjeevaram','Kanjeevaram Classic','Rich colour, hair ready for gajra','Bride in a red and gold silk saree with jasmine in her hair'],['bridal-golden-hour','Golden Hour','Warm bronze tones, soft curls','Bride with bronze makeup and long curls'],['bridal-minimal-glow','Minimal Glow','Barely-there base, dewy finish','Bride in white with light, dewy makeup'],['bridal-reception','Evening Reception','Deeper tones that hold up in photos','Bride in deep plum with side-swept curls']];
+const WORK=[['gallery-1','cuts','Layered cut','Haircut & Blow-Dry Style','Side view of a client with a shoulder-length layered cut'],['gallery-3','bridal','Soft updo and makeup','Party Makeup','Close view of a client with rose eye makeup and an updo'],['gallery-6','nails','Nude almond nails','Gel Polish Upgrade','Nude almond nails with a fine gold line'],['gallery-2','cuts','Warm balayage','Balayage & Highlights','Long wavy hair with caramel balayage'],['gallery-9-updo','bridal','Low bun in progress','Traditional / Party Hairstyle','A stylist pinning a low bun'],['gallery-8','cuts','Bouncy blow-dry','Blow-Dry & Styling','Smiling client with a bouncy blow-dry'],['gallery-5','salon','A styling station',null,'Styling station with a brass mirror, plant and tan leather chair'],['gallery-4','salon','Sectioning before a cut',null,'A stylist sectioning a client\'s hair with a comb']];
 
-// UnityWebWorks' general-booking engine (booking.unitywebworks.com) — this
-// salon is registered there under the slug "yourz". It owns the real booking
-// record, the owner dashboard, and all WhatsApp/email automation.
-const BOOKING_API_URL = "https://booking.unitywebworks.com/api/yourz/bookings";
-const SLOTS_API_URL = "https://booking.unitywebworks.com/api/yourz/available-slots";
+/* ---------- helpers ---------- */
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ALL=CATS.flatMap(([c,,l])=>l.map(([n,m,p,d])=>({n,m,p,d,c}))), S=n=>ALL.find(s=>s.n===n);
+const inr=n=>'₹'+n.toLocaleString('en-IN'), dur=m=>[m>=60&&Math.floor(m/60)+' hr',m%60&&m%60+' min'].filter(Boolean).join(' ');
+const clock=t=>{const h=Math.floor(t/60);return((h+11)%12+1)+':'+String(t%60).padStart(2,'0')+(h<12?' AM':' PM')};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)}, plus=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return key(d)};
+const nice=(k,o={weekday:'short',day:'numeric',month:'short'})=>D(k).toLocaleDateString('en-IN',o);
+const pic=(f,alt,w,h,sz)=>`<img loading="lazy" src="images/${f}.webp" srcset="images/${f}-s.webp 600w,images/${f}.webp 1000w" sizes="${sz}" width="${w}" height="${h}" alt="${esc(alt)}">`;
 
-// "11:30 AM" -> "11:30" (24h), the format the booking engine expects.
-function to24Hour(time12) {
-  const m = time12.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-  if (!m) return time12;
-  let hour = parseInt(m[1], 10);
-  const isPM = m[3].toUpperCase() === "PM";
-  if (isPM && hour !== 12) hour += 12;
-  if (!isPM && hour === 12) hour = 0;
-  return String(hour).padStart(2, "0") + ":" + m[2];
+/* ---------- state ---------- */
+const st={cart:[],who:'any',date:null,t:null,name:'',phone:'',email:'',notes:'',step:0,ref:null,cat:'hair',bcat:'hair',time:0,work:'all'};
+let msg=null, errs={}, opener=null;
+const mins=()=>st.cart.reduce((a,n)=>a+S(n).m,0);
+const PACK=['Bridal Makeup & Hair','Reception Makeup & Hair','Bridal Beauty Package'];
+const cost=n=>n==='Bridal Trial'&&st.cart.some(x=>PACK.includes(x))?0:S(n).p;
+const total=()=>st.cart.reduce((a,n)=>a+cost(n),0);
+const can=(w,n)=>w.does.includes(S(n).c)||w.also.includes(n), who=id=>TEAM.find(w=>w.id===id);
+const fit=()=>TEAM.filter(w=>st.cart.every(n=>can(w,n)));
+
+/* ---------- AVAILABILITY from the booking engine (booking.unitywebworks.com) ----------
+   Hours, slot length and capacity are set in the owner dashboard, not here. */
+const API='https://booking.unitywebworks.com/api/yourz';
+// Shown only when the engine can't be reached. Keep in step with the dashboard.
+const FALLBACK=[600,720,840,960,1080,1200];
+const slots={}, sk=(k,p)=>k+'|'+p, today=()=>key(new Date());
+const hhmm=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+async function fetchSlots(k,staff){
+ try{const r=await fetch(`${API}/available-slots?date=${k}${staff?'&staff='+encodeURIComponent(staff):''}`,{cache:'no-store',signal:AbortSignal.timeout?.(9000)});
+  if(!r.ok)return null;const d=await r.json();if(!Array.isArray(d)||!d.length)return null;
+  return d.map(s=>{const[h,m]=s.time.split(':').map(Number);return{t:h*60+m,full:!!s.full,past:!!s.isPast}})}catch{return null}}
+// A named stylist's time must be free for her and for the salon as a whole
+async function load(k,p,fresh){const id=sk(k,p);if(slots[id]&&!fresh)return slots[id];
+ const[all,own]=await Promise.all([fetchSlots(k),p==='any'?null:fetchSlots(k,who(p).n)]);
+ let list,live=!!all&&(p==='any'||!!own);
+ if(all)list=all.map(s=>({...s,full:s.full||!!own?.find(o=>o.t===s.t)?.full}));
+ else{const n=new Date(),now=n.getHours()*60+n.getMinutes();list=FALLBACK.map(t=>({t,full:false,past:k===today()&&t<=now}))}
+ const len=list.length>1?list[1].t-list[0].t:120;
+ return slots[id]={list,live,close:list[list.length-1].t+len}}
+// Null until loaded. A long service also needs every slot it runs into to be open.
+const isFree=(k,t,p=st.who)=>{const d=slots[sk(k,p)];if(!d)return null;const e=t+mins();
+ return e<=d.close&&d.list.some(s=>s.t===t&&!s.past)&&!d.list.some(s=>s.full&&s.t>=t&&s.t<e)};
+const times=k=>{const d=slots[sk(k,st.who)];return d?d.list.filter(s=>!s.past&&s.t+mins()<=d.close).map(s=>s.t):[]};
+const openings=(k,p=st.who)=>(slots[sk(k,p)]?.list||[]).map(s=>s.t).filter(t=>isFree(k,t,p));
+async function alts(k,t){const out=[],p=st.who;await Promise.all([load(k,p),p!=='any'&&load(k,'any')]);
+ const o=openings(k,p).filter(x=>x!==t);if(t!=null)o.sort((a,b)=>Math.abs(a-t)-Math.abs(b-t));o.slice(0,2).sort((a,b)=>a-b).forEach(x=>out.push({k,t:x,p}));
+ if(p!=='any'){const x=t!=null&&isFree(k,t,'any')?t:openings(k,'any')[0];if(x!=null&&!out.some(a=>a.t===x))out.push({k,t:x,p:'any'})}
+ for(let i=1;i<=7&&out.length<4;i++){const k2=plus(k,i);await load(k2,p);const q=openings(k2,p);if(q.length)out.push({k:k2,t:t!=null?q.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a):q[0],p})}
+ return out}
+let run=0; // ignores slow answers for an earlier choice
+async function offer(text,k,t){const me=++run;st.t=null;st.step=2;msg={text};draw('note');const a=await alts(k,t);if(me!==run||st.step!==2)return;msg={text:a.length?text:text+' We found nothing free in the next week. Pick a later date or message us on WhatsApp.',alts:a};draw('note')}
+async function showDay(focus){const me=++run,p=st.who;if(!st.date)st.date=today();const k=st.date;delete slots[sk(k,p)];if(focus!=null)draw(focus);
+ await load(k,p,true);if(me!==run||st.step!==2)return;
+ if(st.t!=null&&!isFree(k,st.t)){const t=st.t;return offer(`${clock(t)} on ${nice(k)} doesn't work for this booking any more. Pick another time.`,k,t)}
+ if(!openings(k).length)return offer(`Nothing is open on ${nice(k)}${p==='any'?'':' for '+who(p).n}${mins()>120?' for a booking this long':''}. These are the closest openings.`,k,null);
+ draw()}
+const REF=id=>'YZ-'+String(id||'').slice(-6).toUpperCase();
+async function save(){try{const r=await fetch(API+'/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer_name:st.name.trim(),customer_phone:st.phone.replace(/\D/g,'').slice(-10),customer_email:st.email.trim(),
+  service_name:`${st.cart.join(' + ')} (${dur(mins())})`,staff_name:st.who==='any'?'':who(st.who).n,appointment_date:st.date,appointment_slot:hhmm(st.t)})});
+  return{status:r.status,id:r.ok?(await r.json().catch(()=>({})))._id:null}}catch{return{status:0}}}
+const whoName=()=>st.who==='any'?'Any available stylist':who(st.who).n;
+
+/* ---------- page ---------- */
+const okTime=s=>!st.time||s.m<=st.time;
+const rowHTML=(s,h='h3')=>`<li><div><${h}>${esc(s.n)}</${h}><p>${esc(s.d)}</p></div><span class="d">${dur(s.m)}</span><span class="p">from ${inr(s.p)}</span><button class="add" data-add="${esc(s.n)}" data-k="a${esc(s.n)}" aria-pressed="${st.cart.includes(s.n)}" aria-label="${st.cart.includes(s.n)?'Added':'Add'} ${esc(s.n)}">${st.cart.includes(s.n)?'Added':'Add'}</button></li>`;
+const catsHTML=(cur,a,filter)=>CATS.map(([id,l])=>{const n=ALL.filter(s=>s.c===id&&(!filter||okTime(s))).length;return`<button data-${a}="${id}" data-k="${a}${id}" aria-pressed="${cur===id}" ${n?'':'disabled'}><span>${l}</span>${filter?`<span>${n}</span>`:''}</button>`}).join('');
+function keep(root,fn){const f=document.activeElement,k=root.contains(f)&&f.dataset.k,sc=[...root.querySelectorAll('.cats,.days')].map(e=>e.scrollLeft);fn();[...root.querySelectorAll('.cats,.days')].forEach((e,i)=>e.scrollLeft=sc[i]||0);if(k)[...root.querySelectorAll('[data-k]')].find(e=>e.dataset.k===k)?.focus({preventScroll:true})}
+function menu(){
+ if(!ALL.some(s=>s.c===st.cat&&okTime(s)))st.cat=ALL.find(okTime).c;
+ keep($('services'),()=>{
+ $('timeChips').innerHTML=[[0,'Any length'],[30,'30 minutes'],[60,'1 hour'],[120,'2 hours']].map(([m,l])=>`<button class="chip" data-time="${m}" data-k="t${m}" aria-pressed="${st.time===m}">${l}</button>`).join('');
+ const sl=$('cats').scrollLeft;$('cats').innerHTML=catsHTML(st.cat,'cat',true);$('cats').scrollLeft=sl;
+ $('catT').textContent=CATS.find(c=>c[0]===st.cat)[1]+(st.time?', '+dur(st.time)+' or less':'');
+ $('svcList').innerHTML=ALL.filter(s=>s.c===st.cat&&okTime(s)).map(s=>rowHTML(s,'h4')).join('');});
+ bar()}
+function bar(){const b=$('bar'),n=st.cart.length;b.classList.toggle('has',!!n);
+ $('barT').innerHTML=n?`<b>${n===1?esc(st.cart[0]):n+' services'}</b>${dur(mins())}, from ${inr(total())}`:'<b>Open 10 AM to 10 PM</b>Tarnaka, Hyderabad';
+ $('barBtn').textContent=n?'Continue booking':'Book appointment';scrolled()}
+function scrolled(){const e=$('end').getBoundingClientRect(),on=(st.cart.length||scrollY>innerHeight*.75)&&e.top>innerHeight-60;$('bar').classList.toggle('on',!!on);document.body.classList.toggle('pad',innerWidth<=760||st.cart.length>0)}
+function work(){$('workChips').innerHTML=[['all','All'],['cuts','Cuts and colour'],['bridal','Occasion'],['nails','Nails'],['salon','The salon']].map(([v,l])=>`<button class="chip" data-work="${v}" data-k="w${v}" aria-pressed="${st.work===v}">${l}</button>`).join('');
+ $('workGrid').dataset.all=st.work==='all'?1:0;
+ $('workGrid').innerHTML=WORK.filter(w=>st.work==='all'||w[1]===st.work).map(([f,,c,s,a],i)=>`<figure><div class="im">${pic(f,a,1000,1000,i||st.work!=='all'?'(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><figcaption>${c}${s?`<br><button class="link" data-one="${esc(s)}">Book this, from ${inr(S(s).p)}<span class="vh"> ${esc(s)}</span></button>`:''}</figcaption></figure>`).join('')}
+$('feat').innerHTML=FEAT.map(([n,f,a,d],i)=>`<article><div class="im">${pic(f,a,1000,1000,i?'(max-width:560px) 100vw,(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><h3>${esc(n)}</h3><p class="muted">${d}</p><p><strong>from ${inr(S(n).p)}</strong> for ${dur(S(n).m)}</p><button class="btn line slim" style="justify-self:start" data-one="${esc(n)}">Book this<span class="vh"> ${esc(n)}</span></button></article>`).join('');
+$('looks').innerHTML=LOOKS.map(([f,n,d,a])=>`<figure><div class="im">${pic(f,a,800,1000,'(max-width:820px) 72vw,25vw')}</div><figcaption><b>${n}</b><span class="muted">${d}</span></figcaption></figure>`).join('');
+$('packs').innerHTML=PACK.map(n=>`<li><strong>${esc(n)}</strong><span class="muted">${dur(S(n).m)}</span><span>from ${inr(S(n).p)}</span><button class="btn line slim" data-one="${esc(n)}">Book<span class="vh"> ${esc(n)}</span></button></li>`).join('')+`<li><strong>Bridal Trial</strong><span class="muted">${dur(120)}</span><span>free with a package</span><button class="btn line slim" data-one="Bridal Trial">Book<span class="vh"> bridal trial</span></button></li>`;
+$('teamGrid').innerHTML=TEAM.map(w=>`<article><div class="mirror"><b aria-hidden="true">${w.n[0]}</b></div><h3>${w.n}</h3><p>${esc(w.r)}</p><p class="muted">${w.good}</p><button class="link" data-with="${w.id}">Book with ${w.n}</button></article>`).join('');
+$('revs').innerHTML=REVIEWS.length?REVIEWS.map(r=>`<blockquote class="real"><p>${esc(r.text)}</p><footer class="muted" style="padding:0">${esc(r.name)}, ${esc(r.service)}</footer></blockquote>`).join(''):'';
+
+/* ---------- booking ---------- */
+const STEPS=['Service','Stylist','Date and time','Your details','Review'];
+const reach=i=>i<=0||(st.cart.length&&(i<=2||(st.t!=null&&(i<=3||!Object.keys(check()).length))));
+function check(){const e={},p=st.phone.replace(/\D/g,'').replace(/^(91(?=\d{10}$)|0(?=\d{10}$))/,'');
+ if(st.name.trim().length<2)e.name='Enter your name so our desk knows who to expect.';
+ if(!p)e.phone='Enter a phone number. We confirm on WhatsApp.';else if(!/^[6-9]\d{9}$/.test(p))e.phone='Enter a 10-digit Indian mobile number, for example 98765 43210.';
+ if(st.email.trim()&&!/^\S+@\S+\.\S{2,}$/.test(st.email.trim()))e.email='That email looks incomplete. Fix it or leave it blank.';return e}
+function settle(){ // keep choices valid after a change
+ if(st.who!=='any'&&st.cart.length&&!st.cart.every(n=>can(who(st.who),n))){msg={text:`${who(st.who).n} doesn't do everything in this booking, so we switched you to any available stylist.`};st.who='any'}
+ if(st.t!=null&&(!st.cart.length||isFree(st.date,st.t)===false)){const k=st.date,t=st.t;st.t=null;if(st.cart.length)msg={text:`${clock(t)} on ${nice(k)} no longer fits this booking. You'll pick a new time.`}}}
+const altHTML=a=>a?.length?`<div class="row">${a.map(x=>`<button class="chip" data-alt="${x.k}|${x.t}|${x.p}">${nice(x.k)}, ${clock(x.t)}${x.p!==st.who?' with '+(x.p==='any'?'any stylist':who(x.p).n):''}</button>`).join('')}</div>`:'';
+const noteHTML=()=>msg?`<div class="note" id="note" role="alert" tabindex="-1"><p>${esc(msg.text)}</p>${altHTML(msg.alts)}${msg.wa?`<div class="row"><a class="btn slim" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg.wa)}">Send on WhatsApp</a></div>`:''}</div>`:'';
+const H=(t,p)=>`<h2 id="stepH" tabindex="-1">${t}</h2>${p?`<p class="muted">${p}</p>`:''}${noteHTML()}`;
+const VIEWS=[
+()=>H('What would you like done?','Add one service or a few. We add up the time for you.')+`<div class="cats" role="group" aria-label="Service category">${catsHTML(st.bcat,'bcat')}</div><ul class="svc">${ALL.filter(s=>s.c===st.bcat).map(s=>rowHTML(s)).join('')}</ul>`,
+()=>{const f=fit();return H('Who would you like?')+`<div class="opts"><button class="opt" data-who="any" data-k="wany" aria-pressed="${st.who==='any'}"><i aria-hidden="true">Y</i><span><b>Any available stylist</b>${f.length?'Gives you the most times to choose from.':'Your services need more than one specialist. Our desk arranges that.'}</span></button>${TEAM.map(w=>{const y=f.includes(w);return`<button class="opt" data-who="${w.id}" data-k="w${w.id}" aria-pressed="${st.who===w.id}" ${y?'':'disabled'}><i aria-hidden="true">${w.n[0]}</i><span><b>${w.n}</b>${esc(w.r)}. ${y?w.good+'.':"Doesn't do everything you've added."}</span></button>`}).join('')}</div>`},
+()=>{const base=[...Array(14)].map((_,i)=>plus(today(),i));if(!base.includes(st.date))base.push(st.date);const d=slots[sk(st.date,st.who)],all=times(st.date);
+ const part=(l,a,b)=>{const x=all.filter(t=>t>=a&&t<b);return x.length?`<h3>${l}</h3><div class="slots">${x.map(t=>{const y=isFree(st.date,t);return`<button class="slot${y?'':' no'}" data-slot="${t}" data-k="s${t}" aria-pressed="${st.t===t}" ${y?'':`aria-label="${clock(t)}, taken. Show nearby times"`}>${clock(t)}</button>`}).join('')}</div>`:''};
+ return H('When suits you?',`${esc(whoName())}, ${dur(mins())} in total.`)+`<div class="days" role="group" aria-label="Date">${base.map(k=>{const x=D(k);return`<button class="day" data-day="${k}" data-k="d${k}" aria-pressed="${st.date===k}" aria-label="${nice(k,{weekday:'long',day:'numeric',month:'long'})}">${k===today()?'Today':x.toLocaleDateString('en-IN',{weekday:'short'})}<b>${x.getDate()}</b>${x.toLocaleDateString('en-IN',{month:'short'})}</button>`}).join('')}</div><div class="row" style="margin-top:8px"><label for="dp">Or pick a later date</label><input type="date" id="dp" data-k="dp" min="${today()}" max="${plus(today(),180)}" value="${st.date}"></div>`+
+ (!d?`<p class="muted" style="margin-top:22px" role="status">Checking what's free…</p>`:part('Morning',0,720)+part('Afternoon',720,1020)+part('Evening',1020,1441)+(all.some(t=>!isFree(st.date,t))?`<p class="small muted" style="margin-top:16px">Crossed-out times are taken. Tap one to see what's close to it.</p>`:'')+(d.live?'':`<p class="small muted" style="margin-top:16px">These are our usual times. We'll confirm the exact slot when we message you back.</p>`))},
+()=>H('Where do we confirm?','Our desk uses this to confirm your slot and remind you before your visit.')+[['name','Your name','text','name',''],['phone','Phone or WhatsApp number','tel','tel','10 digits'],['email','Email (optional)','email','email','']].map(([f,l,t,a,h])=>`<div class="fld"><label for="f-${f}">${l}</label>${h?`<span class="small muted" id="h-${f}">${h}</span>`:''}<input id="f-${f}" data-f="${f}" type="${t}" autocomplete="${a}" ${t==='tel'?'inputmode="tel"':''} ${f!=='email'?'required aria-required="true"':''} value="${esc(st[f])}" ${errs[f]?'aria-invalid="true"':''} aria-describedby="${h?`h-${f} `:''}e-${f}"><span class="err" id="e-${f}">${errs[f]||''}</span></div>`).join('')+`<div class="fld"><label for="f-notes">Anything we should know? (optional)</label><textarea id="f-notes" data-f="notes" maxlength="400" aria-describedby="h-notes">${esc(st.notes)}</textarea><span class="small muted" id="h-notes">Allergies, last colour, or a look you want to copy.</span></div>`,
+()=>{const r=(l,v,s)=>`<div><dt>${l}</dt><dd>${v}</dd><button class="link" data-go="${s}">Change<span class="vh"> ${l.toLowerCase()}</span></button></div>`;
+ return H('Check your booking')+`<dl class="rev">${r(st.cart.length>1?'Services':'Service',st.cart.map(n=>`${esc(n)}<br><span class="muted">${dur(S(n).m)}, ${cost(n)?'from '+inr(cost(n)):'free with your package'}</span>`).join('<br>'),0)}${r('Stylist',esc(whoName()),1)}${r('When',`${nice(st.date,{weekday:'long',day:'numeric',month:'long'})}<br>${clock(st.t)} to ${clock(st.t+mins())} (${dur(mins())})`,2)}${r('Contact',`${esc(st.name)}<br>${esc(st.phone)}${st.email?'<br>'+esc(st.email):''}${st.notes?'<br><span class="muted">'+esc(st.notes)+'</span>':''}`,3)}<div><dt>Total</dt><dd><strong style="font-size:1.25rem">from ${inr(total())}</strong><br><span class="muted">Pay at the salon. We confirm the exact price on WhatsApp.</span></dd></div><div><dt>Deposit</dt><dd>Nothing to pay online today.</dd></div></dl><p style="margin-top:16px" class="muted">Need to change it later? Message us on WhatsApp and we'll move it.</p>`},
+()=>{const txt=`Hi Yourz, ${st.ref?'booking '+st.ref:'I\'d like to book'}. ${st.cart.join(', ')} on ${nice(st.date)} at ${clock(st.t)}, ${whoName().toLowerCase().startsWith('any')?'any stylist':'with '+whoName()}. Name: ${st.name}. Phone: ${st.phone}.${st.notes?' Notes: '+st.notes:''}`;
+ return`<div class="ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l6 6L24 9"/></svg></div>`+H(`You\'re booked, ${esc(st.name.trim().split(/\s+/)[0])}`,`Your reference is <strong>${st.ref}</strong>. Keep it for when you message or call us.`)+`<dl class="rev"><div><dt>What</dt><dd>${st.cart.map(esc).join('<br>')}</dd></div><div><dt>When</dt><dd>${nice(st.date,{weekday:'long',day:'numeric',month:'long'})}<br>${clock(st.t)} to ${clock(st.t+mins())}</dd></div><div><dt>With</dt><dd>${esc(whoName())}</dd></div><div><dt>Where</dt><dd>Street No. 5, Manikeshnagar Colony, Tarnaka</dd></div><div><dt>Total</dt><dd>from ${inr(total())}, paid at the salon</dd></div></dl>${st.notes?'<p style="margin-top:18px"><strong>Send your notes to us on WhatsApp</strong> so your stylist sees them.</p>':''}<div class="row" style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}">Message us on WhatsApp</a><button class="btn line" data-new>Book another</button></div>`}];
+function sumHTML(){return`<h3>Your booking</h3>`+(st.cart.length?`<dl><div><dt>${st.cart.length>1?'Services':'Service'}</dt><dd>${st.cart.map(n=>`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span>${esc(n)}</span>${st.step<5?`<button class="link small" data-add="${esc(n)}" aria-label="Remove ${esc(n)}">Remove</button>`:''}</div>`).join('')}</dd></div><div><dt>Total time</dt><dd>${dur(mins())}</dd></div>${st.step>0?`<div><dt>Stylist</dt><dd>${esc(whoName())}</dd></div>`:''}${st.t!=null?`<div><dt>When</dt><dd>${nice(st.date)}, ${clock(st.t)}</dd></div>`:''}<div><dt>Starting price</dt><dd style="font:400 1.875rem/1.1 var(--display)">${inr(total())}</dd></div></dl><p class="small muted" style="margin-top:16px">Pay at the salon. Nothing is charged online.</p>`:`<p class="muted">Nothing added yet. Your time and price will add up here.</p>`)}
+function draw(focus){const i=st.step;
+ keep($('dlg'),()=>{$('body').innerHTML=VIEWS[i]();$('sum').innerHTML=sumHTML();
+ $('steps').innerHTML=i>4?'':STEPS.map((s,j)=>`<li class="${j<i?'done':''}"><button data-go="${j}" data-k="g${j}" ${j===i?'aria-current="step"':''} ${reach(j)?'':'disabled'}>${s}</button></li>`).join('');
+ $('stepS').textContent=i>4?'Booked':`Step ${i+1} of 5`;
+ $('foot').innerHTML=i>4?`<span></span><button class="btn" data-close>Done</button>`:`${i?'<button class="btn line" data-back data-k="back">Back</button>':''}<p>${st.cart.length?`<strong>from ${inr(total())}</strong><br>${dur(mins())}`:''}</p><button class="btn" data-next data-k="next">${i===4?'Confirm booking':'Continue'}</button>`});
+ if(focus){$('body').scrollTop=0;(msg&&focus==='note'?$('note'):$('stepH'))?.focus({preventScroll:true})}
+ $('body').querySelector('.cats [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function openB(step){st.step=step;msg=null;settle();if(!$('dlg').open){opener=document.activeElement;$('dlg').showModal();document.body.style.overflow='hidden'}if(step===2)return showDay(true);draw(true)}
+function go(i){if(!reach(i))return;msg=null;settle();st.step=i;if(i===2)return showDay(msg?'note':true);if(i>2&&st.t==null){st.step=2;return showDay('note')}draw(msg?'note':true)}
+function toggle(n){msg=null;const i=st.cart.indexOf(n);if(i>=0)st.cart.splice(i,1);else{if(mins()+S(n).m>MAXMIN){msg={text:'That adds up to more than 8 hours. Split it over two visits, or message us on WhatsApp to plan the day.'};if($('dlg').open)draw('note');$('live').textContent=msg.text;return}st.cart.push(n)}
+ $('live').textContent=i>=0?`${n} removed.`:`${n} added. ${dur(mins())} in total, from ${inr(total())}.`;if(st.step>4)st.step=0;settle();menu();if($('dlg').open){if(!st.cart.length)st.step=0;draw(msg?'note':false)}}
+function next(){const i=st.step;msg=null;
+ if(i===0&&!st.cart.length)msg={text:'Add at least one service to continue.'};
+ if(i===2&&st.t==null)msg={text:'Pick a time to continue.'};
+ if(i===3){errs=check();const f=Object.keys(errs)[0];if(f){draw();$('f-'+f).focus();return}}
+ if(msg)return draw('note');
+ if(i===4)return confirm();
+ st.step++;settle();if(st.step===2)return showDay(msg?'note':true);if(st.step>2&&st.t==null){st.step=2;return showDay('note')}draw(true)}
+let sending=false;
+async function confirm(){if(sending)return;sending=true;const b=$('foot').querySelector('[data-next]');b.textContent='Booking…';b.setAttribute('aria-disabled',true);$('closeB').disabled=true;
+ const r=await save();sending=false;$('closeB').disabled=false;const k=st.date,t=st.t;
+ if(r.status===201||r.status===200){st.ref=REF(r.id);st.step=5;return draw(true)}
+ if(r.status===409){for(const x in slots)delete slots[x];return offer(`${clock(t)} was taken just before you confirmed. Your details are saved. Pick another time.`,k,t)}
+ st.ref=null;msg={text:"We couldn't reach our booking desk, so this isn't booked yet. Try again, or send the same details on WhatsApp.",wa:`Hi Yourz, I'd like to book ${st.cart.join(', ')} on ${nice(k)} at ${clock(t)}, ${st.who==='any'?'any stylist':'with '+whoName()}. Name: ${st.name}. Phone: ${st.phone}.${st.notes?' Notes: '+st.notes:''}`};draw('note')}
+function closeB(){$('dlg').close()}
+$('dlg').addEventListener('close',()=>{document.body.style.overflow='';if(st.step>4)Object.assign(st,{cart:[],t:null,date:null,who:'any',step:0,notes:''});menu();(opener?.isConnected?opener:$('navBook')).focus?.({preventScroll:true})});
+$('closeB').onclick=closeB;
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if('book'in d)openB(b.id==='barBtn'&&st.cart.length?1:0);
+ else if(d.time!=null){st.time=+d.time;menu()}
+ else if(d.cat){st.cat=d.cat;menu()}
+ else if(d.bcat){st.bcat=d.bcat;msg=null;draw()}
+ else if(d.add)toggle(d.add);
+ else if(d.one){if(!st.cart.includes(d.one))toggle(d.one);st.bcat=S(d.one).c;openB(1)}
+ else if(d.with){st.who=d.with;st.bcat=who(d.with).does[0];openB(st.cart.length&&st.cart.every(n=>can(who(d.with),n))?2:0)}
+ else if(d.work){keep($('gallery'),()=>{st.work=d.work;work()})}
+ else if(d.who){st.who=d.who;msg=null;settle();draw()}
+ else if(d.day){st.date=d.day;st.t=null;msg=null;showDay(false)}
+ else if(d.slot){const t=+d.slot;if(isFree(st.date,t)){run++;st.t=t;msg=null;draw()}else offer(`${clock(t)} is taken${st.who==='any'?'':' for '+who(st.who).n}. These are close to it.`,st.date,t)}
+ else if(d.alt){const[k,t,p]=d.alt.split('|');run++;Object.assign(st,{date:k,t:+t,who:p});msg=null;draw();$('live').textContent=`${nice(k)} at ${clock(+t)} selected.`;$('foot').querySelector('[data-next]').focus()}
+ else if(d.go!=null)go(+d.go);else if('next'in d)next();else if('back'in d){msg=null;st.step--;if(st.step===2)return showDay(true);draw(true)}else if('close'in d)closeB();
+ else if('new'in d){Object.assign(st,{cart:[],t:null,date:null,who:'any',step:0,notes:''});menu();draw(true)}
+ else if(b.id==='menuBtn'){const o=$('links').classList.toggle('open');b.setAttribute('aria-expanded',o)}
+ else if(b.closest('#links')){$('links').classList.remove('open');$('menuBtn').setAttribute('aria-expanded',false)}});
+$('dlg').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;st[f]=e.target.value;if(errs[f]){errs=check();$('e-'+f).textContent=errs[f]||'';errs[f]?0:e.target.removeAttribute('aria-invalid')}});
+$('dlg').addEventListener('change',e=>{if(e.target.id==='dp'&&e.target.value){const v=e.target.value;if(v<today()||v>plus(today(),180)){msg={text:'Pick a date from today up to six months ahead.'};return draw('note')}st.date=v;st.t=null;msg=null;showDay(false)}});
+$('dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.fld input')){e.preventDefault();next()}});
+addEventListener('scroll',scrolled,{passive:true});addEventListener('resize',scrolled);
+const hash=()=>{if(['#book','#booking'].includes(location.hash))openB(0)};addEventListener('hashchange',hash);
+work();menu();hash();
 }
-
-// Saves the booking into the salon's general-booking record, which triggers its
-// own WhatsApp/email confirmation automatically.
-//
-// The booking step reads /available-slots and greys out full slots, but that is
-// a snapshot: a slot can fill between the grid being drawn and Confirm being
-// pressed. The engine re-checks capacity and answers 409 then — returning the status
-// lets the caller say so instead of showing a confirmation for a booking that
-// was never saved. Any other failure (network, 5xx) is non-blocking: the
-// WhatsApp deep link stays the visible fallback.
-async function sendBookingToServer({ name, phone, email, service, date, time, stylist }) {
-  try {
-    const res = await fetch(BOOKING_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        customer_name: name,
-        customer_phone: phone,
-        customer_email: email || "",
-        service_name: service,
-        staff_name: stylist && stylist !== "Any available stylist" ? stylist : "",
-        appointment_date: date,
-        appointment_slot: to24Hour(time),
-      }),
-    });
-    return { ok: res.ok, status: res.status };
-  } catch {
-    return { ok: false, status: 0 }; // offline / blocked — fall through to WhatsApp
-  }
-}
-
-// Prices are placeholders for this demo — see CONTENT-TO-REPLACE.md — but they are
-// calibrated against a printed 2026 price list from a Hyderabad women's salon, so the
-// menu sits at real local market rates instead of invented ones. Calibrated, not
-// copied: no other salon's service names, wording or price list is reproduced here.
-// Durations are how long each service realistically takes on a salon floor.
-const SERVICE_CATEGORIES = [
-  { id: "hair", label: "Hair Styling", items: [
-    { name: "Fringe / Bangs Trim", duration: "15 min", price: 199 },
-    { name: "Dry Haircut & Finish", duration: "30 min", price: 299 },
-    { name: "Haircut & Blow-Dry Style", duration: "60 min", price: 699 },
-    { name: "Blow-Dry & Styling", duration: "45 min", price: 399 },
-    { name: "Traditional / Party Hairstyle", duration: "60 min", price: 999 },
-    { name: "Braided Updo", duration: "45 min", price: 799 },
-    { name: "Root Touch-Up", duration: "75 min", price: 699 },
-    { name: "Global Hair Colour", duration: "150 min", price: 1599 },
-    { name: "Balayage & Highlights", duration: "210 min", price: 3499 },
-  ]},
-  { id: "treatments", label: "Hair Treatments", items: [
-    { name: "Hair Spa", duration: "45 min", price: 899 },
-    { name: "Anti-Dandruff Treatment", duration: "45 min", price: 1199 },
-    { name: "Anti Hair-Fall Treatment", duration: "60 min", price: 1499 },
-    { name: "Hair Oil Head Massage", duration: "30 min", price: 499 },
-    { name: "Hair Smoothening", duration: "180 min", price: 5999 },
-    { name: "Hair Botox Treatment", duration: "90 min", price: 4999 },
-    { name: "Keratin Treatment", duration: "180 min", price: 4999 },
-  ]},
-  { id: "skin", label: "Skin & Facial", items: [
-    { name: "Express Clean-Up", duration: "30 min", price: 449 },
-    { name: "Classic Facial", duration: "60 min", price: 899 },
-    { name: "De-Tan Treatment", duration: "45 min", price: 349 },
-    { name: "Brightening Facial", duration: "60 min", price: 1499 },
-    { name: "Hydra Facial", duration: "75 min", price: 2999 },
-    { name: "Instant Glow Mask", duration: "20 min", price: 399 },
-  ]},
-  { id: "makeup", label: "Makeup", items: [
-    { name: "Day Makeup (Base + Eyes)", duration: "45 min", price: 1499 },
-    { name: "Party Makeup", duration: "60 min", price: 2499 },
-    { name: "Engagement Makeup", duration: "90 min", price: 4999 },
-    { name: "HD Airbrush Makeup", duration: "90 min", price: 6499 },
-    { name: "Makeup Trial", duration: "90 min", price: 1999 },
-    { name: "One-to-One Makeup Lesson", duration: "90 min", price: 2499 },
-  ]},
-  { id: "drape", label: "Saree & Draping", items: [
-    { name: "Saree Draping", duration: "30 min", price: 749 },
-    { name: "Saree Pre-Pleating", duration: "30 min", price: 749 },
-    { name: "Draping + Hairstyle", duration: "60 min", price: 1599 },
-    { name: "Lehenga & Dupatta Setting", duration: "30 min", price: 799 },
-  ]},
-  { id: "bridal", label: "Bridal", items: [
-    { name: "Bridal Trial", duration: "120 min", price: 2499 },
-    { name: "Bridal Makeup & Hair", duration: "240 min", price: 7999 },
-    { name: "Reception Makeup & Hair", duration: "180 min", price: 6499 },
-    { name: "Bridal Beauty Package", duration: "300 min", price: 9999 },
-  ]},
-  { id: "nails", label: "Nails", items: [
-    { name: "Nail Art (per nail)", duration: "10 min", price: 99 },
-    { name: "Classic Manicure", duration: "45 min", price: 499 },
-    { name: "Classic Pedicure", duration: "60 min", price: 599 },
-    { name: "Spa Manicure & Pedicure", duration: "90 min", price: 1399 },
-    { name: "Gel Polish Upgrade", duration: "45 min", price: 749 },
-    { name: "Nail Extensions", duration: "90 min", price: 2799 },
-  ]},
-  { id: "waxing", label: "Waxing & Threading", items: [
-    { name: "Upper Lip Threading", duration: "5 min", price: 30 },
-    { name: "Eyebrow Threading", duration: "10 min", price: 50 },
-    { name: "Full Face Threading", duration: "25 min", price: 249 },
-    { name: "Full Arms Waxing", duration: "30 min", price: 449 },
-    { name: "Full Legs Waxing", duration: "45 min", price: 599 },
-    { name: "Full Body Waxing", duration: "90 min", price: 2499 },
-  ]},
-  { id: "brows", label: "Brows, Lashes & Piercing", items: [
-    { name: "Ear Piercing (pair)", duration: "15 min", price: 299 },
-    { name: "Brow Shaping & Tint", duration: "30 min", price: 499 },
-    { name: "Lash Lift & Tint", duration: "60 min", price: 1799 },
-    { name: "Eyelash Extensions", duration: "120 min", price: 2999 },
-    { name: "Semi-Permanent Brows", duration: "150 min", price: 8999 },
-  ]},
-  { id: "wellness", label: "Wellness", items: [
-    { name: "Head, Neck & Shoulder Massage", duration: "30 min", price: 549 },
-    { name: "Foot Reflexology", duration: "45 min", price: 699 },
-    { name: "Back Clean-Up", duration: "45 min", price: 799 },
-    { name: "Full Body Polish", duration: "60 min", price: 2499 },
-    { name: "Pre-Bridal Body Ritual", duration: "120 min", price: 4999 },
-  ]},
-];
-
-const BRIDAL_LOOKS = [
-  { name: "Golden Hour Bride", desc: "Warm bronze tones, soft curled finish", img: "images/bridal-golden-hour" },
-  { name: "Kanjeevaram Classic Bride", desc: "Rich traditional colour, gajra-ready hairstyling", img: "images/bridal-kanjeevaram" },
-  { name: "Minimal Glow Bride", desc: "Barely-there base, natural dewy finish", img: "images/bridal-minimal-glow" },
-  { name: "Evening Reception Bride", desc: "Deeper tones built to hold up in photographs", img: "images/bridal-reception" },
-];
-
-// AI-generated demo photos (see IMAGES-NEEDED.md and images/README.md) — not
-// photographs of Yourz's actual premises, staff or clients. `src` is given
-// without an extension; the render below adds .webp/.jpg for each.
-// gallery-9 is a bonus shot (an updo in progress) added after the original
-// 8-slot spec because it shows styling work none of the others cover.
-const GALLERY_IMAGES = [
-  { src: "images/gallery-1", caption: "Finished Haircut" },
-  { src: "images/gallery-2", caption: "Colour & Balayage" },
-  { src: "images/gallery-3", caption: "Bridal Makeup" },
-  { src: "images/gallery-4", caption: "Our Stylists at Work" },
-  { src: "images/gallery-5", caption: "Salon Interior" },
-  { src: "images/gallery-6", caption: "Nail Art" },
-  { src: "images/gallery-7", caption: "Styling in Progress" },
-  { src: "images/gallery-8", caption: "Happy Client" },
-  { src: "images/gallery-9-updo", caption: "Updo & Styling" },
-];
-
-// One emoji per SERVICE_CATEGORIES id, used on the service tabs/cards. Purely
-// decorative, so a missing id just shows nothing rather than breaking.
-const CATEGORY_ICONS = {
-  hair: "💇‍♀️", treatments: "🧖‍♀️", skin: "🧴", makeup: "💄", drape: "🥻",
-  bridal: "👰", nails: "💅", waxing: "🪡", brows: "👁️", wellness: "🌿",
-};
-
-// Left empty on purpose: no invented reviews or star ratings. Add real ones here
-// as { initials: "A.B.", location: "...", text: "..." } once the salon has actual
-// client reviews to show (e.g. copied from Google/Instagram with their permission).
-const REVIEWS = [];
-
-// Fallback only. The booking step asks the engine for the real slots of the
-// chosen date (hours, slot length and capacity all come from the owner's
-// dashboard). This list is what shows if the engine can't be reached, so keep it
-// in step with the dashboard: open 10:00, close 22:00, 2-hour slots, last start
-// 8:00 PM so the appointment still finishes by closing.
-const TIME_SLOTS = ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM", "8:00 PM"];
-
-// Asks the engine which slots exist on this date and which are already full.
-// Returns null on any failure so the caller can fall back to TIME_SLOTS rather
-// than show an empty grid.
-async function fetchAvailableSlots(date) {
-  try {
-    const res = await fetch(`${SLOTS_API_URL}?date=${encodeURIComponent(date)}`);
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!Array.isArray(data) || data.length === 0) return null;
-    return data
-      .filter(s => !s.isPast)
-      .map(s => ({
-        // "10:00 am" -> "10:00 AM", the format to24Hour() and the WhatsApp
-        // message already use everywhere else on this page.
-        label: String(s.time12 || s.time).toUpperCase(),
-        full: Boolean(s.full),
-      }));
-  } catch {
-    return null;
-  }
-}
-
-// Escapes user-typed text before it is inserted via innerHTML, so a name/phone/notes
-// field containing HTML (e.g. "<img onerror=...>") renders as plain text, not markup.
-function escapeHtml(str) {
-  const div = document.createElement("div");
-  div.textContent = str ?? "";
-  return div.innerHTML;
-}
-
-// ============ NAV ============
-const navToggle = document.getElementById("navToggle");
-const navLinks = document.getElementById("navLinks");
-navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
-
-// ============ REVEAL ON SCROLL ============
-const revealEls = document.querySelectorAll(".reveal");
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
-}, { threshold: 0.15 });
-revealEls.forEach(el => io.observe(el));
-
-// ============ SERVICES SECTION ============
-const serviceTabsEl = document.getElementById("serviceTabs");
-const serviceGridEl = document.getElementById("serviceGrid");
-let activeCategory = SERVICE_CATEGORIES[0].id;
-
-function renderServiceTabs() {
-  serviceTabsEl.innerHTML = SERVICE_CATEGORIES.map(cat =>
-    `<button class="tab-btn ${cat.id === activeCategory ? "active" : ""}" data-cat="${cat.id}"><span class="tab-icon" aria-hidden="true">${CATEGORY_ICONS[cat.id] || ""}</span>${cat.label}</button>`
-  ).join("");
-  serviceTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      activeCategory = btn.dataset.cat;
-      renderServiceTabs();
-      renderServiceGrid();
-    });
-  });
-}
-
-function renderServiceGrid() {
-  const cat = SERVICE_CATEGORIES.find(c => c.id === activeCategory);
-  serviceGridEl.innerHTML = cat.items.map((item, i) => `
-    <div class="service-card reveal" style="transition-delay:${Math.min(i, 6) * 40}ms">
-      <div class="service-icon" aria-hidden="true">${CATEGORY_ICONS[cat.id] || "✨"}</div>
-      <h4>${item.name}</h4>
-      <p>${cat.label}</p>
-      <div class="service-meta"><span>${item.duration}</span><span>₹${item.price}+</span></div>
-    </div>
-  `).join("");
-  // Cards are injected after the page's own IntersectionObserver has already
-  // run its one-time querySelectorAll, so they need to be handed to it here —
-  // otherwise every tab switch after the first would skip the reveal animation.
-  serviceGridEl.querySelectorAll(".reveal").forEach(el => io.observe(el));
-}
-
-renderServiceTabs();
-renderServiceGrid();
-
-// Honest numbers only: counted from SERVICE_CATEGORIES itself, so this can
-// never drift from the menu as it's a demo and may be edited.
-const statCategoriesEl = document.getElementById("statCategories");
-const statServicesEl = document.getElementById("statServices");
-if (statCategoriesEl) statCategoriesEl.textContent = String(SERVICE_CATEGORIES.length);
-if (statServicesEl) statServicesEl.textContent = String(SERVICE_CATEGORIES.reduce((sum, c) => sum + c.items.length, 0));
-
-// ============ BRIDAL SECTION ============
-document.getElementById("bridalGrid").innerHTML = BRIDAL_LOOKS.map((look, i) => `
-  <div class="bridal-card reveal" style="transition-delay:${i * 60}ms">
-    <picture>
-      <source srcset="${look.img}.webp" type="image/webp">
-      <img src="${look.img}.jpg" alt="${look.name} bridal makeup look" loading="lazy">
-    </picture>
-    <div class="label"><b>${look.name}</b><span>${look.desc}</span></div>
-  </div>
-`).join("");
-document.querySelectorAll("#bridalGrid .reveal").forEach(el => io.observe(el));
-
-// ============ GALLERY ============
-document.getElementById("galleryGrid").innerHTML = GALLERY_IMAGES.map(({ src, caption }) => `
-  <div class="gallery-item reveal">
-    <picture>
-      <source srcset="${src}.webp" type="image/webp">
-      <img src="${src}.jpg" alt="${caption} — Yourz salon work sample" loading="lazy">
-    </picture>
-    <span class="gallery-caption">${caption}</span>
-  </div>
-`).join("");
-document.querySelectorAll("#galleryGrid .reveal").forEach(el => io.observe(el));
-
-// ============ REVIEWS ============
-document.getElementById("reviewsGrid").innerHTML = REVIEWS.length
-  ? REVIEWS.map(r => `
-    <div class="review-card">
-      <div class="review-stars">★★★★★</div>
-      <p>"${escapeHtml(r.text)}"</p>
-      <div class="review-author">
-        <div class="avatar">${escapeHtml(r.initials.split(".")[0])}</div>
-        <div><b>${escapeHtml(r.initials)}</b><span>${escapeHtml(r.location)}</span></div>
-      </div>
-    </div>
-  `).join("")
-  : `<div class="review-empty">Real client reviews will go here — none added yet.</div>`;
-
-// ============ QUICK SERVICE DROPDOWN ============
-const qServiceSelect = document.getElementById("qService");
-SERVICE_CATEGORIES.forEach(cat => {
-  const group = document.createElement("optgroup");
-  group.label = cat.label;
-  cat.items.forEach(item => {
-    const opt = document.createElement("option");
-    opt.value = item.name;
-    opt.textContent = item.name;
-    group.appendChild(opt);
-  });
-  qServiceSelect.appendChild(group);
-});
-
-// ============ BOOKING MODE TOGGLE ============
-const bookingToggle = document.getElementById("bookingToggle");
-const quickPanel = document.getElementById("quickPanel");
-const fullPanel = document.getElementById("fullPanel");
-bookingToggle.querySelectorAll(".toggle-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    bookingToggle.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const mode = btn.dataset.mode;
-    quickPanel.hidden = mode !== "quick";
-    fullPanel.hidden = mode !== "full";
-  });
-});
-
-// ============ QUICK / NORMAL BOOKING FORM ============
-const quickForm = document.getElementById("quickForm");
-quickForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("qName").value.trim();
-  const phone = document.getElementById("qPhone").value.trim();
-  const service = document.getElementById("qService").value || "Not specified";
-  const date = document.getElementById("qDate").value || "Flexible";
-  const message = document.getElementById("qMessage").value.trim();
-
-  if (!name || !phone) return;
-
-  // No real time slot here by design (Quick Request is a loose "call us back"
-  // ask, not a scheduled appointment) — the booking engine needs both date and
-  // time, so this stays WhatsApp-only rather than saving a fake slot.
-  const text =
-    `Hi Yourz! I'd like to request an appointment.%0A%0A` +
-    `*Name:* ${encodeURIComponent(name)}%0A` +
-    `*Phone:* ${encodeURIComponent(phone)}%0A` +
-    `*Preferred Service:* ${encodeURIComponent(service)}%0A` +
-    `*Preferred Date:* ${encodeURIComponent(date)}` +
-    (message ? `%0A*Notes:* ${encodeURIComponent(message)}` : "");
-
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
-  document.getElementById("quickSuccess").classList.add("show");
-  quickForm.reset();
-});
-
-// ============ FULL STEP-BY-STEP BOOKING ============
-let currentStep = 1;
-let bookingState = { category: SERVICE_CATEGORIES[0].id, service: null, date: "", time: "", name: "", phone: "", stylist: "Any available stylist", notes: "" };
-
-const bookCategoryTabs = document.getElementById("bookCategoryTabs");
-const bookServiceList = document.getElementById("bookServiceList");
-const bookTimeGrid = document.getElementById("bookTimeGrid");
-const bookDateInput = document.getElementById("bookDate");
-const stepsIndicator = document.getElementById("stepsIndicator");
-const backBtn = document.getElementById("backBtn");
-const nextBtn = document.getElementById("nextBtn");
-const confirmBtn = document.getElementById("confirmBtn");
-const fullSuccess = document.getElementById("fullSuccess");
-
-function renderBookCategoryTabs() {
-  bookCategoryTabs.innerHTML = SERVICE_CATEGORIES.map(cat =>
-    `<button type="button" class="tab-btn ${cat.id === bookingState.category ? "active" : ""}" data-cat="${cat.id}">${cat.label}</button>`
-  ).join("");
-  bookCategoryTabs.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      bookingState.category = btn.dataset.cat;
-      bookingState.service = null;
-      renderBookCategoryTabs();
-      renderBookServiceList();
-    });
-  });
-}
-
-function renderBookServiceList() {
-  const cat = SERVICE_CATEGORIES.find(c => c.id === bookingState.category);
-  bookServiceList.innerHTML = cat.items.map(item => `
-    <div class="booking-service-item ${bookingState.service && bookingState.service.name === item.name ? "selected" : ""}" data-name="${item.name}">
-      <div><b>${item.name}</b><div class="meta">${item.duration}</div></div>
-      <div class="price">₹${item.price}+</div>
-    </div>
-  `).join("");
-  bookServiceList.querySelectorAll(".booking-service-item").forEach(el => {
-    el.addEventListener("click", () => {
-      const item = cat.items.find(i => i.name === el.dataset.name);
-      bookingState.service = { ...item, category: cat.label };
-      renderBookServiceList();
-    });
-  });
-}
-
-// The slots currently on screen: either what the engine returned for the chosen
-// date, or the TIME_SLOTS fallback (nothing marked full, since without the
-// engine we can't know).
-let slotList = TIME_SLOTS.map(t => ({ label: t, full: false }));
-let slotsAreLive = false;
-// Guards against a slow answer for an earlier date overwriting a later one.
-let slotRequestId = 0;
-
-function renderTimeGrid() {
-  const note = document.getElementById("slotSourceNote");
-  if (note) {
-    // Only worth saying once a date is picked and the engine didn't answer —
-    // before that, the grid is just our usual times by design.
-    note.textContent = (bookingState.date && !slotsAreLive)
-      ? "Showing our usual times — we'll confirm the exact slot when we message you back."
-      : "";
-  }
-
-  bookTimeGrid.innerHTML = slotList.map(s => {
-    const classes = ["time-slot"];
-    if (s.full) classes.push("full");
-    if (bookingState.time === s.label) classes.push("selected");
-    return `<div class="${classes.join(" ")}" data-time="${s.label}"${s.full ? ' title="Fully booked"' : ""}>${s.label}${s.full ? "<span class=\"slot-tag\">Full</span>" : ""}</div>`;
-  }).join("");
-
-  bookTimeGrid.querySelectorAll(".time-slot").forEach(el => {
-    if (el.classList.contains("full")) return; // not selectable
-    el.addEventListener("click", () => {
-      bookingState.time = el.dataset.time;
-      renderTimeGrid();
-    });
-  });
-}
-
-// Loads the engine's slots for the chosen date and redraws the grid. Any
-// previously picked time that is no longer offered (or has filled up since) is
-// cleared, so the summary can't show a slot the engine would reject.
-async function loadSlotsForDate(date) {
-  const myRequest = ++slotRequestId;
-  bookTimeGrid.innerHTML = '<div class="slot-loading">Checking what\'s free…</div>';
-
-  const live = date ? await fetchAvailableSlots(date) : null;
-  if (myRequest !== slotRequestId) return; // a newer date was picked meanwhile
-
-  slotsAreLive = live !== null;
-  slotList = live || TIME_SLOTS.map(t => ({ label: t, full: false }));
-
-  if (bookingState.time && !slotList.some(s => s.label === bookingState.time && !s.full)) {
-    bookingState.time = null;
-  }
-  renderTimeGrid();
-}
-
-bookDateInput.addEventListener("change", () => {
-  bookingState.date = bookDateInput.value;
-  loadSlotsForDate(bookingState.date);
-});
-
-function goToStep(step) {
-  currentStep = step;
-  document.querySelectorAll(".step-pane").forEach(p => p.classList.toggle("active", Number(p.dataset.pane) === step));
-  document.querySelectorAll(".step-dot").forEach(d => {
-    const n = Number(d.dataset.step);
-    d.classList.toggle("active", n === step);
-    d.classList.toggle("done", n < step);
-  });
-  backBtn.hidden = step === 1;
-  nextBtn.hidden = step === 4;
-  confirmBtn.hidden = step !== 4;
-  // Re-check on every arrival at the date/time step: a slot can fill up while
-  // someone is still deciding, and the grid should not go stale behind them.
-  if (step === 2 && bookingState.date) loadSlotsForDate(bookingState.date);
-  if (step === 4) renderSummary();
-}
-
-function renderSummary() {
-  const s = bookingState;
-  document.getElementById("summaryCard").innerHTML = `
-    <div><span>Service</span><span>${s.service ? escapeHtml(s.service.name) + " (" + escapeHtml(s.service.category) + ")" : "—"}</span></div>
-    <div><span>Duration / Price</span><span>${s.service ? escapeHtml(s.service.duration) + " · ₹" + s.service.price + "+" : "—"}</span></div>
-    <div><span>Date</span><span>${escapeHtml(s.date) || "—"}</span></div>
-    <div><span>Time</span><span>${escapeHtml(s.time) || "—"}</span></div>
-    <div><span>Stylist</span><span>${escapeHtml(s.stylist)}</span></div>
-    <div><span>Name</span><span>${escapeHtml(s.name) || "—"}</span></div>
-    <div><span>Phone</span><span>${escapeHtml(s.phone) || "—"}</span></div>
-    ${s.email ? `<div><span>Email</span><span>${escapeHtml(s.email)}</span></div>` : ""}
-    ${s.notes ? `<div><span>Notes</span><span>${escapeHtml(s.notes)}</span></div>` : ""}
-  `;
-}
-
-nextBtn.addEventListener("click", () => {
-  if (currentStep === 1 && !bookingState.service) { alert("Please choose a service to continue."); return; }
-  if (currentStep === 2 && (!bookingState.date || !bookingState.time)) { alert("Please pick a date and a time slot."); return; }
-  if (currentStep === 3) {
-    const name = document.getElementById("bName").value.trim();
-    const phone = document.getElementById("bPhone").value.trim();
-    if (!name || !phone) { alert("Please enter your name and phone number."); return; }
-    bookingState.name = name;
-    bookingState.phone = phone;
-    bookingState.email = document.getElementById("bEmail").value.trim();
-    bookingState.stylist = document.getElementById("bStylist").value;
-    bookingState.notes = document.getElementById("bNotes").value.trim();
-  }
-  goToStep(Math.min(currentStep + 1, 4));
-});
-
-backBtn.addEventListener("click", () => goToStep(Math.max(currentStep - 1, 1)));
-
-confirmBtn.addEventListener("click", () => {
-  const s = bookingState;
-  const ref = "YZ-" + Math.random().toString(36).slice(2, 7).toUpperCase();
-
-  // Started here, read after the WhatsApp window has opened: window.open has to
-  // stay inside the click's own task or the browser treats it as a pop-up and
-  // blocks it, so the save is not awaited before that line.
-  const saved = sendBookingToServer({
-    name: s.name, phone: s.phone, email: s.email,
-    service: `${s.service.name} (${s.service.category})`,
-    date: s.date, time: s.time, stylist: s.stylist,
-  });
-
-  const text =
-    `Hi Yourz! I'd like to confirm an appointment.%0A%0A` +
-    `*Reference:* ${ref}%0A` +
-    `*Service:* ${encodeURIComponent(s.service.name)} (${encodeURIComponent(s.service.category)})%0A` +
-    `*Date:* ${encodeURIComponent(s.date)}%0A` +
-    `*Time:* ${encodeURIComponent(s.time)}%0A` +
-    `*Stylist:* ${encodeURIComponent(s.stylist)}%0A` +
-    `*Name:* ${encodeURIComponent(s.name)}%0A` +
-    `*Phone:* ${encodeURIComponent(s.phone)}` +
-    (s.notes ? `%0A*Notes:* ${encodeURIComponent(s.notes)}` : "");
-
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
-  document.getElementById("refCode").textContent = ref;
-  fullSuccess.classList.add("show");
-
-  // 409 = someone took this slot between the page loading and Confirm. The
-  // WhatsApp message has already gone, so the salon can still sort it out —
-  // but don't let the screen imply the slot is held when it isn't.
-  saved.then(({ status }) => {
-    const warn = document.getElementById("slotWarning");
-    if (!warn) return;
-    warn.hidden = status !== 409;
-  });
-});
-
-renderBookCategoryTabs();
-renderBookServiceList();
-renderTimeGrid();
-goToStep(1);
-
-// set min date = today for both date inputs
-const today = new Date().toISOString().split("T")[0];
-document.getElementById("qDate").min = today;
-bookDateInput.min = today;

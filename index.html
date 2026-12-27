@@ -1,412 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yourz Women's Salon &amp; Spa — Tarnaka, Hyderabad</title>
-<meta name="description" content="Yourz Women's Salon &amp; Spa — hair, skin, makeup, bridal and nail care in Tarnaka, Hyderabad. Book your appointment online or on WhatsApp.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<!-- Hero photo is local now (images/hero.jpg) — see IMAGES-NEEDED.md. Preloading
-     the JPEG covers every browser; one supporting WebP fetches images/hero.webp
-     from the <picture> below instead and this preload goes unused, which costs
-     nothing but a little bandwidth on first load. -->
-<link rel="preload" as="image" fetchpriority="high" href="images/hero.jpg">
+<meta charset="utf-8">
+<title>Yourz Women's Salon &amp; Spa, Tarnaka</title>
+<meta name="description" content="Women's salon in Tarnaka, Hyderabad for hair, skin, makeup, bridal and nails. See the starting price and time for every service, then book.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="font" type="font/woff2" href="fonts/hedvig-400.woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239B2F45'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Georgia' font-size='22' fill='%23fff'%3EY%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top"><b>Yourz</b><span>Women's Salon &amp; Spa</span></a>
+<button class="btn line slim" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+<nav class="links" id="links" aria-label="Main"><a href="#services">Services</a><a href="#bridal">Bridal</a><a href="#gallery">Our work</a><a href="#team">Stylists</a><a href="#visit">Visit</a></nav>
+<button class="btn slim" data-book id="navBook">Book<span class="wide">&nbsp;appointment</span></button>
+</div></header>
 
-<!-- ============ NAV ============ -->
-<header class="nav" id="navHeader">
-  <div class="nav-inner">
-    <a href="#top" class="brand">
-      <svg class="brand-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="20" cy="20" r="19" fill="none" stroke="#c9a227" stroke-width="1.5"/>
-        <path d="M13 26c0-6 3-9 7-9s7 3 7 9" stroke="#7a2340" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        <circle cx="20" cy="13" r="3.2" fill="#7a2340"/>
-      </svg>
-      <span class="brand-text">Yourz<small>Women's Salon &amp; Spa</small></span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#services">Services</a>
-      <a href="#how-it-works">How It Works</a>
-      <a href="#bridal">Bridal</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#visit">Visit</a>
-      <a href="#booking" class="nav-cta">Book Appointment</a>
-    </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
-  </div>
-</header>
-
-<!-- ============ HERO ============ -->
+<main id="main">
 <section class="hero" id="top">
-  <div class="hero-overlay"></div>
-  <div class="hero-pattern" aria-hidden="true"></div>
-  <picture>
-    <source srcset="images/hero.webp" type="image/webp">
-    <img class="hero-bg" src="images/hero.jpg" fetchpriority="high" alt="Yourz salon interior with styling chairs">
-  </picture>
-
-  <!-- Floating decorative chips — purely visual, hidden on small screens and under reduced motion -->
-  <div class="floating-chips" aria-hidden="true">
-    <span class="chip chip-1">💇‍♀️ Haircut</span>
-    <span class="chip chip-2">💄 Makeup</span>
-    <span class="chip chip-3">👰 Bridal</span>
-    <span class="chip chip-4">💅 Nails</span>
-  </div>
-
-  <div class="hero-content">
-    <span class="eyebrow">Tarnaka · Hyderabad</span>
-    <h1>Look your best,<br><em>every single day.</em></h1>
-    <p class="tagline">Hair · Skin · Makeup · Bridal · Nails — all under one roof, by stylists who listen first.</p>
-    <div class="hero-actions">
-      <a href="#booking" class="btn btn-primary">Book Appointment</a>
-      <a href="https://wa.me/917729069137?text=Hi%20Yourz%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp Us</a>
-    </div>
-    <div class="hero-stats" id="heroStats">
-      <div class="stat"><b id="statCategories">10</b><span>Service Categories</span></div>
-      <div class="stat"><b id="statServices">58</b><span>Services on the Menu</span></div>
-      <div class="stat"><b>10–10</b><span>Open Daily (AM–PM)</span></div>
-      <div class="stat"><b>2 hr</b><span>Appointment Slots</span></div>
-    </div>
-  </div>
+<figure><img src="images/gallery-7.webp" srcset="images/gallery-7-s.webp 600w,images/gallery-7.webp 1000w" sizes="(max-width:760px) 100vw,52vw" width="1000" height="1000" fetchpriority="high" alt="A stylist in a black apron blow-drying a client's long dark hair with a round brush"></figure>
+<div class="wrap"><div class="t">
+<h1>Know the price and the time before you sit down.</h1>
+<p>Yourz is a women's salon in Tarnaka, Hyderabad, with an all-women team for hair, skin, makeup, bridal and nails.</p>
+<div class="row"><button class="btn" data-book>Book appointment</button><a class="btn line" href="#services">See all 58 services</a></div>
+<ul class="facts"><li>Open every day, 10 AM to 10 PM</li><li>Manikeshnagar Colony, Tarnaka</li></ul>
+</div></div>
 </section>
 
-<!-- ============ ABOUT STRIP ============ -->
-<section class="about" id="about">
-  <div class="bg-pattern bg-pattern-light" aria-hidden="true"></div>
-  <div class="container about-grid">
-    <div class="about-photo reveal">
-      <picture>
-        <source srcset="images/about.webp" type="image/webp">
-        <img src="images/about.jpg" alt="Stylist working on a client's hair at Yourz salon" loading="lazy">
-      </picture>
-      <div class="about-photo-badge">
-        <b>100%</b><span>Female Staff</span>
-      </div>
-    </div>
-    <div class="about-body reveal">
-      <span class="kicker">Why women choose Yourz</span>
-      <h2 class="section-title">A salon built around you, not a menu card.</h2>
-      <p>Every visit starts with a five-minute consultation — your hair history, your skin, the occasion — before a single product touches you. Our stylists retrain in-house every quarter, so techniques never go stale.</p>
-      <div class="usp-row">
-        <div class="usp"><span class="icon-tile">🌸</span><div><b>Female staff only</b><span>Comfortable, private rooms</span></div></div>
-        <div class="usp"><span class="icon-tile">🧴</span><div><b>Professional-grade products</b><span>Salon-only color &amp; care lines, never diluted</span></div></div>
-        <div class="usp"><span class="icon-tile">📅</span><div><b>Easy rescheduling</b><span>WhatsApp confirmation, always</span></div></div>
-      </div>
-    </div>
-  </div>
+<section id="services" aria-labelledby="svcH">
+<div class="time"><div class="wrap"><h2 id="svcH">How long have you got?</h2><div class="row" id="timeChips" role="group" aria-label="Filter services by time"></div></div></div>
+<div class="wrap sec"><div class="menu"><div class="cats" id="cats" role="group" aria-label="Service category"></div>
+<div><h3 id="catT" style="font-size:1.875rem;margin-bottom:14px"></h3><ul class="svc" id="svcList"></ul>
+<p class="small muted" style="margin-top:16px">These are starting prices. Hair length and stylist can change the total, and we confirm the exact price when you book.</p></div></div></div>
 </section>
 
-<!-- ============ HOW IT WORKS ============ -->
-<section id="how-it-works" class="how-it-works">
-  <div class="bg-pattern bg-pattern-dark" aria-hidden="true"></div>
-  <div class="bg-blob bg-blob-1" aria-hidden="true"></div>
-  <div class="bg-blob bg-blob-2" aria-hidden="true"></div>
-  <div class="container">
-    <span class="kicker center light">How Booking Works</span>
-    <h2 class="section-title center light">From browsing to booked, in three steps</h2>
-    <p class="section-sub center light">The booking tool below is live — this is what happens after you pick a service. <em>Screens and chat shown here use sample data.</em></p>
+<section class="sec" style="padding-top:0" aria-labelledby="featH"><div class="wrap">
+<div class="head"><h2 id="featH">Three worth planning an afternoon for</h2></div>
+<div class="feat" id="feat"></div></div></section>
 
-    <div class="flow-grid">
-      <!-- Step 1 -->
-      <div class="flow-step reveal">
-        <div class="flow-step-number">1</div>
-        <div class="mockup mockup-slots" role="img" aria-label="Example time slot picker showing six two-hour slots, one selected and one marked full">
-          <div class="mockup-header"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span></div>
-          <div class="mockup-slot-grid">
-            <span class="mockup-slot">10:00 AM</span>
-            <span class="mockup-slot mockup-slot-selected">12:00 PM</span>
-            <span class="mockup-slot">2:00 PM</span>
-            <span class="mockup-slot mockup-slot-full">4:00 PM</span>
-            <span class="mockup-slot">6:00 PM</span>
-            <span class="mockup-slot">8:00 PM</span>
-          </div>
-        </div>
-        <h3>Pick your slot</h3>
-        <p>Real availability for the date you choose — full slots are greyed out automatically, so you never pick a time that's already taken.</p>
-      </div>
+<section class="dark sec" id="bridal" aria-labelledby="briH"><div class="wrap">
+<div class="bri"><h2 id="briH">Try your wedding look before the wedding</h2><p class="muted">Every bridal package starts with a free trial. We do your makeup and hair ahead of time, so you can ask for changes before the day.</p></div>
+<div class="looks" id="looks" tabindex="0" role="group" aria-label="Bridal looks"></div>
+<ul class="packs" id="packs"></ul>
+</div></section>
 
-      <div class="flow-arrow" aria-hidden="true">
-        <svg viewBox="0 0 60 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 12h50M42 4l10 8-10 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/></svg>
-      </div>
+<section class="sec" id="gallery" aria-labelledby="workH"><div class="wrap">
+<div class="head"><h2 id="workH">See the finish, then book it</h2><p class="muted">Pick a photo you like and we'll start the booking with that service.</p><div class="row" id="workChips" role="group" aria-label="Filter photos"></div></div>
+<div class="work" id="workGrid"></div>
+<p class="small muted" style="margin-top:24px">Sample photos made for this demo.</p></div></section>
 
-      <!-- Step 2 -->
-      <div class="flow-step reveal">
-        <div class="flow-step-number">2</div>
-        <div class="mockup mockup-chat" role="img" aria-label="Example WhatsApp conversation confirming an appointment">
-          <div class="mockup-chat-header">
-            <span class="mockup-chat-avatar">💇‍♀️</span>
-            <span>Yourz Salon</span>
-          </div>
-          <div class="mockup-chat-body">
-            <div class="chat-bubble chat-bubble-out">Hi! I'd like to confirm my appointment for Sat, 2:00 PM.</div>
-            <div class="chat-typing"><span></span><span></span><span></span></div>
-            <div class="chat-bubble chat-bubble-in">✅ Confirmed for Sat, 2:00 PM — see you then!</div>
-          </div>
-        </div>
-        <h3>Instant confirmation</h3>
-        <p>The moment you confirm, your details reach our desk on WhatsApp and you get a reference number — nothing is charged online.</p>
-      </div>
+<section class="first" aria-labelledby="firstH"><div class="im"><img loading="lazy" src="images/about.webp" width="1200" height="900" alt="A stylist trimming the ends of a client's hair at the chair"></div>
+<div class="t"><h2 id="firstH">Your first five minutes are a chat</h2><dl>
+<div><dt>We ask before we start</dt><dd>Your hair history, your skin and what the day is for. Then we suggest a service.</dd></div>
+<div><dt>Women on every chair</dt><dd>All our staff are women, and private rooms are available.</dd></div>
+<div><dt>Plans change</dt><dd>Message us on WhatsApp and we'll move your appointment.</dd></div></dl></div></section>
 
-      <div class="flow-arrow" aria-hidden="true">
-        <svg viewBox="0 0 60 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 12h50M42 4l10 8-10 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/></svg>
-      </div>
+<section class="sec" id="team" aria-labelledby="teamH"><div class="wrap"><div class="head"><h2 id="teamH">Choose who you sit with</h2><p class="muted">Pick a stylist by name, or let us give you whoever is free soonest.</p></div><div class="team" id="teamGrid"></div></div></section>
 
-      <!-- Step 3 -->
-      <div class="flow-step reveal">
-        <div class="flow-step-number">3</div>
-        <div class="mockup mockup-notif" role="img" aria-label="Example phone reminder notification for the next day's appointment">
-          <div class="mockup-phone-notch"></div>
-          <div class="notif-banner">
-            <span class="notif-icon">🔔</span>
-            <div>
-              <b>Yourz Salon</b>
-              <span>Reminder: your appointment is tomorrow at 2:00 PM 💇‍♀️</span>
-            </div>
-          </div>
-        </div>
-        <h3>A reminder before you visit</h3>
-        <p>We message you again a day ahead, so a packed week never means a missed appointment.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sec" style="padding-top:0" id="reviews" aria-labelledby="revH"><div class="wrap"><div class="head"><h2 id="revH">What clients say</h2><p class="muted">Real client reviews will go here. None added yet.</p></div><div class="revs" id="revs"></div></div></section>
 
-<!-- ============ SERVICES ============ -->
-<section id="services" class="services">
-  <div class="container">
-    <span class="kicker center">Our Services</span>
-    <h2 class="section-title center">Everything, for every look</h2>
-    <p class="section-sub center">Tap a category to see what's inside. Exact pricing is confirmed during booking since it can vary by stylist and hair length.</p>
+<section class="visit dark" id="visit" aria-labelledby="visH"><div class="im"><img loading="lazy" src="images/hero.webp" srcset="images/hero-s.webp 600w,images/hero.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Salon interior with leather styling chairs, lit arched mirrors and hanging plants"></div>
+<div class="wrap"><div class="vg"><div><h2 id="visH" style="margin-bottom:18px">Find us in Tarnaka</h2><p>Street No. 5, Manikeshnagar Colony, Tarnaka, Hyderabad, Telangana 500017</p><p style="margin-top:18px"><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Manikeshnagar+Colony%2C+Tarnaka%2C+Hyderabad+500017" target="_blank" rel="noopener">Get directions</a></p></div>
+<div><h3>Hours</h3><p>Every day, 10:00 AM to 10:00 PM</p><p class="muted">Last appointment starts at 8:00 PM. A long service needs an earlier start so we finish by closing.</p></div>
+<div><h3>Contact</h3><p><a href="tel:+917729069137">+91 77290 69137</a><br><a href="https://wa.me/917729069137?text=Hi%20Yourz%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener">WhatsApp us</a><br><a href="mailto:hello@unitywebworks.com">hello@unitywebworks.com</a><br><a href="https://www.instagram.com/unitywebworks/" target="_blank" rel="noopener">Instagram</a></p></div></div><iframe class="map" title="Map of Manikeshnagar Colony, Tarnaka" loading="lazy" src="https://maps.google.com/maps?q=Manikeshnagar%20Colony%2C%20Tarnaka%2C%20Hyderabad&amp;z=14&amp;output=embed"></iframe></div></section>
 
-    <div class="tabs" id="serviceTabs"></div>
-    <div class="service-grid" id="serviceGrid"></div>
+<section class="sec" id="policies"><div class="wrap two">
+<div><h2 style="margin-bottom:24px">Before you book</h2><dl class="pol">
+<div><dt>Payment</dt><dd>Nothing is charged online. You pay at the salon after your service.</dd></div>
+<div><dt>Confirmation</dt><dd>You get a reference number when you book, and a reminder before your visit.</dd></div>
+<div><dt>Rescheduling</dt><dd>Message us on WhatsApp and we'll find another time.</dd></div>
+<div><dt>Deposits</dt><dd>We don't take a deposit online.</dd></div>
+<div><dt>Cancelling or running late</dt><dd>Tell us on WhatsApp as early as you can.</dd></div></dl></div>
+<div><h2 style="margin-bottom:24px">Common questions</h2>
+<details><summary>What if I don't know which service I need?</summary><p>Book the closest one and tell us in the notes. Your stylist goes over it with you before starting.</p></details>
+<details><summary>Will I pay more than the price shown?</summary><p>You might. Prices here are where each service starts. Hair length and choice of stylist can add to it. We confirm the exact price when you book.</p></details>
+<details><summary>Is the bridal trial really free?</summary><p>Yes, when you book a bridal package. If you only want a trial, it starts at ₹2,499.</p></details>
+<details><summary>Can I book two services together?</summary><p>Yes. Add them to the same booking and you'll see the total time and starting price before you pick a slot.</p></details>
+<details><summary>How fast will you reply on WhatsApp?</summary><p>Within an hour, between 10 AM and 8 PM.</p></details>
+<details><summary>What is the latest I can come in?</summary><p>The last start is 8 PM, for services that take two hours or less.</p></details></div>
+</div></section>
+<section class="end dark" id="end"><div class="wrap"><h2>Pick a service and a time that suits you</h2><p>Booking takes five short steps. You pay nothing online.</p><div class="row" style="justify-content:center"><button class="btn" data-book>Book appointment</button><a class="link" style="color:#fff" href="https://wa.me/917729069137?text=Hi%20Yourz%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Ask us on WhatsApp instead</a></div></div></section>
+</main>
+<footer><div class="wrap small muted"><span>© 2026 Yourz Women's Salon &amp; Spa. Demo site. Salon name, services and prices are sample content, and enquiries reach UnityWebWorks.</span><span>Website by <a href="https://unitywebworks.com" target="_blank" rel="noopener">UnityWebWorks</a></span></div></footer>
 
-    <div class="services-cta">
-      <a href="#booking" class="btn btn-primary">Book This Service</a>
-    </div>
-  </div>
-</section>
+<div class="bar" id="bar" role="region" aria-label="Your booking"><p id="barT"></p><button class="btn slim" id="barBtn" data-book>Book</button></div>
+<div class="vh" aria-live="polite" id="live"></div>
 
-<!-- ============ BRIDAL ============ -->
-<section id="bridal" class="bridal">
-  <div class="bg-pattern bg-pattern-gold" aria-hidden="true"></div>
-  <div class="container">
-    <span class="kicker center light">Bridal &amp; Occasion</span>
-    <h2 class="section-title center light">Your big day, rehearsed first.</h2>
-    <p class="section-sub center light">Every bridal package starts with a complimentary trial, so there are zero surprises on the day.</p>
-
-    <div class="bridal-grid" id="bridalGrid"></div>
-
-    <div class="bridal-cta">
-      <a href="https://wa.me/917729069137?text=Hi%20Yourz%2C%20I%27m%20interested%20in%20a%20bridal%20trial." target="_blank" rel="noopener" class="btn btn-gold">Book a Free Bridal Trial</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ GALLERY ============ -->
-<section id="gallery" class="gallery">
-  <div class="container">
-    <span class="kicker center">Gallery</span>
-    <h2 class="section-title center">A peek inside Yourz</h2>
-    <div class="gallery-grid" id="galleryGrid"></div>
-  </div>
-</section>
-
-<!-- ============ REVIEWS ============ -->
-<section id="reviews" class="reviews">
-  <div class="container">
-    <span class="kicker center">Reviews</span>
-    <h2 class="section-title center">What our clients say</h2>
-    <div class="reviews-grid" id="reviewsGrid"></div>
-  </div>
-</section>
-
-<!-- ============ BOOKING ============ -->
-<section id="booking" class="booking">
-  <div class="bg-pattern bg-pattern-dark" aria-hidden="true"></div>
-  <div class="container">
-    <span class="kicker center light">Book an Appointment</span>
-    <h2 class="section-title center light">Two ways to book — whichever is faster for you</h2>
-
-    <div class="booking-toggle" id="bookingToggle">
-      <button class="toggle-btn active" data-mode="quick">Quick Request</button>
-      <button class="toggle-btn" data-mode="full">Full Appointment Booking</button>
-    </div>
-
-    <!-- QUICK / NORMAL BOOKING FORM -->
-    <div class="booking-panel" id="quickPanel">
-      <p class="panel-note">Fastest option. Send your details and our desk will call or WhatsApp you back within 1 hour during salon timings (10 AM – 8 PM) to confirm your exact slot.</p>
-      <form id="quickForm" class="quick-form">
-        <div class="form-row">
-          <div class="field">
-            <label for="qName">Your Name*</label>
-            <input type="text" id="qName" placeholder="e.g. Pravallika" required>
-          </div>
-          <div class="field">
-            <label for="qPhone">Phone / WhatsApp Number*</label>
-            <input type="tel" id="qPhone" placeholder="e.g. 98765 43210" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="qService">Preferred Service</label>
-            <select id="qService">
-              <option value="">Select a service</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="qDate">Preferred Date</label>
-            <input type="date" id="qDate">
-          </div>
-        </div>
-        <div class="field">
-          <label for="qMessage">Anything we should know? (optional)</label>
-          <textarea id="qMessage" rows="3" placeholder="e.g. First time at the salon, prefer a female stylist, etc."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Send Request on WhatsApp</button>
-        <div class="form-success" id="quickSuccess">✅ Thanks! We're opening WhatsApp with your request filled in — just hit send.</div>
-      </form>
-    </div>
-
-    <!-- FULL STEP-BY-STEP APPOINTMENT BOOKING -->
-    <div class="booking-panel" id="fullPanel" hidden>
-      <div class="steps-indicator" id="stepsIndicator">
-        <span class="step-dot active" data-step="1">1<em>Service</em></span>
-        <span class="step-dot" data-step="2">2<em>Date &amp; Time</em></span>
-        <span class="step-dot" data-step="3">3<em>Your Details</em></span>
-        <span class="step-dot" data-step="4">4<em>Confirm</em></span>
-      </div>
-
-      <!-- Step 1: category then service -->
-      <div class="step-pane active" data-pane="1">
-        <h3>Choose a category</h3>
-        <div class="tabs" id="bookCategoryTabs"></div>
-        <h3 class="mt">Choose your exact service</h3>
-        <div class="booking-service-list" id="bookServiceList"></div>
-      </div>
-
-      <!-- Step 2: date & time -->
-      <div class="step-pane" data-pane="2">
-        <h3>Pick a date</h3>
-        <input type="date" id="bookDate" class="date-input">
-        <h3 class="mt">Pick a preferred time</h3>
-        <div class="time-grid" id="bookTimeGrid"></div>
-        <p class="slot-source-note" id="slotSourceNote"></p>
-      </div>
-
-      <!-- Step 3: details -->
-      <div class="step-pane" data-pane="3">
-        <h3>Your details</h3>
-        <div class="form-row">
-          <div class="field">
-            <label for="bName">Your Name*</label>
-            <input type="text" id="bName" placeholder="e.g. Pravallika" required>
-          </div>
-          <div class="field">
-            <label for="bPhone">Phone / WhatsApp Number*</label>
-            <input type="tel" id="bPhone" placeholder="e.g. 98765 43210" required>
-          </div>
-        </div>
-        <div class="field">
-          <label for="bEmail">Email (optional, for a confirmation email)</label>
-          <input type="email" id="bEmail" placeholder="e.g. pravallika@example.com">
-        </div>
-        <div class="field">
-          <label for="bStylist">Preferred stylist (optional)</label>
-          <select id="bStylist">
-            <option value="Any available stylist">Any available stylist</option>
-            <option value="Ananya">Ananya — Senior Hair Stylist</option>
-            <option value="Divya">Divya — Makeup &amp; Bridal Artist</option>
-            <option value="Sneha">Sneha — Skin &amp; Spa Specialist</option>
-            <option value="Meher">Meher — Nail Artist</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="bNotes">Notes (optional)</label>
-          <textarea id="bNotes" rows="2" placeholder="Allergies, hair length, reference photo mentioned on call, etc."></textarea>
-        </div>
-      </div>
-
-      <!-- Step 4: confirm -->
-      <div class="step-pane" data-pane="4">
-        <h3>Review your appointment</h3>
-        <div class="summary-card" id="summaryCard"></div>
-        <p class="panel-note">Tapping confirm sends this exact summary to our front desk on WhatsApp. We'll reply to lock in your slot — nothing is charged online.</p>
-      </div>
-
-      <div class="step-actions">
-        <button class="btn btn-ghost" id="backBtn" hidden>Back</button>
-        <button class="btn btn-primary" id="nextBtn">Continue</button>
-        <button class="btn btn-gold" id="confirmBtn" hidden>Confirm &amp; Send via WhatsApp</button>
-      </div>
-      <div class="form-success" id="fullSuccess">✅ Request sent! Reference <b id="refCode"></b> — save this for when you call the desk.
-        <p class="slot-warning" id="slotWarning" hidden>⚠️ That time slot was taken a moment before you confirmed. Your details have reached us on WhatsApp — we'll message you back with the nearest free time.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ VISIT / CONTACT ============ -->
-<section id="visit" class="visit">
-  <div class="container visit-grid">
-    <div>
-      <span class="kicker">Visit Us</span>
-      <h2 class="section-title">Find Yourz</h2>
-      <ul class="visit-list">
-        <li>📍 <span>Street No. 5, Manikeshnagar Colony, Tarnaka, Hyderabad, Telangana 500017</span></li>
-        <li>🕙 <span>Open daily, 10:00 AM – 10:00 PM (last appointment 8:00 PM)</span></li>
-        <li>📞 <span><a href="tel:+917729069137">+91 77290 69137</a></span></li>
-        <li>✉️ <span><a href="mailto:hello@unitywebworks.com">hello@unitywebworks.com</a></span></li>
-        <li>💬 <span><a href="https://wa.me/917729069137" target="_blank" rel="noopener">WhatsApp us directly</a></span></li>
-      </ul>
-      <div class="visit-socials">
-        <a href="https://www.instagram.com/unitywebworks/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Manikeshnagar+Colony%2C+Tarnaka%2C+Hyderabad+500017" target="_blank" rel="noopener" aria-label="Google Maps">Google Maps</a>
-      </div>
-    </div>
-    <div class="map-embed">
-      <iframe title="Yourz location map" src="https://maps.google.com/maps?q=Manikeshnagar%20Colony%2C%20Tarnaka%2C%20Hyderabad&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <svg class="brand-mark" viewBox="0 0 40 40" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="20" cy="20" r="19" fill="none" stroke="#c9a227" stroke-width="1.5"/>
-          <path d="M13 26c0-6 3-9 7-9s7 3 7 9" stroke="#f3e3e8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <circle cx="20" cy="13" r="3.2" fill="#f3e3e8"/>
-        </svg>
-        <span class="brand-text">Yourz<small>Women's Salon &amp; Spa · Tarnaka</small></span>
-      </div>
-      <div class="footer-links">
-        <a href="#services">Services</a>
-        <a href="#bridal">Bridal</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#booking">Book Appointment</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Yourz Women&#39;s Salon &amp; Spa — demo site. Salon name, services and prices are sample content; enquiries reach UnityWebWorks.</span>
-      <span>Website by <a href="#">UnityWebWorks</a></span>
-    </div>
-  </div>
-</footer>
-
-<!-- Floating WhatsApp -->
-<a class="whatsapp-float" href="https://wa.me/917729069137?text=Hi%20Yourz%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 32 32" width="28" height="28" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M16 2C8.3 2 2 8.3 2 16c0 2.6.7 5 2 7.1L2 30l7.1-1.9C11.2 29.3 13.5 30 16 30c7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.2 0-4.3-.6-6.1-1.7l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1.2-1.9-1.9-4-1.9-6.3 0-6.4 5.2-11.6 11.6-11.6S27.6 9.6 27.6 16 22.4 27.5 16 27.5zm6.4-8.7c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.4-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.3 3.4 1.4 3.6c.2.2 2.6 4 6.3 5.5.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.6-.4z"/></svg>
-</a>
+<dialog id="dlg" aria-labelledby="stepH"><div class="bk">
+<header><span class="stepS" id="stepS"></span><ol class="steps" id="steps"></ol><button class="btn line slim" id="closeB">Close</button></header>
+<div class="body" id="body"></div><aside class="sum" id="sum" aria-label="Booking summary"></aside>
+<div class="foot" id="foot"></div></div></dialog>
 
 <script src="script.js"></script>
-</body>
-</html>
+</body></html>

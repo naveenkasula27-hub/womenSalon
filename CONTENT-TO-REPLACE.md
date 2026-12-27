@@ -1,3 +1,26 @@
+# Redesign, 27 Dec 2026: read this first
+
+The home page was rebuilt (ivory, espresso and deep rose; Hedvig Letters Serif and Anek Latin, both
+self-hosted in `fonts/`). Where older notes below disagree with this section, this section wins.
+
+- **Booking** is one pop-up flow: service, stylist, date and time, details, review. It opens from any
+  Book button, and from the `#booking` link. The separate Quick Request form is gone; WhatsApp links remain.
+- **Several services in one booking.** The total time decides which starts are offered. The engine still
+  stores only the first slot, so a 5-hour bridal booking does not block the next slots for other customers.
+- **Nothing is called "booked" until the engine answers 201.** 409 returns the customer to the time step with
+  the nearest free times. If the engine is down, she is told it is not booked and offered WhatsApp.
+- **The reference** (`YZ-` plus six characters) is the end of the booking's `_id` in the engine.
+- **Customer notes are not saved by the engine** (it has no field). The last screen asks her to send them on WhatsApp.
+- **Stylists** are in `TEAM` in script.js, with the services each one does. That matching was guessed from
+  their job titles. Correct it, and add portraits and experience.
+- **Slot capacity is 5 per stylist in the engine**, so one named stylist can be booked five times in the same slot.
+  Fix in the engine before a real salon uses it.
+- **If staff are added in the dashboard**, the engine starts refusing "Any available stylist" bookings (400).
+- **Deposit and cancellation wording** is neutral. Add the salon's real rules.
+- `images/*-s.webp` are 600px copies for phones. Replace them along with the full-size files.
+
+---
+
 # Replace before sending to a real salon owner
 
 This is a **demo pitch site** for a fictional salon ("Yourz Women's Salon & Spa", Tarnaka, Hyderabad).
