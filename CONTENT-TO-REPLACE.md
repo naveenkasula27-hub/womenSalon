@@ -228,3 +228,22 @@ data only (no real images added — those are coming from the client separately)
 - Total service count is now 63 (was 60) — hero copy updated.
 - A few headings got an italicized accent word (`<em class="accent">`), a cheap typographic flourish
   borrowed from Vurve Salon's style, no extra image/motion needed.
+
+## Seventh follow-up: real images for the unisex rebrand
+
+The user supplied a set of 10 AI-generated photos (made separately, outside this repo) for
+the unisex content added in the sixth follow-up. They replaced placeholders/lettered avatars:
+
+- **Hero image replaced**: `images/hero-working.webp` now shows a male client getting a
+  haircut and a female client getting a blow-dry, side by side — matches the unisex copy.
+  Alt text updated to match.
+- **Vikram now has a real portrait** (`team-vikram.webp`), same as the other four stylists —
+  no more lettered-mirror fallback.
+- **8 new gallery photos** added to `WORK` in script.js, tied to real services: beard trim,
+  men's cut in progress, Pre-Groom Package, men's textured crop, women's blowout, Gold
+  Radiance Facial, men's scalp massage, women's haircut in progress. See
+  `images/README.md` for the full file list and what each one is.
+- Square gallery crops were center-cropped from the source images (Pillow) to match the
+  gallery's existing 1:1 aspect ratio.
+- `images/README.md`'s old note about not using male-stylist photos (because the site used
+  to say "Female staff only") is now marked historical/outdated — the site is unisex.
