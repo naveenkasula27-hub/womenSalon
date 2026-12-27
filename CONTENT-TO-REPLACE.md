@@ -37,6 +37,20 @@ self-hosted in `fonts/`). Where older notes below disagree with this section, th
   content). All of it is neutralised under `prefers-reduced-motion`, settling straight to the visible
   end state, matching how the rest of the site already handles that.
 
+## Second follow-up: stylist photos and a redesigned testimonial card
+- **Stylist cards (`TEAM` in script.js) now accept a photo.** Each entry has an `img` field, currently
+  `null` (shows the lettered mirror placeholder, as before). Set it to a filename base — e.g.
+  `img:'team-ananya'` — and `images/team-ananya.webp` / `.jpg` + the `-s.webp` phone copy will show
+  inside the arched mirror shape instead. **Photo spec: portrait, 800×1000, shoulders-up, face
+  roughly centred.**
+- **Testimonial cards were redesigned**: each now has a circular avatar (photo or a lettered
+  placeholder), a 5-star row, and the quote under a decorative quotation mark, instead of plain text.
+  `REVIEWS` and `EXAMPLE_REVIEWS` entries take the same optional `img` field (currently `null` on all
+  of them) plus `rating` (defaults to 5). **Avatar photo spec: square, ~400×400, head-and-shoulders,
+  cropped tight enough to read well at 52px.**
+- Both fall back cleanly with no photo, so this never blocks a build — add images whenever they're
+  ready.
+
 ---
 
 # Replace before sending to a real salon owner

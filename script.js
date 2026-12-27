@@ -14,18 +14,21 @@ const CATS=[
 ['brows','Brows, lashes, piercing',[['Ear Piercing (pair)',15,299,'Both lobes.'],['Brow Shaping & Tint',30,499,'Shape plus colour.'],['Lash Lift & Tint',60,1799,'Curls your own lashes.'],['Eyelash Extensions',120,2999,'Added length and fullness.'],['Semi-Permanent Brows',150,8999,'Consultation first, then the brows.']]],
 ['wellness','Wellness',[['Head, Neck & Shoulder Massage',30,549,'Good after a desk day.'],['Foot Reflexology',45,699,'Pressure-point foot massage.'],['Back Clean-Up',45,799,'Cleanse, scrub and mask for the back.'],['Full Body Polish',60,2499,'Full-body scrub.'],['Pre-Bridal Body Ritual',120,4999,'Body care in the days before the wedding.']]]];
 // does = categories; also = single services from another category
+// img: optional filename base in images/ (e.g. 'team-ananya' -> images/team-ananya.webp, 800x1000
+// portrait). Leave null/omitted and the lettered mirror placeholder shows instead.
 const TEAM=[
-{id:'ananya',n:'Ananya',r:'Senior Hair Stylist',good:'Cuts, colour and hair treatments',does:['hair','treatments'],also:['Draping + Hairstyle']},
-{id:'divya',n:'Divya',r:'Makeup & Bridal Artist',good:'Bridal, party makeup and saree draping',does:['makeup','drape','bridal'],also:['Traditional / Party Hairstyle','Braided Updo']},
-{id:'sneha',n:'Sneha',r:'Skin & Spa Specialist',good:'Facials, waxing and massage',does:['skin','waxing','wellness','brows'],also:['Hair Spa','Hair Oil Head Massage']},
-{id:'meher',n:'Meher',r:'Nail Artist',good:'Manicures, gel and nail extensions',does:['nails'],also:['Eyebrow Threading','Upper Lip Threading','Full Face Threading']}];
-const REVIEWS=[]; // {text:'',name:'',service:''}  add real ones, with permission
+{id:'ananya',n:'Ananya',r:'Senior Hair Stylist',good:'Cuts, colour and hair treatments',does:['hair','treatments'],also:['Draping + Hairstyle'],img:null},
+{id:'divya',n:'Divya',r:'Makeup & Bridal Artist',good:'Bridal, party makeup and saree draping',does:['makeup','drape','bridal'],also:['Traditional / Party Hairstyle','Braided Updo'],img:null},
+{id:'sneha',n:'Sneha',r:'Skin & Spa Specialist',good:'Facials, waxing and massage',does:['skin','waxing','wellness','brows'],also:['Hair Spa','Hair Oil Head Massage'],img:null},
+{id:'meher',n:'Meher',r:'Nail Artist',good:'Manicures, gel and nail extensions',does:['nails'],also:['Eyebrow Threading','Upper Lip Threading','Full Face Threading'],img:null}];
+const REVIEWS=[]; // {text:'',name:'',service:'',rating:5,img:null}  add real ones, with permission
 // Example reviews for this demo only — dashed border, never styled as "real". Drop this
 // array once REVIEWS has the salon's own (see images/README.md for the same rule on photos).
+// img: optional filename base in images/ (square, ~160x160). Omit for the lettered avatar.
 const EXAMPLE_REVIEWS=[
- {text:'My colour grew out so much softer than I expected. No harsh line a month later.',name:'Example review',service:'Balayage & Highlights'},
- {text:"Booked two services and it worked out the time for me automatically. Didn't have to call to check.",name:'Example review',service:'Haircut + Manicure'},
- {text:'Did my bridal trial two weeks out, asked for softer eyes on the day itself and they remembered.',name:'Example review',service:'Bridal Makeup & Hair'}];
+ {text:'My colour grew out so much softer than I expected. No harsh line a month later.',name:'Example review',service:'Balayage & Highlights',rating:5,img:null},
+ {text:"Booked two services and it worked out the time for me automatically. Didn't have to call to check.",name:'Example review',service:'Haircut + Manicure',rating:5,img:null},
+ {text:'Did my bridal trial two weeks out, asked for softer eyes on the day itself and they remembered.',name:'Example review',service:'Bridal Makeup & Hair',rating:5,img:null}];
 const FEAT=[['Balayage & Highlights','gallery-2','Long dark hair with warm hand-painted balayage','Lighter pieces painted by hand, so the grow-out stays soft.'],['Keratin Treatment','gallery-8','Smiling client with smooth shoulder-length hair in a rose dress','For hair that frizzes by noon.'],['Spa Manicure & Pedicure','gallery-6','Hands with glossy nude almond nails resting on a towel','Hands and feet in one sitting.']];
 const LOOKS=[['bridal-kanjeevaram','Kanjeevaram Classic','Rich colour, hair ready for gajra','Bride in a red and gold silk saree with jasmine in her hair'],['bridal-golden-hour','Golden Hour','Warm bronze tones, soft curls','Bride with bronze makeup and long curls'],['bridal-minimal-glow','Minimal Glow','Barely-there base, dewy finish','Bride in white with light, dewy makeup'],['bridal-reception','Evening Reception','Deeper tones that hold up in photos','Bride in deep plum with side-swept curls']];
 const WORK=[['gallery-1','cuts','Layered cut','Haircut & Blow-Dry Style','Side view of a client with a shoulder-length layered cut'],['gallery-3','bridal','Soft updo and makeup','Party Makeup','Close view of a client with rose eye makeup and an updo'],['gallery-6','nails','Nude almond nails','Gel Polish Upgrade','Nude almond nails with a fine gold line'],['gallery-2','cuts','Warm balayage','Balayage & Highlights','Long wavy hair with caramel balayage'],['gallery-9-updo','bridal','Low bun in progress','Traditional / Party Hairstyle','A stylist pinning a low bun'],['gallery-8','cuts','Bouncy blow-dry','Blow-Dry & Styling','Smiling client with a bouncy blow-dry'],['gallery-5','salon','A styling station',null,'Styling station with a brass mirror, plant and tan leather chair'],['gallery-4','salon','Sectioning before a cut',null,'A stylist sectioning a client\'s hair with a comb']];
@@ -41,6 +44,8 @@ const nice=(k,o={weekday:'short',day:'numeric',month:'short'})=>D(k).toLocaleDat
 const pic=(f,alt,w,h,sz)=>`<img loading="lazy" src="images/${f}.webp" srcset="images/${f}-s.webp 600w,images/${f}.webp 1000w" sizes="${sz}" width="${w}" height="${h}" alt="${esc(alt)}">`;
 const revealAttr=i=>`class="reveal" style="transition-delay:${(i%4)*80}ms"`;
 const revealDelay=i=>`style="transition-delay:${(i%4)*80}ms"`;
+const stars=n=>`<span aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
+const avatar=(img,alt,fallbackLetter)=>img?pic(img,alt,160,160,'52px'):`<span aria-hidden="true">${esc(fallbackLetter)}</span>`;
 
 /* ---------- state ---------- */
 const st={cart:[],who:'any',date:null,t:null,name:'',phone:'',email:'',notes:'',step:0,ref:null,cat:'hair',bcat:'hair',time:0,work:'all'};
@@ -117,10 +122,11 @@ function work(){$('workChips').innerHTML=[['all','All'],['cuts','Cuts and colour
 $('feat').innerHTML=FEAT.map(([n,f,a,d],i)=>`<article ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i?'(max-width:560px) 100vw,(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><h3>${esc(n)}</h3><p class="muted">${d}</p><p><strong>from ${inr(S(n).p)}</strong> for ${dur(S(n).m)}</p><button class="btn line slim" style="justify-self:start" data-one="${esc(n)}">Book this<span class="vh"> ${esc(n)}</span></button></article>`).join('');
 $('looks').innerHTML=LOOKS.map(([f,n,d,a],i)=>`<figure ${revealAttr(i)}><div class="im">${pic(f,a,800,1000,'(max-width:820px) 72vw,25vw')}</div><figcaption><b>${n}</b><span class="muted">${d}</span></figcaption></figure>`).join('');
 $('packs').innerHTML=PACK.map(n=>`<li><strong>${esc(n)}</strong><span class="muted">${dur(S(n).m)}</span><span>from ${inr(S(n).p)}</span><button class="btn line slim" data-one="${esc(n)}">Book<span class="vh"> ${esc(n)}</span></button></li>`).join('')+`<li><strong>Bridal Trial</strong><span class="muted">${dur(120)}</span><span>free with a package</span><button class="btn line slim" data-one="Bridal Trial">Book<span class="vh"> bridal trial</span></button></li>`;
-$('teamGrid').innerHTML=TEAM.map((w,i)=>`<article ${revealAttr(i)}><div class="mirror"><b aria-hidden="true">${w.n[0]}</b></div><h3>${w.n}</h3><p>${esc(w.r)}</p><p class="muted">${w.good}</p><button class="link" data-with="${w.id}">Book with ${w.n}</button></article>`).join('');
+$('teamGrid').innerHTML=TEAM.map((w,i)=>`<article ${revealAttr(i)}><div class="mirror">${w.img?pic(w.img,w.n+' portrait',800,1000,'(max-width:900px) 50vw,25vw'):`<b aria-hidden="true">${w.n[0]}</b>`}</div><h3>${w.n}</h3><p>${esc(w.r)}</p><p class="muted">${w.good}</p><button class="link" data-with="${w.id}">Book with ${w.n}</button></article>`).join('');
 $('revNote').hidden=!!REVIEWS.length;
-$('revs').innerHTML=REVIEWS.map((r,i)=>`<blockquote class="real reveal" ${revealDelay(i)}><p>${esc(r.text)}</p><footer class="muted" style="padding:0">${esc(r.name)}, ${esc(r.service)}</footer></blockquote>`).join('')
- +EXAMPLE_REVIEWS.map((r,i)=>`<blockquote ${revealAttr(i+REVIEWS.length)}><p>${esc(r.text)}</p><footer class="muted" style="padding:0">${esc(r.name)}, ${esc(r.service)}</footer></blockquote>`).join('');
+const revCard=(r,i,real)=>`<blockquote class="${real?'real ':''}reveal" ${revealDelay(i)}><div class="revHead"><div class="revAvatar">${avatar(r.img,r.name,(r.name||'?')[0])}</div><div><div class="revStars">${stars(r.rating||5)}</div><footer>${esc(r.name)}, ${esc(r.service)}</footer></div></div><p>${esc(r.text)}</p></blockquote>`;
+$('revs').innerHTML=REVIEWS.map((r,i)=>revCard(r,i,true)).join('')
+ +EXAMPLE_REVIEWS.map((r,i)=>revCard(r,i+REVIEWS.length,false)).join('');
 
 /* ---------- booking ---------- */
 const STEPS=['Service','Stylist','Date and time','Your details','Review'];
