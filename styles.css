@@ -39,6 +39,12 @@ p{margin:0;max-width:62ch}img{display:block;width:100%;height:100%;object-fit:co
    readable, so disabled JS or prefers-reduced-motion both leave it fully visible. */
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero .t>*{animation:fadeUp .7s ease both}
+/* Service rows and booking-modal steps replace their whole list on every render (new
+   category, new step), so a plain CSS animation on the freshly-inserted elements is
+   enough — no JS re-trigger needed. */
+.svc li{animation:fadeUp .35s ease both}
+.svc li:nth-child(1){animation-delay:0ms}.svc li:nth-child(2){animation-delay:40ms}.svc li:nth-child(3){animation-delay:80ms}.svc li:nth-child(4){animation-delay:120ms}.svc li:nth-child(5){animation-delay:160ms}.svc li:nth-child(6){animation-delay:200ms}.svc li:nth-child(n+7){animation-delay:240ms}
+.stepIn{animation:fadeUp .3s ease both}
 .hero .t h1{animation-delay:.05s}.hero .t p{animation-delay:.16s}.hero .t .row{animation-delay:.27s}.hero .t .facts{animation-delay:.38s}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
@@ -113,7 +119,7 @@ p{margin:0;max-width:62ch}img{display:block;width:100%;height:100%;object-fit:co
 .revHead{display:flex;align-items:center;gap:14px}
 .revAvatar{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;background:var(--blush);display:grid;place-items:center;border:1.5px solid var(--sand)}
 .revAvatar img{width:100%;height:100%;object-fit:cover}
-.revAvatar span{font:400 1.375rem/1 var(--display);color:var(--rose)}
+.revIcon{width:26px;height:26px;fill:var(--rose)}
 .revStars{color:var(--brass);letter-spacing:2px;font-size:.9375rem;line-height:1}
 .revs blockquote p{position:relative;padding-left:22px}
 .revs blockquote p::before{content:'\201C';position:absolute;left:-2px;top:-10px;font:400 2.25rem/1 var(--display);color:var(--sand)}
