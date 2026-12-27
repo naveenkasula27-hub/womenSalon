@@ -20,6 +20,12 @@ const TEAM=[
 {id:'sneha',n:'Sneha',r:'Skin & Spa Specialist',good:'Facials, waxing and massage',does:['skin','waxing','wellness','brows'],also:['Hair Spa','Hair Oil Head Massage']},
 {id:'meher',n:'Meher',r:'Nail Artist',good:'Manicures, gel and nail extensions',does:['nails'],also:['Eyebrow Threading','Upper Lip Threading','Full Face Threading']}];
 const REVIEWS=[]; // {text:'',name:'',service:''}  add real ones, with permission
+// Example reviews for this demo only — dashed border, never styled as "real". Drop this
+// array once REVIEWS has the salon's own (see images/README.md for the same rule on photos).
+const EXAMPLE_REVIEWS=[
+ {text:'My colour grew out so much softer than I expected. No harsh line a month later.',name:'Example review',service:'Balayage & Highlights'},
+ {text:"Booked two services and it worked out the time for me automatically. Didn't have to call to check.",name:'Example review',service:'Haircut + Manicure'},
+ {text:'Did my bridal trial two weeks out, asked for softer eyes on the day itself and they remembered.',name:'Example review',service:'Bridal Makeup & Hair'}];
 const FEAT=[['Balayage & Highlights','gallery-2','Long dark hair with warm hand-painted balayage','Lighter pieces painted by hand, so the grow-out stays soft.'],['Keratin Treatment','gallery-8','Smiling client with smooth shoulder-length hair in a rose dress','For hair that frizzes by noon.'],['Spa Manicure & Pedicure','gallery-6','Hands with glossy nude almond nails resting on a towel','Hands and feet in one sitting.']];
 const LOOKS=[['bridal-kanjeevaram','Kanjeevaram Classic','Rich colour, hair ready for gajra','Bride in a red and gold silk saree with jasmine in her hair'],['bridal-golden-hour','Golden Hour','Warm bronze tones, soft curls','Bride with bronze makeup and long curls'],['bridal-minimal-glow','Minimal Glow','Barely-there base, dewy finish','Bride in white with light, dewy makeup'],['bridal-reception','Evening Reception','Deeper tones that hold up in photos','Bride in deep plum with side-swept curls']];
 const WORK=[['gallery-1','cuts','Layered cut','Haircut & Blow-Dry Style','Side view of a client with a shoulder-length layered cut'],['gallery-3','bridal','Soft updo and makeup','Party Makeup','Close view of a client with rose eye makeup and an updo'],['gallery-6','nails','Nude almond nails','Gel Polish Upgrade','Nude almond nails with a fine gold line'],['gallery-2','cuts','Warm balayage','Balayage & Highlights','Long wavy hair with caramel balayage'],['gallery-9-updo','bridal','Low bun in progress','Traditional / Party Hairstyle','A stylist pinning a low bun'],['gallery-8','cuts','Bouncy blow-dry','Blow-Dry & Styling','Smiling client with a bouncy blow-dry'],['gallery-5','salon','A styling station',null,'Styling station with a brass mirror, plant and tan leather chair'],['gallery-4','salon','Sectioning before a cut',null,'A stylist sectioning a client\'s hair with a comb']];
@@ -33,6 +39,8 @@ const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const D=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)}, plus=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return key(d)};
 const nice=(k,o={weekday:'short',day:'numeric',month:'short'})=>D(k).toLocaleDateString('en-IN',o);
 const pic=(f,alt,w,h,sz)=>`<img loading="lazy" src="images/${f}.webp" srcset="images/${f}-s.webp 600w,images/${f}.webp 1000w" sizes="${sz}" width="${w}" height="${h}" alt="${esc(alt)}">`;
+const revealAttr=i=>`class="reveal" style="transition-delay:${(i%4)*80}ms"`;
+const revealDelay=i=>`style="transition-delay:${(i%4)*80}ms"`;
 
 /* ---------- state ---------- */
 const st={cart:[],who:'any',date:null,t:null,name:'',phone:'',email:'',notes:'',step:0,ref:null,cat:'hair',bcat:'hair',time:0,work:'all'};
@@ -105,12 +113,14 @@ function bar(){const b=$('bar'),n=st.cart.length;b.classList.toggle('has',!!n);
 function scrolled(){const e=$('end').getBoundingClientRect(),on=(st.cart.length||scrollY>innerHeight*.75)&&e.top>innerHeight-60;$('bar').classList.toggle('on',!!on);document.body.classList.toggle('pad',innerWidth<=760||st.cart.length>0)}
 function work(){$('workChips').innerHTML=[['all','All'],['cuts','Cuts and colour'],['bridal','Occasion'],['nails','Nails'],['salon','The salon']].map(([v,l])=>`<button class="chip" data-work="${v}" data-k="w${v}" aria-pressed="${st.work===v}">${l}</button>`).join('');
  $('workGrid').dataset.all=st.work==='all'?1:0;
- $('workGrid').innerHTML=WORK.filter(w=>st.work==='all'||w[1]===st.work).map(([f,,c,s,a],i)=>`<figure><div class="im">${pic(f,a,1000,1000,i||st.work!=='all'?'(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><figcaption>${c}${s?`<br><button class="link" data-one="${esc(s)}">Book this, from ${inr(S(s).p)}<span class="vh"> ${esc(s)}</span></button>`:''}</figcaption></figure>`).join('')}
-$('feat').innerHTML=FEAT.map(([n,f,a,d],i)=>`<article><div class="im">${pic(f,a,1000,1000,i?'(max-width:560px) 100vw,(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><h3>${esc(n)}</h3><p class="muted">${d}</p><p><strong>from ${inr(S(n).p)}</strong> for ${dur(S(n).m)}</p><button class="btn line slim" style="justify-self:start" data-one="${esc(n)}">Book this<span class="vh"> ${esc(n)}</span></button></article>`).join('');
-$('looks').innerHTML=LOOKS.map(([f,n,d,a])=>`<figure><div class="im">${pic(f,a,800,1000,'(max-width:820px) 72vw,25vw')}</div><figcaption><b>${n}</b><span class="muted">${d}</span></figcaption></figure>`).join('');
+ $('workGrid').innerHTML=WORK.filter(w=>st.work==='all'||w[1]===st.work).map(([f,,c,s,a],i)=>`<figure ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i||st.work!=='all'?'(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><figcaption>${c}${s?`<br><button class="link" data-one="${esc(s)}">Book this, from ${inr(S(s).p)}<span class="vh"> ${esc(s)}</span></button>`:''}</figcaption></figure>`).join('');reveal($('workGrid'))}
+$('feat').innerHTML=FEAT.map(([n,f,a,d],i)=>`<article ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i?'(max-width:560px) 100vw,(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><h3>${esc(n)}</h3><p class="muted">${d}</p><p><strong>from ${inr(S(n).p)}</strong> for ${dur(S(n).m)}</p><button class="btn line slim" style="justify-self:start" data-one="${esc(n)}">Book this<span class="vh"> ${esc(n)}</span></button></article>`).join('');
+$('looks').innerHTML=LOOKS.map(([f,n,d,a],i)=>`<figure ${revealAttr(i)}><div class="im">${pic(f,a,800,1000,'(max-width:820px) 72vw,25vw')}</div><figcaption><b>${n}</b><span class="muted">${d}</span></figcaption></figure>`).join('');
 $('packs').innerHTML=PACK.map(n=>`<li><strong>${esc(n)}</strong><span class="muted">${dur(S(n).m)}</span><span>from ${inr(S(n).p)}</span><button class="btn line slim" data-one="${esc(n)}">Book<span class="vh"> ${esc(n)}</span></button></li>`).join('')+`<li><strong>Bridal Trial</strong><span class="muted">${dur(120)}</span><span>free with a package</span><button class="btn line slim" data-one="Bridal Trial">Book<span class="vh"> bridal trial</span></button></li>`;
-$('teamGrid').innerHTML=TEAM.map(w=>`<article><div class="mirror"><b aria-hidden="true">${w.n[0]}</b></div><h3>${w.n}</h3><p>${esc(w.r)}</p><p class="muted">${w.good}</p><button class="link" data-with="${w.id}">Book with ${w.n}</button></article>`).join('');
-$('revs').innerHTML=REVIEWS.length?REVIEWS.map(r=>`<blockquote class="real"><p>${esc(r.text)}</p><footer class="muted" style="padding:0">${esc(r.name)}, ${esc(r.service)}</footer></blockquote>`).join(''):'';
+$('teamGrid').innerHTML=TEAM.map((w,i)=>`<article ${revealAttr(i)}><div class="mirror"><b aria-hidden="true">${w.n[0]}</b></div><h3>${w.n}</h3><p>${esc(w.r)}</p><p class="muted">${w.good}</p><button class="link" data-with="${w.id}">Book with ${w.n}</button></article>`).join('');
+$('revNote').hidden=!!REVIEWS.length;
+$('revs').innerHTML=REVIEWS.map((r,i)=>`<blockquote class="real reveal" ${revealDelay(i)}><p>${esc(r.text)}</p><footer class="muted" style="padding:0">${esc(r.name)}, ${esc(r.service)}</footer></blockquote>`).join('')
+ +EXAMPLE_REVIEWS.map((r,i)=>`<blockquote ${revealAttr(i+REVIEWS.length)}><p>${esc(r.text)}</p><footer class="muted" style="padding:0">${esc(r.name)}, ${esc(r.service)}</footer></blockquote>`).join('');
 
 /* ---------- booking ---------- */
 const STEPS=['Service','Stylist','Date and time','Your details','Review'];
@@ -187,5 +197,22 @@ $('dlg').addEventListener('change',e=>{if(e.target.id==='dp'&&e.target.value){co
 $('dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.fld input')){e.preventDefault();next()}});
 addEventListener('scroll',scrolled,{passive:true});addEventListener('resize',scrolled);
 const hash=()=>{if(['#book','#booking'].includes(location.hash))openB(0)};addEventListener('hashchange',hash);
-work();menu();hash();
+/* ---------- motion: reveal-on-scroll for .reveal elements ----------
+   Falls back to fully visible with no IntersectionObserver (old browser) or no JS at
+   all, since the un-animated CSS state for .reveal is already the readable end state. */
+const io=('IntersectionObserver'in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -60px'}):null;
+function reveal(root){[...root.querySelectorAll('.reveal:not([data-seen])')].forEach(el=>{el.dataset.seen='1';io?io.observe(el):el.classList.add('in')})}
+setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in')),4000); // safety net
+
+/* ---------- contact quick-form: composes a WhatsApp message, no backend ---------- */
+$('cform')?.addEventListener('submit',e=>{e.preventDefault();
+ const name=$('c-name').value.trim(),msgTxt=$('c-msg').value.trim();
+ $('e-c-name').textContent=name?'':'Enter your name.';$('c-name').toggleAttribute('aria-invalid',!name);
+ $('e-c-msg').textContent=msgTxt?'':'Enter a message.';$('c-msg').toggleAttribute('aria-invalid',!msgTxt);
+ if(!name||!msgTxt)return;
+ const txt=`Hi Yourz, I'm ${name}. ${msgTxt}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`,'_blank','noopener');
+ $('cOk').hidden=false;$('cform').reset()});
+
+work();menu();hash();reveal(document);
 }

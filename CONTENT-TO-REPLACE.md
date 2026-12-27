@@ -19,6 +19,24 @@ self-hosted in `fonts/`). Where older notes below disagree with this section, th
 - **Deposit and cancellation wording** is neutral. Add the salon's real rules.
 - `images/*-s.webp` are 600px copies for phones. Replace them along with the full-size files.
 
+## Follow-up pass, same day: crop fix, reviews, contact, motion
+- **Fixed a real image-crop bug.** The gallery's last tile ("Sectioning before a cut") was being
+  squeezed into a 2.07:1 box from a square photo, cutting off most of it top and bottom. Removed that
+  one-off layout rule; it's a plain square tile like the rest now.
+- **"What clients say" had no example content**, which reads badly in a sales pitch even though it's
+  honest. Added three clearly-labelled **example reviews** (`EXAMPLE_REVIEWS` in script.js, dashed
+  border, captioned "Example reviews shown for this demo") so the section isn't empty. They are not
+  real client feedback. Once `REVIEWS` has the salon's own (solid border, see the comment above it),
+  the example ones should come out.
+- **Added a small contact form** inside the Visit section (name + message → opens WhatsApp with that
+  text prefilled). No backend; same wa.me pattern the booking flow already uses. The phone, email,
+  WhatsApp link and Instagram were already there above it.
+- **Added motion**: the hero fades/slides in on load (pure CSS, no JS dependency), and the Feat,
+  Bridal, Gallery, Stylists and Reviews cards reveal on scroll via a small IntersectionObserver, with a
+  4-second fallback that force-reveals anything still hidden (so a slow or failed observer never hides
+  content). All of it is neutralised under `prefers-reduced-motion`, settling straight to the visible
+  end state, matching how the rest of the site already handles that.
+
 ---
 
 # Replace before sending to a real salon owner
