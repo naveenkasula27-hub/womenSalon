@@ -153,3 +153,15 @@ have yet.
 All service names/prices, bridal look names, stylist names and reviews on this site are original — written for this demo, not copied from any real salon's site, menu or review. Prices were re-set on 2026-12-25 against a printed 2026 price list from a Hyderabad women's salon, so the menu sits at real local market rates (₹30 upper-lip threading up to ₹9,999 bridal package) rather than invented numbers. **Calibrated, not copied:** the reference was used to judge what each kind of service costs in this market. No competitor's service names, menu wording, descriptions, images, package contents or business details were reproduced, and the reference salon is not named anywhere on the site.
 
 The menu covers 10 categories / 58 services. Category coverage was decided by looking at what competing Hyderabad salons actually offer (so nothing obvious is missing), but every service name, duration and line of description here was written from scratch, and prices were set to market level rather than lifted line by line — no competitor's wording, descriptions, images or package contents were copied.
+
+## Third follow-up: a ratings strip and a scrolling highlights ticker
+- **Added a stats + ticker section** between the hero and the services list (`STATS` and
+  `TICKER` in script.js). `STATS` is four number cards — Google rating, happy clients,
+  Justdial rating, bookings completed — all **made-up placeholder figures**, flagged on-page
+  ("Example ratings shown for this demo") the same way the example reviews are. Replace them
+  with the salon's real numbers once it has public ratings/review counts to show.
+- `TICKER` is a plain list of short, true facts already stated elsewhere on the site (hours,
+  all-women team, free bridal trial, walk-ins, location) that scrolls continuously left in a
+  dark strip, duplicated once in the markup for a seamless loop (the second copy is
+  `aria-hidden`). It's decorative motion, not new information, and like the rest of the
+  site's animation it goes still under `prefers-reduced-motion` rather than disappearing.
