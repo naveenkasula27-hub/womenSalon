@@ -98,7 +98,10 @@ Every photo was originally a hotlinked Unsplash stock photo. These have been rep
 All service names, durations and "starting at ₹" prices are realistic placeholders based on market research, not this salon's actual price list. Confirm real services and prices with the owner before publishing.
 
 ## Stylist names (index.html, "Preferred stylist" dropdown in full booking)
-Ananya, Divya, Sneha, Meher are placeholder names. Replace with real staff names, or remove the dropdown if the salon doesn't want clients picking a stylist online.
+Ananya, Divya, Sneha, Vikram are placeholder names (Meher, a 5th stylist, was removed later — see
+"Eighth follow-up" below — so the team grid sits as a clean 4-up row; Sneha now also covers nails).
+Replace with real staff names, or remove the dropdown if the salon doesn't want clients picking a
+stylist online.
 
 ## Reviews — emptied
 The `REVIEWS` array in `script.js` is now **empty on purpose** (no fabricated 5-star reviews or ratings). The Reviews section shows an honest "none added yet" placeholder instead. Add real reviews (with permission, e.g. copied from Google/Instagram) as `{ initials, location, text }` entries — never invent fake ones for a real business.

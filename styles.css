@@ -224,3 +224,35 @@ dialog::backdrop{background:rgb(47 29 22/.62)}
 .blogCard h3{font:400 1.375rem/1.3 var(--display)}
 .blogCard [aria-disabled]{color:var(--cocoa);text-decoration:none;cursor:default;font-size:.9375rem}
 @media(max-width:860px){.blogGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Blog article pages (blog/*.html) */
+.artHero{aspect-ratio:16/9;overflow:hidden;background:var(--sand)}
+.artWrap{max-width:720px;margin:auto;padding-inline:var(--gut)}
+.artMeta{color:var(--cocoa);font-size:.9375rem;margin-top:18px}
+.artMeta span+span::before{content:'·';margin:0 8px}
+article.post h1{font:400 2.5rem/1.15 var(--display);margin:14px 0 0}
+article.post h2{font:400 1.625rem/1.3 var(--display);margin:40px 0 14px}
+article.post p{max-width:none;margin-bottom:16px;line-height:1.7}
+article.post ul,article.post ol{padding-left:22px;margin:0 0 16px;display:grid;gap:8px}
+article.post li{line-height:1.6}
+article.post strong{color:var(--espresso)}
+.artCallout{background:var(--blush);border-radius:12px;padding:20px 24px;margin:28px 0;display:grid;gap:4px}
+.artCallout b{font-weight:600}
+.artCta{background:var(--espresso);color:var(--ivory);border-radius:16px;padding:32px clamp(20px,4vw,40px);margin:48px 0 0;display:grid;gap:14px}
+.artCta h3{font:400 1.5rem/1.2 var(--display);margin:0}
+.artCta p{margin:0;color:var(--blush)}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;color:var(--cocoa);min-height:44px}
+.back:hover{color:var(--espresso)}
+.blogIndexHero{padding-block:var(--s4)}
+@media(max-width:600px){article.post h1{font-size:2rem}}
+
+/* Simplified nav for blog pages (no JS, so always show links) */
+.nav.simple .links{display:flex;gap:24px}
+@media(max-width:700px){.nav.simple .links{gap:14px}.nav.simple .brand span{display:none}}
+
+/* Blog card thumbnail (homepage teaser + blog index) */
+.blogCard{overflow:hidden}
+.blogCard .im{margin:-24px -24px 4px;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.blogCard .im img{transition:transform .4s ease}
+.blogCard:hover .im img{transform:scale(1.04)}
+.blogCard .tag{color:var(--rose);font:600 .8125rem/1 var(--body);letter-spacing:.04em;text-transform:uppercase}

@@ -34,8 +34,7 @@ const tickIcon=k=>`<svg class="tickIcon" viewBox="0 0 24 24" aria-hidden="true" 
 const TEAM=[
 {id:'ananya',n:'Ananya',r:'Senior Hair Stylist',good:'Cuts, colour and hair treatments',does:['hair','treatments'],also:['Draping + Hairstyle'],img:'team-ananya'},
 {id:'divya',n:'Divya',r:'Makeup & Bridal Artist',good:'Bridal, party makeup and saree draping',does:['makeup','drape','bridal'],also:['Traditional / Party Hairstyle','Braided Updo'],img:'team-divya'},
-{id:'sneha',n:'Sneha',r:'Skin & Spa Specialist',good:'Facials, waxing and massage',does:['skin','waxing','wellness','brows'],also:['Hair Spa','Hair Oil Head Massage'],img:'team-sneha'},
-{id:'meher',n:'Meher',r:'Nail Artist',good:'Manicures, gel and nail extensions',does:['nails'],also:['Eyebrow Threading','Upper Lip Threading','Full Face Threading'],img:'team-meher'},
+{id:'sneha',n:'Sneha',r:'Skin & Spa Specialist',good:'Facials, waxing, massage and nails',does:['skin','waxing','wellness','brows','nails'],also:['Hair Spa','Hair Oil Head Massage'],img:'team-sneha'},
 {id:'vikram',n:'Vikram',r:'Barber & Grooming Specialist',good:'Haircuts, beard trim and shave',does:['hair','grooming'],also:['Hair Oil Head Massage'],img:'team-vikram'}];
 const REVIEWS=[]; // {text:'',name:'',service:'',rating:5,img:null}  add real ones, with permission
 // Example reviews for this demo only — dashed border, never styled as "real". Drop this
