@@ -140,7 +140,7 @@ function bar(){const b=$('bar'),n=st.cart.length;b.classList.toggle('has',!!n);
 function scrolled(){const e=$('end').getBoundingClientRect(),on=(st.cart.length||scrollY>innerHeight*.75)&&e.top>innerHeight-60;$('bar').classList.toggle('on',!!on);document.body.classList.toggle('pad',innerWidth<=760||st.cart.length>0)}
 function work(){$('workChips').innerHTML=[['all','All'],['cuts','Cuts and colour'],['bridal','Occasion'],['nails','Nails'],['salon','The salon']].map(([v,l])=>`<button class="chip" data-work="${v}" data-k="w${v}" aria-pressed="${st.work===v}">${l}</button>`).join('');
  $('workGrid').dataset.all=st.work==='all'?1:0;
- $('workGrid').innerHTML=WORK.filter(w=>st.work==='all'||w[1]===st.work).map(([f,,c,s,a],i)=>`<figure ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i||st.work!=='all'?'(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><figcaption>${c}${s?`<br><button class="link" data-one="${esc(s)}">Book this, from ${inr(S(s).p)}<span class="vh"> ${esc(s)}</span></button>`:''}</figcaption></figure>`).join('');reveal($('workGrid'))}
+ $('workGrid').innerHTML=WORK.filter(w=>st.work==='all'||w[1]===st.work).map(([f,,c,s,a],i)=>`<figure ${revealAttr(i)}><div class="im" role="button" tabindex="0" data-lb-src="images/${f}.webp" data-lb-alt="${esc(a)}">${pic(f,a,1000,1000,i||st.work!=='all'?'(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><figcaption>${c}${s?`<br><button class="link" data-one="${esc(s)}">Book this, from ${inr(S(s).p)}<span class="vh"> ${esc(s)}</span></button>`:''}</figcaption></figure>`).join('');reveal($('workGrid'))}
 $('statGrid').innerHTML=STATS.map(([n,l],i)=>`<div class="stat reveal" ${revealDelay(i)}><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
 const tickRow=(items,hide)=>`<div class="tickRow"${hide?' aria-hidden="true"':''}>${items.map(([k,t])=>`<span>${tickIcon(k)}${esc(t)}</span>`).join('<span class="dot" aria-hidden="true">•</span>')}</div>`;
 function layoutTicker(trackId,items,speed=70){
@@ -158,8 +158,8 @@ layoutTickers();
 addEventListener('resize',()=>{clearTimeout(window._tr);window._tr=setTimeout(layoutTickers,200)});
 document.fonts?.ready?.then(layoutTickers);
 $('feat').innerHTML=FEAT.map(([n,f,a,d],i)=>`<article ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i?'(max-width:560px) 100vw,(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><h3>${esc(n)}</h3><p class="muted">${d}</p><p><strong>from ${inr(S(n).p)}</strong> for ${dur(S(n).m)}</p><button class="btn line slim" style="justify-self:start" data-one="${esc(n)}">Book this<span class="vh"> ${esc(n)}</span></button></article>`).join('');
-$('looks').innerHTML=LOOKS.map(([f,n,d,a],i)=>`<figure ${revealAttr(i)}><div class="im">${pic(f,a,800,1000,'(max-width:820px) 72vw,25vw')}</div><figcaption><b>${n}</b><span class="muted">${d}</span></figcaption></figure>`).join('');
-$('packs').innerHTML=PACK.map(n=>`<li><strong>${esc(n)}</strong><span class="muted">${dur(S(n).m)}</span><span>from ${inr(S(n).p)}</span><button class="btn line slim" data-one="${esc(n)}">Book<span class="vh"> ${esc(n)}</span></button></li>`).join('')+`<li><strong>Bridal Trial</strong><span class="muted">${dur(120)}</span><span>free with a package</span><button class="btn line slim" data-one="Bridal Trial">Book<span class="vh"> bridal trial</span></button></li>`;
+$('looks').innerHTML=LOOKS.map(([f,n,d,a],i)=>`<figure ${revealAttr(i)}><div class="im" role="button" tabindex="0" data-lb-src="images/${f}.webp" data-lb-alt="${esc(a)}">${pic(f,a,800,1000,'(max-width:820px) 72vw,25vw')}</div><figcaption><b>${n}</b><span class="muted">${d}</span></figcaption></figure>`).join('');
+$('packs').innerHTML=PACK.map((n,i)=>`<li ${revealAttr(i)}><strong>${esc(n)}</strong><span class="muted">${dur(S(n).m)}</span><span>from ${inr(S(n).p)}</span><button class="btn line slim" data-one="${esc(n)}">Book<span class="vh"> ${esc(n)}</span></button></li>`).join('')+`<li ${revealAttr(PACK.length)}><strong>Bridal Trial</strong><span class="muted">${dur(120)}</span><span>free with a package</span><button class="btn line slim" data-one="Bridal Trial">Book<span class="vh"> bridal trial</span></button></li>`;
 $('teamGrid').innerHTML=TEAM.map((w,i)=>`<article ${revealAttr(i)}><div class="mirror">${w.img?pic(w.img,w.n+' portrait',800,1000,'(max-width:900px) 50vw,25vw'):`<b aria-hidden="true">${w.n[0]}</b>`}</div><h3>${w.n}</h3><p>${esc(w.r)}</p><p class="muted">${w.good}</p><button class="link" data-with="${w.id}">Book with ${w.n}</button></article>`).join('');
 $('revNote').hidden=!!REVIEWS.length;
 const revCard=(r,i,real)=>`<blockquote class="${real?'real ':''}reveal" ${revealDelay(i)}><div class="revHead"><div class="revAvatar">${avatar(r.img,r.name)}</div><div><div class="revStars">${stars(r.rating||5)}${r.time?`<span class="revTime">${esc(r.time)}</span>`:''}</div><footer>${esc(r.name)}, ${esc(r.service)}</footer></div></div><p>${esc(r.text)}</p></blockquote>`;
@@ -250,6 +250,13 @@ const hash=()=>{if(['#book','#booking'].includes(location.hash))openB(0)};addEve
 const io=('IntersectionObserver'in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -60px'}):null;
 function reveal(root){[...root.querySelectorAll('.reveal:not([data-seen])')].forEach(el=>{el.dataset.seen='1';io?io.observe(el):el.classList.add('in')})}
 setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in')),4000); // safety net
+
+/* ---------- gallery lightbox ---------- */
+let lbOpener=null;
+function openLB(src,alt){const lb=$('lightbox');lbOpener=document.activeElement;$('lbImg').src=src;$('lbImg').alt=alt||'';lb.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>lb.classList.add('on'))}
+function closeLB(){const lb=$('lightbox');lb.classList.remove('on');document.body.style.overflow=$('dlg').open?'hidden':'';setTimeout(()=>{lb.hidden=true;$('lbImg').src=''},250);lbOpener?.isConnected&&lbOpener.focus?.({preventScroll:true})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lb-src]');if(t){openLB(t.dataset.lbSrc,t.dataset.lbAlt);return}if(e.target===$('lightbox')||e.target.id==='lbClose')closeLB()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lightbox').hidden)return closeLB();if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-lb-src]')){e.preventDefault();const t=e.target.closest('[data-lb-src]');openLB(t.dataset.lbSrc,t.dataset.lbAlt)}});
 
 /* ---------- contact quick-form: composes a WhatsApp message, no backend ---------- */
 $('cform')?.addEventListener('submit',e=>{e.preventDefault();
