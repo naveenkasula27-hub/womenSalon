@@ -178,7 +178,8 @@ details p{padding-bottom:18px;color:var(--cocoa)}
 footer{padding:32px 0 40px}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 
 .bar{position:fixed;inset:auto 0 0;z-index:30;background:var(--paper);border-top:1px solid var(--sand);padding:8px var(--gut) calc(8px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;justify-content:space-between;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
-.bar.on{transform:none;visibility:visible}.bar p{line-height:1.25}.bar p b{display:block}.bar .btn{flex:none}
+.bar.on{transform:none;visibility:visible}.bar p{line-height:1.25}.bar p b{display:block}.bar .btn{flex:none}.barCall{gap:7px;margin-left:auto}
+@media(min-width:761px){.barCall{display:none}}@media(max-width:480px){.bar{gap:10px}.bar:not(.has) p{display:none}.bar:not(.has) .btn{flex:1}.bar:not(.has) #barBtn{flex:2}.bar.has .barCall span{display:none}.bar.has .btn{padding-inline:12px}.bar p{font-size:.875rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar p b{overflow:hidden;text-overflow:ellipsis}}
 @media(min-width:761px){.bar:not(.has){display:none}.bar{justify-content:flex-end;gap:24px}}
 body.pad{padding-bottom:76px}
 
