@@ -135,3 +135,8 @@ salon work, and a prospective bride notices. For the pitch demo, stock is fine.
 - **Alt text:** every image needs a real description for screen readers and for SEO. Write
   what is in the photo, not "salon image".
 - **Hero `loading`:** the hero must NOT be lazy-loaded; everything below it should be.
+- **Three sizes per photo:** gallery, bridal and team photos need `name.webp` (full size),
+  `name-s.webp` (600px wide) and `name-xs.webp` (400px wide). Phones load the `-xs` file, so
+  replacing only the big one leaves the old photo showing on mobile. Also `about` + `about-s`,
+  `hero` + `hero-m` (1200) + `hero-s`. Browsers cache images for 7 days: use a new filename
+  when swapping a photo that visitors may already have seen.

@@ -62,7 +62,7 @@ const clock=t=>{const h=Math.floor(t/60);return((h+11)%12+1)+':'+String(t%60).pa
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const D=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)}, plus=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return key(d)};
 const nice=(k,o={weekday:'short',day:'numeric',month:'short'})=>D(k).toLocaleDateString('en-IN',o);
-const pic=(f,alt,w,h,sz)=>`<img loading="lazy" src="images/${f}.webp" srcset="images/${f}-s.webp 600w,images/${f}.webp 1000w" sizes="${sz}" width="${w}" height="${h}" alt="${esc(alt)}">`;
+const pic=(f,alt,w,h,sz)=>`<img loading="lazy" src="images/${f}.webp" decoding="async" srcset="images/${f}-xs.webp 400w,images/${f}-s.webp 600w,images/${f}.webp ${w}w" sizes="${sz}" width="${w}" height="${h}" alt="${esc(alt)}">`;
 const revealAttr=i=>`class="reveal" style="transition-delay:${(i%4)*80}ms"`;
 const revealDelay=i=>`style="transition-delay:${(i%4)*80}ms"`;
 const stars=n=>`<span aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
@@ -154,9 +154,9 @@ function layoutTicker(trackId,items,speed=70){
  track.style.setProperty('--tickerW',rowW+'px');
  track.style.animation='';track.style.animationDuration=(rowW/speed)+'s'} // constant speed
 function layoutTickers(){layoutTicker('tickerTrack',TICKER)}
-layoutTickers();
+$('tickerTrack').innerHTML=tickRow(TICKER,false); // measured once, after fonts load
 addEventListener('resize',()=>{clearTimeout(window._tr);window._tr=setTimeout(layoutTickers,200)});
-document.fonts?.ready?.then(layoutTickers);
+document.fonts.ready.then(()=>requestAnimationFrame(layoutTickers));
 $('feat').innerHTML=FEAT.map(([n,f,a,d],i)=>`<article ${revealAttr(i)}><div class="im">${pic(f,a,1000,1000,i?'(max-width:560px) 100vw,(max-width:860px) 50vw,25vw':'(max-width:860px) 100vw,50vw')}</div><h3>${esc(n)}</h3><p class="muted">${d}</p><p><strong>from ${inr(S(n).p)}</strong> for ${dur(S(n).m)}</p><button class="btn line slim" style="justify-self:start" data-one="${esc(n)}">Book this<span class="vh"> ${esc(n)}</span></button></article>`).join('');
 $('looks').innerHTML=LOOKS.map(([f,n,d,a],i)=>`<figure ${revealAttr(i)}><div class="im" role="button" tabindex="0" data-lb-src="images/${f}.webp" data-lb-alt="${esc(a)}">${pic(f,a,800,1000,'(max-width:820px) 72vw,25vw')}</div><figcaption><b>${n}</b><span class="muted">${d}</span></figcaption></figure>`).join('');
 $('packs').innerHTML=PACK.map((n,i)=>`<li ${revealAttr(i)}><strong>${esc(n)}</strong><span class="muted">${dur(S(n).m)}</span><span>from ${inr(S(n).p)}</span><button class="btn line slim" data-one="${esc(n)}">Book<span class="vh"> ${esc(n)}</span></button></li>`).join('')+`<li ${revealAttr(PACK.length)}><strong>Bridal Trial</strong><span class="muted">${dur(120)}</span><span>free with a package</span><button class="btn line slim" data-one="Bridal Trial">Book<span class="vh"> bridal trial</span></button></li>`;
@@ -249,7 +249,7 @@ const hash=()=>{if(['#book','#booking'].includes(location.hash))openB(0)};addEve
    all, since the un-animated CSS state for .reveal is already the readable end state. */
 const io=('IntersectionObserver'in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -60px'}):null;
 function reveal(root){[...root.querySelectorAll('.reveal:not([data-seen])')].forEach(el=>{el.dataset.seen='1';io?io.observe(el):el.classList.add('in')})}
-setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in')),4000); // safety net
+
 
 /* ---------- gallery lightbox ---------- */
 let lbOpener=null;
